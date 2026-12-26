@@ -1,12 +1,15 @@
 /** Partner checkout URLs (used directly on product pages and after product selection). */
-export const CHECKOUT_LINK_PLACEHOLDER = 'CHECKOUT_LINK_PLACEHOLDER';
+export const AFFILIATE_LINK_PLACEHOLDER = 'AFFILIATE_LINK_PLACEHOLDER';
+
+/** @deprecated Use AFFILIATE_LINK_PLACEHOLDER */
+export const CHECKOUT_LINK_PLACEHOLDER = AFFILIATE_LINK_PLACEHOLDER;
 
 export const CHECKOUT_URLS = {
-  mainProduct: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fapex-legends',
+  mainProduct: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fvalorant&sf=zadeyo',
   cloudDma: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fcloud-dma',
   hwidSpoofer: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fhwid-spoofer',
-  skinChanger: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fskin-changer',
-  ugc: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fugc',
+  skinChanger: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fskin-changer&sf=zadeyo',
+  ugc: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fugc&sf=zadeyo',
 };
 
 /** Slugs served by `src/pages/go/[slug].astro` (instant client redirect). */
@@ -27,6 +30,66 @@ const SLUG_TO_PRODUCT = {
   'skin-changer': 'skinChanger',
   ugc: 'ugc',
 };
+
+const PRODUCT_BRIDGE_SLUG = {
+  mainProduct: 'main-product',
+  cloudDma: 'cloud-dma',
+  hwidSpoofer: 'hwid-spoofer',
+  skinChanger: 'skin-changer',
+  ugc: 'ugc',
+};
+
+export const CHECKOUT_HUB_PATH = '/go/';
+
+function normalizeSlug(slug) {
+  return slug.endsWith('/') ? slug : `${slug}/`;
+}
+
+export function checkoutBridgePath(product = 'mainProduct') {
+  const slug = PRODUCT_BRIDGE_SLUG[product] ?? PRODUCT_BRIDGE_SLUG.mainProduct;
+  return `/go/${slug}/`;
+}
+
+/** Legacy paths only — used if old URLs appear in cached HTML. */
+export function checkoutProductForPageSlug(slug) {
+  const normalized = normalizeSlug(slug);
+  if (normalized.includes('cloud-dma')) return 'cloudDma';
+  if (normalized.includes('hwid-spoofer')) return 'hwidSpoofer';
+  if (normalized.includes('/utility/')) return 'skinChanger';
+  if (normalized.includes('/addon/')) return 'ugc';
+  return 'mainProduct';
+}
+
+export function isDirectCheckoutPageSlug(_slug) {
+  return false;
+}
+
+/** Hub on general pages; product bridge on dedicated product routes. */
+export function affiliateHrefForContentSlug(slug) {
+  if (isDirectCheckoutPageSlug(slug)) {
+    return checkoutBridgePath(checkoutProductForPageSlug(slug));
+  }
+  return CHECKOUT_HUB_PATH;
+}
+
+/** Map CTA anchor text to the correct product bridge (home page, etc.). */
+export function affiliateHrefForLinkLabel(label, pageSlug) {
+  const text = String(label ?? '').toLowerCase();
+  if (text.includes('cloud dma')) return checkoutBridgePath('cloudDma');
+  if (text.includes('hwid')) return checkoutBridgePath('hwidSpoofer');
+  if (text.includes('skin changer')) return checkoutBridgePath('skinChanger');
+  if (text.includes('game account')) return checkoutBridgePath('ugc');
+  if (
+    text.includes('main valorant') ||
+    text.includes('valorant hacks plan') ||
+    text.includes('valorant hacks product') ||
+    text.includes('main valorant hacks product') ||
+    text.includes('valorant hacks collection')
+  ) {
+    return checkoutBridgePath('mainProduct');
+  }
+  return affiliateHrefForContentSlug(pageSlug);
+}
 
 /** Edge / serve redirects for legacy `/go/*` paths (none use external URLs here). */
 export const CHECKOUT_PATH_REDIRECTS = new Map();

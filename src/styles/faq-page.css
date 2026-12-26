@@ -1,0 +1,28 @@
+/* FAQ long-form — extra rhythm between question blocks */
+
+.faq-page-markdown :where(h2) {
+  margin-top: 3.25rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.1rem;
+}
+
+.faq-page-markdown :where(h2:first-child) {
+  margin-top: 0;
+}
+
+.faq-page-markdown :where(h2 + p) {
+  margin-top: 0.35rem;
+}
+
+.faq-page-markdown :where(p + p) {
+  margin-top: 0;
+}
+
+.faq-page-markdown :where(.content-link-grid) {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.faq-page-markdown :where(.content-pill-row) {
+  margin-bottom: 2.25rem;
+}

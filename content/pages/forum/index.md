@@ -1,11 +1,31 @@
 ---
-title: "Apex Forum | Setup & Enforcement"
-description: "Archived community threads on Javelin sources, Cloud DMA specs, HWID tables, and EA appeals—with blunt replies and real timestamps."
+title: "Valorant Hacks Forum | Feature Discussions"
+description: "Explore Valorant hacks discussions covering aimbot controls, player visuals, spike information, configurations, Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts."
 slug: "/forum/"
+schema:
+  - BreadcrumbList
 ---
 
-## About these lanes
+# Valorant Hacks Forum
 
-Four long-running threads below. They are **read-only snapshots**: votes stick in your browser, not on a server. Dates and reply order are intentional so you can see when a topic was active.
+Use these threads as starting points when you want focused talk about one menu section or catalog product.
 
-Pick a lane that matches your question—post sources for anti-cheat claims, quote our product pages for specs, and keep account appeals grounded in what EA actually publishes.
+Aimbot topics stick to named controls like Smoothness and FOV. Visual threads cover player ESP, abilities, traps, and spike readouts. Other starters cover configs, Cloud DMA, the HWID spoofer, and the skin changer.
+
+Each post is written to spell out what the listing actually shows so replies stay on a concrete feature.
+
+[[pills forum-pills]]
+
+## Aimbot and player visual discussions
+
+[[cards forum-aim-player]]
+
+## World visual discussions
+
+[[cards forum-world]]
+
+## Configuration and catalog products
+
+[[cards forum-tools]]
+
+[[cards help-links]]

@@ -1,31 +1,39 @@
-import { checkoutPath, PRIMARY_CHECKOUT_PATH, type CheckoutProduct } from '../config/checkout';
+import {
+  affiliateHrefForContentSlug,
+  affiliateHrefForLinkLabel,
+  checkoutBridgePath,
+  checkoutProductForPageSlug,
+  isDirectCheckoutPageSlug,
+  AFFILIATE_LINK_PLACEHOLDER,
+} from '../config/checkout-redirects.mjs';
+import type { CheckoutProduct } from '../config/checkout';
 import type { CheckoutProductId } from '../data/checkoutProducts';
 import { catalogProductByPagePath } from '../data/checkoutProducts';
 import { preprocessMarkdownBody } from './markdownPreprocess';
-
-const CHECKOUT_PLACEHOLDER = 'CHECKOUT_LINK_PLACEHOLDER';
 
 function normalizeSlug(slug: string): string {
   return slug.endsWith('/') ? slug : `${slug}/`;
 }
 
-const DIRECT_CHECKOUT_PAGE = /\/apex-legends-(cloud-dma|hwid-spoofer|skin-changer|game-accounts)\//;
-
 /** Product pages skip the chooser and open that product checkout bridge. */
 export function isDirectCheckoutSlug(slug: string): boolean {
-  return DIRECT_CHECKOUT_PAGE.test(normalizeSlug(slug));
+  return isDirectCheckoutPageSlug(slug);
 }
 
-export function affiliateHrefForContentSlug(slug: string): string {
-  if (isDirectCheckoutSlug(slug)) {
-    return checkoutPath(checkoutProductForSlug(slug));
-  }
-  return PRIMARY_CHECKOUT_PATH;
+export function affiliateHrefForContentSlugLocal(slug: string): string {
+  return affiliateHrefForContentSlug(slug);
 }
+
+const LINK_PLACEHOLDER_RE =
+  /\[([^\]]+)\]\(AFFILIATE_LINK_PLACEHOLDER\)|\[([^\]]+)\]\(CHECKOUT_LINK_PLACEHOLDER\)/g;
 
 export function injectAffiliateLinks(markdownBody: string, slug: string): string {
-  const href = affiliateHrefForContentSlug(slug);
-  return preprocessMarkdownBody(markdownBody).split(CHECKOUT_PLACEHOLDER).join(href);
+  const body = preprocessMarkdownBody(markdownBody);
+  return body.replace(LINK_PLACEHOLDER_RE, (_match, labelA, labelB) => {
+    const label = labelA ?? labelB ?? '';
+    const href = affiliateHrefForLinkLabel(label, slug);
+    return `[${label}](${href})`;
+  });
 }
 
 /** Content HTML is compiled ahead of render, so the token has to be replaced there too. */
@@ -33,9 +41,7 @@ export function injectAffiliateLinksInEntry<T extends { body?: string; rendered?
   entry: T,
   slug: string,
 ): T {
-  const href = affiliateHrefForContentSlug(slug);
-  const swap = (value: string) =>
-    preprocessMarkdownBody(value).split(CHECKOUT_PLACEHOLDER).join(href);
+  const swap = (value: string) => injectAffiliateLinks(value, slug);
   const rendered = entry.rendered?.html
     ? { ...entry.rendered, html: swap(entry.rendered.html) }
     : entry.rendered;
@@ -47,16 +53,17 @@ export function injectAffiliateLinksInEntry<T extends { body?: string; rendered?
 }
 
 export function checkoutProductForSlug(slug: string): CheckoutProduct {
-  const normalized = normalizeSlug(slug);
-  if (normalized.includes('cloud-dma')) return 'cloudDma';
-  if (normalized.includes('hwid-spoofer')) return 'hwidSpoofer';
-  if (normalized.includes('skin-changer')) return 'skinChanger';
-  if (normalized.includes('game-accounts')) return 'ugc';
-  return 'mainProduct';
+  return checkoutProductForPageSlug(slug);
+}
+
+export function checkoutPathFromProduct(product: CheckoutProduct): string {
+  return checkoutBridgePath(product);
 }
 
 /** Sidebar / panel product id for Markdown SEO pages (null → show hub chooser). */
 export function checkoutPanelProductId(slug: string): CheckoutProductId | null {
   const match = catalogProductByPagePath(slug);
-  return match && match.pagePath !== '/' ? match.id : null;
+  return match ? match.id : null;
 }
+
+export { AFFILIATE_LINK_PLACEHOLDER };

@@ -1,28 +1,26 @@
 ---
 import { t } from '../i18n';
 import { CHECKOUT_HUB_PATH } from '../config/checkout';
+import { checkoutHrefForProductId } from '../data/checkoutProducts';
+import { checkoutPanelProductId } from '../utils/affiliateLinks';
 import { Button } from '@/components/starwind/button';
 import Icon from './icons/Icon.astro';
 import { SITE_LOGO_ALT } from '../utils/imageAlt';
-import type { IconName } from './icons/types';
+import { SITE_NAV_ICONS } from '../data/siteNav';
 import '../styles/site-header.css';
 import '../styles/brand-glow.css';
 
-const navIcons: Record<string, IconName> = {
-  '/': 'navCheats',
-  '/apex-legends-cloud-dma/': 'dmaHardware',
-  '/apex-legends-hwid-spoofer/': 'shield',
-  '/apex-legends-skin-changer/': 'sidebarSkin',
-  '/apex-legends-game-accounts/': 'users',
-  '/blog/': 'navBlog',
-  '/forum/': 'messageCircle',
-};
-
-/** One global header on every route — product-specific checkout stays in page panels. */
-const purchaseUrl = CHECKOUT_HUB_PATH;
+const headerPath =
+  Astro.url.pathname.endsWith('/') || Astro.url.pathname === ''
+    ? Astro.url.pathname || '/'
+    : `${Astro.url.pathname}/`;
+const headerProductId = checkoutPanelProductId(headerPath);
+const purchaseUrl = headerProductId
+  ? checkoutHrefForProductId(headerProductId)
+  : CHECKOUT_HUB_PATH;
 
 const navLinkClass =
-  'nav-link flex shrink-0 items-center gap-1 rounded-lg px-2 py-2 text-xs font-medium leading-none text-muted-foreground transition-colors hover:bg-muted hover:text-foreground xl:gap-1.5 xl:px-2.5 xl:text-sm';
+  'nav-link flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium leading-none text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:px-3 xl:gap-2 xl:px-4 xl:text-sm';
 ---
 
 <header class="pointer-events-none fixed inset-x-0 top-0 z-50" data-site-header>
@@ -36,7 +34,7 @@ const navLinkClass =
         class="site-header__brand inline-flex items-center gap-2 font-[family-name:var(--font-heading)] text-base font-normal tracking-tight lg:text-lg"
       >
         <img src="/apple-touch-icon.png" alt={SITE_LOGO_ALT} width="32" height="32" class="size-8 shrink-0 rounded-md" />
-        <span class="hidden truncate sm:inline">Apex Hacks</span>
+        <span class="hidden truncate sm:inline">{t.site.name}</span>
       </a>
 
       <nav
@@ -56,39 +54,58 @@ const navLinkClass =
             {...(link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {})}
           >
             <Icon
-              name={navIcons[link.href] ?? 'navFeatures'}
-              size={15}
-              class="hidden shrink-0 opacity-90 xl:inline-flex"
+              name={SITE_NAV_ICONS[link.href] ?? 'navFeatures'}
+              size={16}
+              class="inline-flex shrink-0 opacity-90"
+              aria-hidden="true"
             />
-            <span class="xl:hidden">{compactLabel}</span>
-            <span class="hidden xl:inline">{link.label}</span>
+            <span class="nav-link__label hidden min-w-0 truncate lg:inline xl:max-w-none">{link.label}</span>
+            <span class="sr-only lg:hidden">{compactLabel}</span>
           </a>
           );
         })}
       </nav>
 
       <div class="site-header__actions">
-        <details class="site-header__menu lg:hidden" data-mobile-nav>
+        <details
+          class="site-header__menu lg:hidden"
+          data-mobile-nav
+          data-menu-open-label={t.ui.menuOpen}
+          data-menu-close-label={t.ui.menuClose}
+        >
           <summary
-            class="inline-flex size-9 list-none items-center justify-center rounded-lg border border-border/80 bg-background/50 text-foreground transition-colors hover:bg-muted"
+            class="inline-flex list-none items-center justify-center rounded-lg border border-border/80 bg-background/50 text-foreground transition-colors hover:bg-muted"
             aria-label={t.ui.menuOpen}
+            aria-expanded="false"
+            aria-haspopup="true"
+            data-mobile-nav-trigger
           >
-            <Icon name="menu" size={20} />
+            <Icon name="menu" size={20} class="site-header__menu-icon-open" aria-hidden="true" />
+            <Icon name="x" size={20} class="site-header__menu-icon-close" aria-hidden="true" />
           </summary>
+          <button
+            type="button"
+            class="site-header__menu-backdrop"
+            tabindex="-1"
+            aria-label="Close menu"
+            data-mobile-nav-backdrop
+          />
           <nav
             class="site-header__menu-panel"
             aria-label="Mobile primary"
             data-lenis-prevent
             data-native-scroll
+            id="site-mobile-nav-panel"
           >
             {t.nav.map((link) => (
               <a
                 href={link.href}
                 class="site-header__menu-link"
                 data-nav-link
+                aria-label={link.ariaLabel ?? link.label}
                 {...(link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {})}
               >
-                <Icon name={navIcons[link.href] ?? 'navFeatures'} size={18} class="shrink-0 opacity-90" />
+                <Icon name={SITE_NAV_ICONS[link.href] ?? 'navFeatures'} size={18} class="shrink-0 opacity-90" aria-hidden="true" />
                 {link.label}
               </a>
             ))}

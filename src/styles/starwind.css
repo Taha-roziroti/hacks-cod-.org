@@ -74,6 +74,7 @@
 }
 
 @import "./codcheat-palette.css";
+@import "./fonts-display.css";
 
 :root {
   --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;

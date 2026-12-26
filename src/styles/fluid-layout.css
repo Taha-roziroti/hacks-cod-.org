@@ -1,0 +1,44 @@
+/* Fluid root type + layout caps — stable from ~80%–125% browser zoom and across viewports. */
+
+html {
+  font-size: clamp(14px, 0.75rem + 0.42vw, 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:root {
+  --layout-gutter: clamp(1rem, 2.5vw, 2.25rem);
+  --layout-max: min(92rem, 100vw - var(--layout-gutter) * 2);
+  --layout-max-reading: min(72rem, 100vw - var(--layout-gutter) * 2);
+}
+
+body {
+  min-width: 0;
+}
+
+#main-content {
+  min-width: 0;
+}
+
+.hero-layout-shell,
+.site-header__glow-shell {
+  width: 100%;
+  max-width: var(--layout-max);
+}
+
+:where(img, video, svg, canvas) {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.content-link-card__media img) {
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --layout-gutter: clamp(1.25rem, 1.5vw, 2rem);
+  }
+}

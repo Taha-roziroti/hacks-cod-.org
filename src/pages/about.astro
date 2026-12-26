@@ -9,7 +9,6 @@ import { injectAffiliateLinksInEntry } from '../utils/affiliateLinks';
 import { getPageSeoEntry } from '../config/pageSeo';
 import { breadcrumbSchema, webPageSchema } from '../utils/schema';
 import { ogImageForPath } from '../data/site';
-import { CHECKOUT_HUB_PATH } from '../config/checkout';
 import { ROUTES } from '../utils/path';
 
 const seo = getPageSeoEntry('/about/')!;
@@ -43,10 +42,7 @@ const jsonLd = [
       <div
         class="not-prose mt-12 flex flex-col items-stretch gap-3 border-t border-border pt-8 sm:flex-row sm:flex-wrap sm:justify-center"
       >
-        <Button as="a" href={CHECKOUT_HUB_PATH} variant="primary" size="lg" class="sm:min-w-[12rem]">
-          Buy now
-        </Button>
-        <Button as="a" href={ROUTES.review} variant="outline" size="lg" class="sm:min-w-[12rem]">
+        <Button as="a" href={ROUTES.review} variant="primary" size="lg" class="sm:min-w-[12rem]">
           Compare modules
         </Button>
         <Button as="a" href={ROUTES.blog} variant="outline" size="sm" class="sm:w-auto w-full">

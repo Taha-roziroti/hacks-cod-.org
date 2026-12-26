@@ -25,8 +25,11 @@ function shot(still: (typeof PRODUCT_STILLS)[keyof typeof PRODUCT_STILLS]): Show
   };
 }
 
-/** Metadata for page previews and legacy gallery hooks (no overlap with carousel stills). */
-export const SHOWCASE_SHOTS: ShowcaseShot[] = [shot(PRODUCT_STILLS.cloudDmaDashboard)];
+export const SHOWCASE_SHOTS: ShowcaseShot[] = [
+  shot(PRODUCT_STILLS.mainProductMenu),
+  shot(PRODUCT_STILLS.worldVisualsUi),
+  shot(PRODUCT_STILLS.gameplayEsp),
+];
 
 const slide = (still: (typeof PRODUCT_STILLS)[keyof typeof PRODUCT_STILLS], caption: string, captionDesc: string) =>
   ({
@@ -38,40 +41,50 @@ const slide = (still: (typeof PRODUCT_STILLS)[keyof typeof PRODUCT_STILLS], capt
     height: still.height,
   }) as const;
 
-/** Homepage hero gallery (6 slides, autoplay + fade). */
+/**
+ * Homepage hero gallery (8 slides). Order alternates menu UI, gameplay, and
+ * product art so consecutive slides do not look the same.
+ */
 export const HERO_SHOWCASE_SLIDES = [
-  {
-    src: '/images/hero/apex-legends-heroes.webp',
-    alt: 'Apex Legends heroes lineup with official game logo',
-    caption: 'Apex Legends PC roster',
-    captionDesc: 'Official Legends promotional artwork on the HacksApex homepage.',
-    width: 1024,
-    height: 576,
-  },
   slide(
-    PRODUCT_STILLS.fpsCombatTracers,
-    'Combat overlay example',
-    'Indoor firefight with tracers and enemy markers.',
+    PRODUCT_STILLS.gameplayScene,
+    'In-match view',
+    'Live Valorant footage with player overlays enabled.',
   ),
   slide(
-    PRODUCT_STILLS.aimbotFovSnap,
-    'Aimbot FOV example',
-    'FOV ring, snap lines, and labeled enemy boxes.',
-  ),
-  slide(
-    PRODUCT_STILLS.espGlowTracers,
-    'ESP glow example',
-    'Glowing enemy highlight with tracer lines on a rooftop.',
+    PRODUCT_STILLS.playerVisualsUi,
+    'Player visuals',
+    'Health, shields, agent info, boxes, snaplines and distance controls.',
   ),
   slide(
     PRODUCT_STILLS.cloudDmaDashboard,
-    'Cloud DMA dashboard',
-    'Hyper-V, TPM, and Secure Boot status in the Cloud DMA panel.',
+    'Cloud DMA',
+    'Hyper-V virtual environment on one PC with encrypted activation.',
   ),
   slide(
-    PRODUCT_STILLS.gameplayIndoorSquad,
-    'Squad combat scene',
-    'Indoor Apex firefight with teammates and match HUD.',
+    PRODUCT_STILLS.gameplayEsp,
+    'ESP in action',
+    'Distance labels, boxes, and agent readouts during a round.',
+  ),
+  slide(
+    PRODUCT_STILLS.aimbotFovSnap,
+    'Aimbot settings',
+    'FOV, smoothness, speed, stickiness, and draw FOV options.',
+  ),
+  slide(
+    PRODUCT_STILLS.promoHero,
+    'Product lineup',
+    'Main Valorant build plus Cloud DMA, spoofer, skins, and accounts.',
+  ),
+  slide(
+    PRODUCT_STILLS.worldVisualsUi,
+    'World visuals',
+    'Ability, trap and spike information with per-agent toggles.',
+  ),
+  slide(
+    PRODUCT_STILLS.hwidSpooferUi,
+    'HWID Spoofer',
+    'Hardware utility with cleaner and TPM 2.0 support.',
   ),
 ] as const;
 
@@ -80,4 +93,4 @@ export const PRIMARY_SHOWCASE_IMAGE = SHOWCASE_SHOTS[0]!.src;
 export const HERO_BRAND_IMAGE = GAMEPLAY_IMAGES.brandMark;
 
 /** Responsive preload for LCP (first hero slide). */
-export const HERO_SECTION_LCP_PRELOAD = '/images/hero/apex-legends-heroes-1920.webp';
+export const HERO_SECTION_LCP_PRELOAD = HERO_SHOWCASE_SLIDES[0]!.src;

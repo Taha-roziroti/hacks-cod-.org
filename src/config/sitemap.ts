@@ -46,13 +46,13 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
     return item;
   }
 
-  if (path === '/apex-legends-cloud-dma/') {
+  if (path === '/cloud-dma/') {
     item.priority = 0.9;
     item.changefreq = 'weekly';
     return item;
   }
 
-  if (path === '/apex-legends-cheats-review/') {
+  if (path === '/review/') {
     item.priority = 0.85;
     item.changefreq = 'monthly';
     return item;

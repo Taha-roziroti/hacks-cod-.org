@@ -24,7 +24,15 @@
   }
   .blog-page-shell,
   .forum-page {
-    padding-inline: 1rem;
+    padding-inline: var(--layout-gutter, 1rem);
+  }
+
+  .site-breadcrumbs {
+    margin-bottom: 0.85rem;
+  }
+
+  #main-content > :first-child:not(#hero) {
+    padding-top: calc(var(--floating-nav-clearance) + 1.25rem);
   }
   .forum-hero {
     flex-direction: column;
@@ -47,9 +55,6 @@
   }
   .money-page-shell--guide :where(h1) {
     font-size: 1.75rem;
-  }
-  .share-links {
-    padding-inline: 1rem;
   }
   .content-markdown :where(table) {
     display: block;

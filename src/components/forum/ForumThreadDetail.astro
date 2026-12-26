@@ -110,7 +110,7 @@ const started = post.postedAt ? formatForumTimestamp(post.postedAt) : post.age;
                   </span>
                   <span>
                     <a href={withTrailingSlash(`/forum/${item.slug}`)}>
-                      From {post.flair ?? post.category} — open {item.flair ?? item.category} lane
+                      Open lane {item.slug} from {post.slug}
                     </a>
                     <small>{item.lastReplyLabel ?? item.age}</small>
                   </span>
@@ -124,13 +124,13 @@ const started = post.postedAt ? formatForumTimestamp(post.postedAt) : post.age;
       <div class="forum-side-card">
         <h3 class="forum-side-heading">Lane rules</h3>
         <ol class="forum-rules">
-          <li>No “undetected forever” claims without a dated source.</li>
-          <li>Account appeals go through EA—we cannot pull case IDs.</li>
-          <li>Harassment and doxxing get removed on sight (when moderation is live).</li>
+          <li>[Section paragraph] Lane rule one placeholder.</li>
+          <li>[Section paragraph] Lane rule two placeholder.</li>
+          <li>[Section paragraph] Lane rule three placeholder.</li>
         </ol>
       </div>
 
-      <p class="forum-sidebar-foot">HacksApex forum · read-only snapshot</p>
+      <p class="forum-sidebar-foot">[Site name] forum · read-only snapshot</p>
     </aside>
   </div>
 </div>

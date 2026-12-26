@@ -1,5 +1,11 @@
 ---
 import '../../styles/forum.css';
+import '../../styles/content-enhancements.css';
+import '../../styles/content-markdown.css';
+import '../../styles/forum-content.css';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import { FORUM_HUB_MEDIA } from '../../data/forumThreadMedia';
+import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../../utils/responsiveImage';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ForumPostCard from '../../components/forum/ForumPostCard.astro';
@@ -23,7 +29,7 @@ const { Content } = await render(injectAffiliateLinksInEntry(entry, '/forum/'));
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Apex forum', path: '/forum/' },
+  { name: 'Valorant Hacks Forum', path: '/forum/' },
 ];
 
 const jsonLd = [
@@ -37,16 +43,20 @@ const jsonLd = [
 <BaseLayout title={seo.title} description={seo.description} ogImage={ogImageForPath('/forum/')} jsonLd={jsonLd}>
   <div class="forum-page py-10 md:py-14">
     <div class="mx-auto max-w-6xl px-5">
-      <Breadcrumbs items={breadcrumbs} class="mb-8" />
-      <header class="forum-hero">
-        <div>
-          <h1>
-            Apex <span>forum</span>
-          </h1>
-          <p class="forum-hero__copy">Archived threads—real dates, blunt replies, no backend posting yet.</p>
-        </div>
-      </header>
-      <article class="content-markdown max-w-3xl mb-10" data-content-body>
+      <Breadcrumbs items={breadcrumbs} class="mb-4 w-full sm:mb-8" />
+      <p class="forum-results-count mb-0">Browse every starter below—open a thread for screenshots and controls.</p>
+      <article class="content-markdown forum-hub-intro forum-content-shell mb-10" data-content-body>
+        <figure class="forum-hub-figure">
+          <ResponsiveImage
+            src={FORUM_HUB_MEDIA.src}
+            alt={FORUM_HUB_MEDIA.alt}
+            width={FORUM_HUB_MEDIA.width}
+            height={FORUM_HUB_MEDIA.height}
+            widths={HERO_IMAGE_WIDTHS}
+            sizes="(min-width: 1024px) 46rem, 100vw"
+            loading="eager"
+          />
+        </figure>
         <Content />
       </article>
       <div class="forum-post-list">

@@ -101,22 +101,74 @@ function initThemeMetaColor() {
   if (metaTheme) metaTheme.content = '#0d0a14';
 }
 
+function mobileNavLabels(nav: HTMLDetailsElement) {
+  return {
+    open: nav.dataset.menuOpenLabel ?? 'Open menu',
+    close: nav.dataset.menuCloseLabel ?? 'Close menu',
+  };
+}
+
+function setMobileNavOpen(nav: HTMLDetailsElement, open: boolean) {
+  nav.open = open;
+  document.body.classList.toggle('site-mobile-nav-open', open);
+  const trigger = nav.querySelector<HTMLElement>('[data-mobile-nav-trigger]');
+  const labels = mobileNavLabels(nav);
+  trigger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+  trigger?.setAttribute('aria-label', open ? labels.close : labels.open);
+}
+
 function initMobileNav() {
   document.querySelectorAll<HTMLDetailsElement>('details[data-mobile-nav]').forEach((nav) => {
+    const trigger = nav.querySelector<HTMLElement>('[data-mobile-nav-trigger]');
+    const backdrop = nav.querySelector<HTMLElement>('[data-mobile-nav-backdrop]');
+    const panel = nav.querySelector('#site-mobile-nav-panel');
+    if (panel && trigger) {
+      trigger.setAttribute('aria-controls', panel.id);
+    }
+
+    const close = () => setMobileNavOpen(nav, false);
+
     nav.addEventListener('toggle', () => {
-      if (!nav.open) return;
+      const open = nav.open;
+      const labels = mobileNavLabels(nav);
+      document.body.classList.toggle('site-mobile-nav-open', open);
+      trigger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      trigger?.setAttribute('aria-label', open ? labels.close : labels.open);
+
+      if (!open) return;
+
+      const firstLink = nav.querySelector<HTMLAnchorElement>('.site-header__menu-link');
+      firstLink?.focus();
+
       const onPointerDown = (event: PointerEvent) => {
         const target = event.target as Node | null;
         if (target && nav.contains(target)) return;
-        nav.open = false;
+        close();
         document.removeEventListener('pointerdown', onPointerDown);
       };
+
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+          trigger?.focus();
+          document.removeEventListener('keydown', onKeyDown);
+        }
+      };
+
       document.addEventListener('pointerdown', onPointerDown);
+      document.addEventListener('keydown', onKeyDown);
+    });
+
+    backdrop?.addEventListener('click', (event) => {
+      event.preventDefault();
+      close();
+      trigger?.focus();
     });
 
     nav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        nav.open = false;
+        close();
       });
     });
   });

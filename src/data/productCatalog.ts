@@ -26,18 +26,18 @@ export const MAIN_PRODUCT_CHECKOUT = checkoutPath('mainProduct');
 export const CLOUD_DMA_CHECKOUT = checkoutPath('cloudDma');
 export const HWID_SPOOFER_CHECKOUT = checkoutPath('hwidSpoofer');
 
-export const mainProductOffers = [{ name: 'Apex Legends software', priceUsd: 0, url: MAIN_PRODUCT_CHECKOUT }] as const;
+export const mainProductOffers = [{ name: '[Product name]', priceUsd: 0, url: MAIN_PRODUCT_CHECKOUT }] as const;
 
 export const mainProductOfferSet = mainProductOffers;
 
 export const cloudDmaOffer = {
-  name: 'Cloud DMA',
+  name: '[Product name] Add-on A',
   priceUsd: 0,
   url: CLOUD_DMA_CHECKOUT,
 } as const;
 
 export const hwidSpooferOffer = {
-  name: 'HWID Spoofer',
+  name: '[Product name] Utility B',
   priceUsd: 0,
   url: HWID_SPOOFER_CHECKOUT,
 } as const;

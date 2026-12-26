@@ -5,30 +5,31 @@
 
 .home-product-showcase__title {
   margin: 0 0 0.75rem;
-  font-family: var(--font-heading, ui-sans-serif, system-ui, sans-serif);
-  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: none;
   color: var(--foreground);
 }
 
 .home-product-showcase__lead {
   margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.62;
   color: var(--muted-foreground);
 }
 
 .home-product-showcase__list {
   display: flex;
   flex-direction: column;
-  gap: 2.75rem;
+  gap: 2rem;
 }
 
 @media (min-width: 768px) {
   .home-product-showcase__list {
-    gap: 3.25rem;
+    gap: 2.35rem;
   }
 }
 
@@ -40,8 +41,10 @@
 
 @media (min-width: 768px) {
   .home-product-showcase__row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2rem 2.5rem;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 1.35rem 2rem;
+    max-width: 52rem;
+    margin-inline: auto;
   }
 
   .home-product-showcase__row--reverse .home-product-showcase__media {
@@ -60,10 +63,17 @@
 .home-product-showcase__img {
   display: block;
   width: 100%;
+  max-height: 13.5rem;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
   background: #000;
+}
+
+@media (min-width: 768px) {
+  .home-product-showcase__img {
+    max-height: 12.5rem;
+  }
 }
 
 .home-product-showcase__copy {
@@ -71,6 +81,9 @@
 }
 
 .home-product-showcase__row-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
   margin: 0 0 0.65rem;
   font-size: 1.25rem;
   font-weight: 600;
@@ -78,8 +91,21 @@
   color: var(--foreground);
 }
 
+.home-product-showcase__row-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, var(--border));
+  background: color-mix(in oklab, var(--muted) 75%, transparent);
+  color: var(--primary);
+}
+
 .home-product-showcase__row-text {
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: 1.0625rem;
   line-height: 1.7;
   color: var(--muted-foreground);

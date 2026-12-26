@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductShowcase from '../../components/ProductShowcase.astro';
+import { itemListSchema, webPageSchema } from '../../utils/schema';
+import { ogImageForPath } from '../../data/site';
+import { PLACEHOLDER_COPY } from '../../data/placeholders';
+import { PRODUCT_SHOWCASE_ROWS, PRODUCTS_PAGE_PATH } from '../../data/productShowcase';
+
+const title = 'Valorant Hacks Products | Full Lineup';
+const description =
+  'Compare Valorant Hacks, Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts on one page—screenshots and requirements for each SKU.';
+
+const jsonLd = [
+  webPageSchema({ name: title, description, url: PRODUCTS_PAGE_PATH }),
+  itemListSchema(
+    PRODUCT_SHOWCASE_ROWS.map((row) => ({
+      name: row.title,
+      url: `${PRODUCTS_PAGE_PATH}#${row.id}`,
+    })),
+  ),
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage={ogImageForPath(PRODUCTS_PAGE_PATH)}>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: PRODUCTS_PAGE_PATH },
+    ]}
+  />
+  <ProductShowcase
+    heading="Valorant Hacks product lineup"
+    lead="All five products live on this page. Review screenshots and copy for each SKU, then use Buy now in the header when you are ready."
+  />
+</BaseLayout>

@@ -65,7 +65,7 @@ const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
               width={img.width ?? 1024}
               height={img.height ?? 576}
               widths={imageWidths}
-              direct={isHero}
+              direct={false}
               loading={i === 0 ? 'eager' : 'lazy'}
               fetchPriority={isHero && i === 0 ? 'high' : undefined}
               sizes={imageSizes}
@@ -92,10 +92,22 @@ const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
         </CarouselItem>
       ))}
     </CarouselContent>
-    {!isHero && images.length > 1 && (
+    {images.length > 1 && (
       <>
-        <CarouselPrevious class="left-2" />
-        <CarouselNext class="right-2" />
+        <CarouselPrevious
+          class:list={[
+            isHero
+              ? 'left-3 top-1/2 z-20 -translate-y-1/2 border-white/25 bg-black/55 text-white backdrop-blur-sm hover:bg-black/75'
+              : 'left-2',
+          ]}
+        />
+        <CarouselNext
+          class:list={[
+            isHero
+              ? 'right-3 top-1/2 z-20 -translate-y-1/2 border-white/25 bg-black/55 text-white backdrop-blur-sm hover:bg-black/75'
+              : 'right-2',
+          ]}
+        />
       </>
     )}
   </Carousel>

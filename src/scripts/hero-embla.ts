@@ -1,9 +1,11 @@
-export const HERO_AUTOPLAY_MS = 5200;
+export const HERO_AUTOPLAY_MS = 3500;
 const DESKTOP_MQ = '(min-width: 1024px)';
 
 type EmblaApi = {
   selectedScrollSnap: () => number;
   scrollTo: (n: number) => void;
+  scrollPrev: () => void;
+  scrollNext: () => void;
   on: (event: string, cb: () => void) => void;
 };
 
@@ -99,7 +101,19 @@ async function initHeroCarousels(root: ParentNode = document) {
       plugins: slideCount > 1 ? [fade, autoplay] : [fade],
     });
 
-    bindHeroDots(wrapper as HTMLElement, instance.api as EmblaApi, autoplay);
+    const api = instance.api as EmblaApi;
+    bindHeroDots(wrapper as HTMLElement, api, autoplay);
+
+    const prev = carouselRoot.querySelector<HTMLButtonElement>('[data-slot="carousel-previous"]');
+    const next = carouselRoot.querySelector<HTMLButtonElement>('[data-slot="carousel-next"]');
+    prev?.addEventListener('click', () => {
+      api.scrollPrev();
+      autoplay.stop();
+    });
+    next?.addEventListener('click', () => {
+      api.scrollNext();
+      autoplay.stop();
+    });
 
     const pauseWhenHidden = () => {
       if (document.hidden) autoplay.stop();

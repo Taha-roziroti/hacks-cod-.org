@@ -5,22 +5,36 @@ interface Props {
   slug: string;
   upvotes: number;
   detail?: boolean;
+  static?: boolean;
 }
 
-const { slug, upvotes, detail = false } = Astro.props;
+const { slug, upvotes, detail = false, static: isStatic = false } = Astro.props;
 ---
 
 <div
-  class:list={['forum-vote', detail && 'forum-vote--detail']}
-  data-forum-vote
+  class:list={['forum-vote', detail && 'forum-vote--detail', isStatic && 'forum-vote--static']}
+  data-forum-vote={isStatic ? undefined : true}
   data-post-slug={slug}
   data-upvotes={upvotes}
 >
-  <button type="button" data-vote-up aria-pressed="false">
-    <Icon name="chevronDown" size={16} aria-hidden="true" />
-  </button>
-  <strong data-vote-count>{upvotes}</strong>
-  <button type="button" disabled aria-hidden="true" tabindex="-1">
-    <Icon name="chevronDown" size={16} />
-  </button>
+  {
+    isStatic ? (
+      <>
+        <span class="forum-vote__static-icon" aria-hidden="true">
+          <Icon name="messageCircle" size={16} />
+        </span>
+        <strong class="forum-vote__static-label">Starter</strong>
+      </>
+    ) : (
+      <>
+        <button type="button" data-vote-up aria-pressed="false">
+          <Icon name="chevronDown" size={16} aria-hidden="true" />
+        </button>
+        <strong data-vote-count>{upvotes}</strong>
+        <button type="button" disabled aria-hidden="true" tabindex="-1">
+          <Icon name="chevronDown" size={16} />
+        </button>
+      </>
+    )
+  }
 </div>

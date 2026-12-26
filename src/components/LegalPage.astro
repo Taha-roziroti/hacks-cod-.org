@@ -3,7 +3,6 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { Button } from '@/components/starwind/button';
 import { Prose } from '@/components/starwind/prose';
 import { ROUTES } from '../utils/path';
-import { CHECKOUT_HUB_PATH } from '../config/checkout';
 
 interface Props {
   title: string;
@@ -49,9 +48,6 @@ const {
     </Prose>
 
     <div class="mt-12 flex flex-wrap justify-center gap-3 border-t border-border pt-8">
-      <Button as="a" href={CHECKOUT_HUB_PATH} variant="primary" size="sm">
-        Buy now
-      </Button>
       <Button as="a" href={ROUTES.home} variant="outline" size="sm">{homeLabel}</Button>
     </div>
   </div>

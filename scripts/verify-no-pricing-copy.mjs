@@ -29,7 +29,7 @@ const PATTERNS = [
 const SOURCE_FILES = [
   path.join(process.cwd(), 'content'),
   path.join(process.cwd(), 'src', 'config', 'pageSeo.ts'),
-  path.join(process.cwd(), 'src', 'data', 'homeProductShowcase.ts'),
+  path.join(process.cwd(), 'src', 'data', 'productShowcase.ts'),
   path.join(process.cwd(), 'src', 'components', 'checkout'),
   path.join(process.cwd(), 'src', 'components', 'product'),
   path.join(process.cwd(), 'src', 'components', 'ProductsSection.astro'),

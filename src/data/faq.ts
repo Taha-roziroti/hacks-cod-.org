@@ -38,7 +38,7 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: 'faqStatus',
     q: '[FAQ question] What do feature labels mean?',
     a: a(
-      `[FAQ answer] Placeholder answer with a link to ${link('Javelin anti-cheat explainer', SITE_ROUTES.blogJavelin)}.`,
+      `[FAQ answer] Placeholder answer with a link to ${link('[Link label] Aimbot settings guide', SITE_ROUTES.blogValorantAimbot)}.`,
     ),
   },
   {
@@ -47,7 +47,7 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: 'faqDiscordHelp',
     q: '[FAQ question] Where are PC requirements listed?',
     a: a(
-      `[FAQ answer] Placeholder answer linking to ${link('Cloud DMA explainer', SITE_ROUTES.blogCloudDma)} and the ${link('Cloud DMA compatibility thread', SITE_ROUTES.forumCloudDma)}.`,
+      `[FAQ answer] Placeholder answer linking to ${link('[Link label] Cloud DMA guide', SITE_ROUTES.blogCloudDmaValorant)} and the ${link('[Link label] Cloud DMA setup thread', SITE_ROUTES.forumCloudDmaSetup)}.`,
     ),
   },
   {
@@ -56,7 +56,7 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: 'faqComparePlans',
     q: '[FAQ question] Are third-party tools detected?',
     a: a(
-      `[FAQ answer] Placeholder safety answer with ${link('[Link label] anti-cheat guide', SITE_ROUTES.blogAntiCheat)} and ${link('[Link label] detection thread', SITE_ROUTES.forumDetection)}.`,
+      `[FAQ answer] Placeholder safety answer with ${link('[Link label] aimbot settings guide', SITE_ROUTES.blogValorantAimbot)} and ${link('[Link label] aimbot smoothness thread', SITE_ROUTES.forumAimbotSmoothness)}.`,
     ),
   },
 ];

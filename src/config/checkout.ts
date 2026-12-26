@@ -107,9 +107,5 @@ export function resolveCheckoutHref(href: string): string {
   if (href.includes('%2Fproducts%2Fugc') || href.includes('/products/ugc')) {
     return checkoutPath('ugc');
   }
-  if (href.includes('%2Fproducts%2Fapex-legends') || href.includes('/products/apex-legends')) {
-    return checkoutPath('mainProduct');
-  }
-
   return href;
 }

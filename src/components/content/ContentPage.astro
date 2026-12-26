@@ -7,12 +7,7 @@ import AdditionalCostsCallout from '../checkout/AdditionalCostsCallout.astro';
 import ContentFigures from './ContentFigures.astro';
 import ContentHeroImage from './ContentHeroImage.astro';
 import { defaultWebpSrc, HERO_IMAGE_WIDTHS } from '../../utils/responsiveImage';
-import {
-  breadcrumbsForRoute,
-  defaultEndCtaHref,
-  jsonLdForContentPage,
-} from '../../utils/contentPageJsonLd';
-import { Button } from '@/components/starwind/button';
+import { breadcrumbsForRoute, jsonLdForContentPage } from '../../utils/contentPageJsonLd';
 import { loadContentPage } from '../../utils/loadContentPage';
 import { getPageSeoEntry } from '../../config/pageSeo';
 import { INDEXABLE_MONEY_ROUTES } from '../../../config/site.mjs';
@@ -45,9 +40,6 @@ const jsonLd = jsonLdForContentPage({
   schemaTypes,
   articlePublished: 'articlePublished' in data ? data.articlePublished : undefined,
 });
-const ctaHref =
-  ('endCtaHref' in data ? data.endCtaHref : undefined) ??
-  defaultEndCtaHref(route, 'checkout' in data ? data.checkout : undefined);
 const sidebarDefaultProduct: CheckoutProductId =
   'checkout' in data && data.checkout === 'cloud-dma'
     ? 'cloud-dma'
@@ -184,11 +176,9 @@ const pageFaqTopics = pageFaqs ? faqFilterTopicsForItems(pageFaqs) : [];
   {
     data.endCtaLabel ? (
       <div class="border-t border-border bg-muted/20 py-10 md:py-12">
-        <div class="mx-auto flex max-w-6xl flex-col items-start gap-4 px-5" data-reveal="up">
+        <div class="mx-auto max-w-6xl px-5" data-reveal="up">
           <p class="text-lg font-semibold text-foreground">{data.endCtaLabel}</p>
-          <Button as="a" href={ctaHref} variant="primary" size="lg" class="rounded-xl">
-            Continue to checkout
-          </Button>
+          <p class="mt-2 text-sm text-muted-foreground">Use Buy now in the header when you are ready.</p>
         </div>
       </div>
     ) : null

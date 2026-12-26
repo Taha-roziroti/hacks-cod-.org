@@ -25,6 +25,7 @@ export interface ForumPost {
   comments: ForumComment[];
   sourceTitle?: string;
   sourcePath?: string;
+  siteAuthored?: boolean;
 }
 
 export const forumCategories = [

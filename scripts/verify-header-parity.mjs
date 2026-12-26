@@ -4,10 +4,10 @@ import path from 'node:path';
 const dist = path.join(process.cwd(), 'dist');
 const routes = [
   '/',
-  '/apex-legends-cloud-dma/',
-  '/apex-legends-hwid-spoofer/',
-  '/apex-legends-skin-changer/',
-  '/apex-legends-game-accounts/',
+  '/cloud-dma/',
+  '/hwid-spoofer/',
+  '/utility/',
+  '/addon/',
   '/blog/',
   '/forum/',
 ];
@@ -51,14 +51,14 @@ for (const route of routes) {
   }
 }
 
-if (reference && !reference.includes('Apex Hacks')) {
-  errors.push('Header brand must show “Apex Hacks”');
+if (reference && !reference.includes('[Site name]')) {
+  errors.push('Header brand must show “[Site name]” placeholder');
 }
 if (reference && reference.includes('Support') && reference.includes('aria-label="Primary"')) {
   errors.push('Primary nav must not include a Support link');
 }
-if (reference && !reference.includes('HWID Spoofer')) {
-  errors.push('Primary nav must include HWID Spoofer (full product catalog)');
+if (reference && !reference.includes('[Nav label] Utility B')) {
+  errors.push('Primary nav must include [Nav label] Utility B (full product catalog)');
 }
 
 if (errors.length) {

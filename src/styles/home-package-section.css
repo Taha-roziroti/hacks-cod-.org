@@ -1,0 +1,71 @@
+/* Homepage package overview — full-bleed ambience, wider readable column */
+
+.home-package-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home-package-section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 42% 65% at 0% 35%,
+      color-mix(in oklab, var(--primary) 14%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 38% 60% at 100% 55%,
+      color-mix(in oklab, var(--primary) 10%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(
+      105deg,
+      color-mix(in oklab, var(--muted) 35%, transparent) 0%,
+      transparent 28%,
+      transparent 72%,
+      color-mix(in oklab, var(--muted) 30%, transparent) 100%
+    );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+}
+
+.home-package-section__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--layout-max-reading, 72rem);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter, 1.25rem);
+}
+
+@media (min-width: 1024px) {
+  .home-package-section__inner {
+    max-width: var(--layout-max, min(88rem, 100vw - 2.5rem));
+  }
+}
+
+.content-markdown.home-page-shell .content-link-grid--spotlight {
+  margin-top: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.content-markdown.home-page-shell :where(h2) {
+  margin-top: 3.25rem;
+}
+
+.content-markdown.home-page-shell :where(h2:first-of-type) {
+  margin-top: 0.5rem;
+}
+
+.content-markdown.home-page-shell .content-link-grid--quad {
+  gap: 1.15rem;
+}
+
+@media (min-width: 1024px) {
+  .content-markdown.home-page-shell .content-link-grid--quad {
+    gap: 1.35rem 1.5rem;
+  }
+}

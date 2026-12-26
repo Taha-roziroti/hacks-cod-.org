@@ -39,20 +39,22 @@ export const en: Translations = {
   },
   nav: [...PRIMARY_SITE_NAV],
   hero: {
-    status: 'US · PC',
-    eyebrow: 'Apex Legends',
-    titleLine1: 'Apex Hacks',
-    titleLine2: 'Cheats and add-ons for PC. Use the nav to read each product, then checkout.',
-    subtitle: '',
+    status: 'Built for Windows 10 and 11 · 64-bit',
+    eyebrow: PLACEHOLDER_COPY.eyebrow,
+    titleLine1: PLACEHOLDER_COPY.title,
+    titleLine2:
+      'Private PC software with aimbot tuning, player ESP, ability world visuals, and saved configs—alongside Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts in the same catalog.',
+    subtitle:
+      'Open a product page to see the exact feature list, Windows build notes, and setup guides before you continue to checkout.',
     ctaPrimary: 'Buy now',
     ctaDiscord: 'Browse guides',
     modesLabel: 'Play modes',
     modes: ['[Mode label one]', '[Mode label two]'],
     metrics: [
-      { label: 'Products', strong: '5' },
-      { label: 'Updates', strong: 'Yes' },
-      { label: 'Delivery', strong: 'Digital' },
-      { label: 'Guides', strong: 'Free' },
+      { label: 'Products', strong: 'Streamproof' },
+      { label: 'Updates', strong: '24/7' },
+      { label: 'Forum', strong: 'Community' },
+      { label: 'Support', strong: 'Live' },
     ],
   },
   features: {
@@ -152,7 +154,7 @@ export const en: Translations = {
     ctaPrimary: '[Button label]',
     ctaSecondary: '[Button label two]',
     ctaPrimaryHref: '/go/',
-    ctaSecondaryHref: '/apex-legends-cloud-dma/',
+    ctaSecondaryHref: SITE_ROUTES.cloudDma,
     steps: [
       { step: '[Step label]', title: '[Step title]', desc: '[Step paragraph]' },
       { step: '[Step label two]', title: '[Step title two]', desc: '[Step paragraph two]' },
@@ -216,7 +218,7 @@ export const en: Translations = {
         href: SITE_ROUTES.home,
       },
       {
-        category: 'Add-on',
+        category: 'Infrastructure',
         title: 'Cloud DMA',
         subtitle: 'Hyper-V stack',
         desc: 'Single-PC Cloud DMA infrastructure required on compatible builds.',
@@ -247,7 +249,7 @@ export const en: Translations = {
         title: 'Game Accounts',
         subtitle: 'Credential SKU',
         desc: 'Account delivery with handoff window stated on checkout.',
-        features: ['Platform line item', 'Delivery channel', 'EA policy reminder', 'Receipt inbox'],
+        features: ['Platform line item', 'Delivery channel', 'Policy reminder', 'Receipt inbox'],
         more: 0,
         href: SITE_ROUTES.gameAccounts,
       },
@@ -289,7 +291,7 @@ export const en: Translations = {
     ctaLabel: 'Open checkout hub',
     ctaHref: PRIMARY_CHECKOUT_PATH,
     ctaSecondary: 'Read the single-PC notes',
-    ctaSecondaryHref: '/apex-legends-cloud-dma/',
+    ctaSecondaryHref: SITE_ROUTES.cloudDma,
     items: [
       {
         num: '01',
@@ -300,8 +302,8 @@ export const en: Translations = {
       {
         num: '02',
         phase: 'Compare',
-        title: 'Read Apex guides and forum threads',
-        desc: 'Anti-cheat explainers, Cloud DMA notes, and moderated discussions live under /blog/ and /forum/.',
+        title: '[Step title] Read guides and forum threads',
+        desc: '[Step paragraph] Guides and moderated discussions live under /blog/ and /forum/.',
       },
       {
         num: '03',
@@ -313,7 +315,7 @@ export const en: Translations = {
         num: '04',
         phase: 'Pay',
         title: 'Open checkout for your product',
-        desc: 'This site links to checkout. Billing and entitlement details are handled there.',
+        desc: 'Use the checkout link for your SKU. Billing and entitlement details are handled on the partner page.',
       },
     ],
   },
@@ -350,12 +352,9 @@ export const en: Translations = {
   },
   footer: {
     explore: 'Explore',
-    tagline: 'United States PC research on Apex Legends software, Cloud DMA requirements, and account risks.',
-    exploreLinks: PRIMARY_SITE_NAV.map(({ href, label, ariaLabel }) => ({
-      href,
-      label,
-      ariaLabel: ariaLabel ?? label,
-    })),
+    tagline:
+      'Guides, screenshots, and product pages for Valorant aimbot, ESP, Cloud DMA, and the rest of the lineup—pick a product, then finish purchase on checkout.',
+    exploreLinks: [],
     legal: 'Legal',
     privacy: 'Privacy',
     terms: 'Terms',
@@ -369,7 +368,7 @@ export const en: Translations = {
         {
           heading: 'Publisher',
           paragraphs: [
-            `${PLACEHOLDER_COPY.siteName} publishes and sells the Apex Legends software listed on this site. We are not the game publisher.`,
+            `[Section paragraph] ${PLACEHOLDER_COPY.siteName} publishes and sells the products listed on this site. We are not the game publisher.`,
             'Licenses ship after you finish payment on checkout.',
           ],
         },
@@ -377,7 +376,7 @@ export const en: Translations = {
           heading: 'What we publish',
           paragraphs: [
             '[Section paragraph] Placeholder description of published guides and help center articles.',
-            'Guide articles explain Windows builds, DMA add-ons when verified, and the difference between account and hardware enforcement.',
+            'Guide articles explain Windows builds, Cloud DMA when verified, and the difference between account and hardware enforcement.',
           ],
         },
         {
@@ -502,7 +501,7 @@ export const en: Translations = {
           heading: 'Guides and checkout',
           paragraphs: [
             'Guide copy describes products; checkout handles billing.',
-            'Optional DMA or HWID utilities may checkout separately. Refunds follow that product’s policy.',
+            'Cloud DMA and HWID Spoofer lines may checkout on their own receipts. Refunds follow that product’s policy.',
           ],
         },
         {
@@ -536,7 +535,7 @@ export const en: Translations = {
           heading: 'Proof on guides',
           paragraphs: [
             'Money pages pair showcase stills with feature lists.',
-            'Optional DMA or HWID SKUs carry separate refund windows—read the cart line before you pay.',
+            'Cloud DMA and HWID Spoofer SKUs carry separate refund windows—read the cart line before you pay.',
           ],
         },
         {
@@ -551,7 +550,7 @@ export const en: Translations = {
           paragraphs: [
             'Guides link to checkout; they do not list billing periods or amounts.',
             'Checkout handles bundles and regional rules when you pay.',
-            'Optional SKUs (DMA, HWID utilities) are governed by the refund paragraph on that line item.',
+            'Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts are governed by the refund paragraph on each line item.',
           ],
         },
         {

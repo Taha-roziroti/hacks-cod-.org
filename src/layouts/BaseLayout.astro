@@ -16,9 +16,7 @@ import { ogImageForPath } from '../data/site';
 import { siteIdentityGraph } from '../utils/siteIdentityGraph';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ShareLinks from '../components/ShareLinks.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { INDEXABLE_MONEY_ROUTES } from '../data/site';
 
 interface Props {
   title?: string;
@@ -61,16 +59,6 @@ const mergedJsonLd = jsonLd
   ? [...identityGraph, ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])]
   : identityGraph;
 
-const sharePaths = new Set<string>([
-  ...INDEXABLE_MONEY_ROUTES,
-  '/blog/',
-  '/forum/',
-  '/faq/',
-  '/about/',
-  '/privacy/',
-  '/terms/',
-]);
-const showShareLinks = sharePaths.has(pathname.endsWith('/') ? pathname : `${pathname}/`);
 ---
 
 <!doctype html>
@@ -82,7 +70,7 @@ const showShareLinks = sharePaths.has(pathname.endsWith('/') ? pathname : `${pat
         document.documentElement.classList.add('dark', 'fonts-pending');
       })();
     </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={t.site.name} />
@@ -141,14 +129,14 @@ const showShareLinks = sharePaths.has(pathname.endsWith('/') ? pathname : `${pat
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&display=optional"
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=optional"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&display=optional"
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=optional"
         rel="stylesheet"
       />
     </noscript>
@@ -163,7 +151,6 @@ const showShareLinks = sharePaths.has(pathname.endsWith('/') ? pathname : `${pat
     <main id="main-content">
       <slot />
     </main>
-    {showShareLinks ? <ShareLinks path={pathname} shareTitle={title} /> : null}
     <Footer logoAlt={logoAlt} />
     <script>
       import '../scripts/site.ts';

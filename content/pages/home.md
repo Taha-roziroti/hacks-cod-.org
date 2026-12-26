@@ -1,30 +1,38 @@
 ---
-title: "Apex Hacks | PC Cheats & Add-ons"
-description: "Apex Hacks sells PC cheats and add-ons. Read each product page, then open checkout."
+title: "Valorant Hacks | Aimbot & ESP Tools"
+description: "Explore Valorant hacks for Windows 10 and 11, with aim controls, player visuals, Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts. View the full lineup."
 slug: "/"
+schema:
+  - Product
+  - BreadcrumbList
 ---
 
-## Features
+# Valorant Hacks
 
-- Player ESP, Weapon ESP, Health Bar, Distance ESP, Box ESP, Skeleton ESP, Loot ESP
-- Advanced Aimbot
-- No Recoil
+Compare the main Valorant Hacks build with Cloud DMA, an HWID spoofer, a skin changer, and game accounts. The core software covers aimbot tuning, player ESP, world visuals, and configuration profiles on Windows 10 and Windows 11 (64-bit).
 
-<img src="/images/showcase/apex-fps-combat-tracers-indoor.webp" alt="First-person Apex Legends view with muzzle flash, flying shell casings and enemy markers down a corridor." width="1024" height="577" loading="lazy" decoding="async" />
+[[pills product-pills]]
 
-## Windows and Cloud DMA
+## Main Valorant Hacks product
 
-Windows 10 or 11, 64-bit. HVCI, Core Isolation, TPM, and Secure Boot must be **ON**.
+[[card main-product]]
 
-[Cloud DMA requirements write-up](/apex-legends-cloud-dma/) is required for full functionality on compatible builds.
+## Cloud DMA, HWID Spoofer, Skin Changer & Game Accounts
 
-<img src="/images/showcase/apex-esp-outdoor-knocked-highlight.webp" alt="Apex Legends outdoor map with an enemy highlighted in green and a knocked player outlined in blue." width="1024" height="576" loading="lazy" decoding="async" />
+These catalog products share the same checkout flow as the main VALORANT build. Each card opens the matching section on the products page with screenshots, requirements, and checkout.
 
-## Catalog
+[[cards product-tools]]
 
-- [Apex PC software](/) (core build)
-- [Cloud DMA add-on](/apex-legends-cloud-dma/)
-- [HWID utility write-up](/apex-legends-hwid-spoofer/)
-- [Skin Changer cosmetic page](/apex-legends-skin-changer/)
-- [Game Accounts listing](/apex-legends-game-accounts/)
-- [Software review write-up](/apex-legends-cheats-review/) (second layout of the same specs)
+## Guides
+
+[[pills guide-pills]]
+
+[[cards blog-featured]]
+
+Start with the guides hub when you need depth on aim settings, player ESP, world visuals, or configuration.
+
+## FAQ and forum
+
+[[cards help-links]]
+
+Read the product FAQ or browse forum threads when you want feature-specific answers.

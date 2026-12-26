@@ -58,21 +58,21 @@ export const landingProducts: LandingCatalogProduct[] = [
 
 export const guideCards = [
   {
-    title: 'Javelin anti-cheat explained',
+    title: '[Card title] Guide anti-cheat',
     desc: '[Card paragraph] Placeholder summary for the feature article.',
-    href: SITE_ROUTES.blogJavelin,
-    readLabel: 'Read Javelin explainer',
+    href: SITE_ROUTES.blogValorantAimbot,
+    readLabel: '[Button label] Read guide',
   },
   {
-    title: 'Apex Legends ESP explained',
-    desc: 'Player, loot, box, and skeleton ESP terminology tied to the published product listing.',
-    href: SITE_ROUTES.blogEsp,
-    readLabel: 'Read ESP guide',
+    title: '[Card title] Guide module B',
+    desc: '[Card paragraph] Placeholder summary for the module guide.',
+    href: SITE_ROUTES.blogModuleB,
+    readLabel: '[Button label] Read guide',
   },
   {
-    title: 'What is Cloud DMA?',
-    desc: 'Single-PC Hyper-V model, Windows requirements, and how it differs from external DMA hardware.',
-    href: SITE_ROUTES.blogCloudDma,
-    readLabel: 'Read Cloud DMA guide',
+    title: '[Card title] Guide hosting',
+    desc: '[Card paragraph] Placeholder summary for the hosting guide.',
+    href: SITE_ROUTES.blogHosting,
+    readLabel: '[Button label] Read guide',
   },
 ] as const;

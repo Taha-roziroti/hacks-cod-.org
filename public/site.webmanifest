@@ -1,12 +1,18 @@
 {
-  "name": "HacksApex",
-  "short_name": "HacksApex",
-  "description": "Apex Legends software research, Cloud DMA requirements, and account-risk guides.",
+  "name": "Valorant Hacks",
+  "short_name": "Valorant Hacks",
+  "description": "Valorant Hacks guides, product pages, and checkout links for aimbot, ESP, Cloud DMA, and related tools on Windows 10 and 11.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f0f14",
   "theme_color": "#0f0f14",
   "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/favicon-32.png",
       "sizes": "32x32",

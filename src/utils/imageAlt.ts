@@ -9,5 +9,5 @@ export const HERO_BACKGROUND_ALT = '[Image description]';
 export function blogFeaturedImageAlt(title: string, imageAlt?: string): string {
   if (imageAlt?.trim()) return imageAlt.trim();
   const cleaned = title.replace(/\s+/g, ' ').trim();
-  return cleaned || 'Apex Legends guide illustration';
+  return cleaned || '[Image description]';
 }

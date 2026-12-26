@@ -15,15 +15,15 @@ export const TITLE_PREFIX = PLACEHOLDER_COPY.title;
 export const PRODUCT_ID = `${SITE_URL}/#product`;
 
 export const SITE_PURPOSE =
-  'HacksApex publishes United States PC research on Apex Legends third-party software, Cloud DMA requirements, and account-risk explainers.';
+  '[Section paragraph] Site purpose placeholder describing what this website documents and sells.';
 
 export const SITE_ABOUT = [
-  'Apex Legends software overview',
-  'Cloud DMA requirements',
-  'Anti-cheat explainers',
-  'Community forum',
-  'Windows PC',
-  'Account risk guides',
+  '[Card title] Product overview',
+  '[Card title] Hosting requirements',
+  '[Card title] Policy explainers',
+  '[Card title] Community forum',
+  '[Card title] Desktop platform',
+  '[Card title] Account risk guides',
 ] as const;
 
 export const LISTED_PRICES = {
@@ -33,21 +33,25 @@ export const LISTED_PRICES = {
 } as const;
 
 export const SEO_ROUTE_INTENTS: Record<string, string> = {
-  '/': 'Apex Legends hacks, Apex Legends cheats, Apex hack, Apex cheats for PC',
-  [SITE_ROUTES.cloudDma]: 'Cloud DMA for Apex Legends',
-  [SITE_ROUTES.review]: 'Apex Legends cheats review',
-  [SITE_ROUTES.blog]: 'Apex Legends guides',
-  [SITE_ROUTES.blogJavelin]: 'Apex Legends Javelin anti-cheat',
-  [SITE_ROUTES.blogBanRisk]: 'Apex Legends cheat ban risk',
-  [SITE_ROUTES.blogAimbot]: 'Apex Legends aimbot explained',
-  [SITE_ROUTES.blogEsp]: 'Apex Legends ESP explained',
-  [SITE_ROUTES.blogCloudDma]: 'What is Cloud DMA',
-  [SITE_ROUTES.blogHwidBan]: 'Apex account ban vs HWID ban',
-  [SITE_ROUTES.forum]: 'Apex Legends cheats forum',
-  [SITE_ROUTES.forumDetection]: 'Apex Legends cheat detection reports',
-  [SITE_ROUTES.forumCloudDma]: 'Apex Legends Cloud DMA compatibility',
-  [SITE_ROUTES.forumHwid]: 'Apex Legends HWID spoofer compatibility',
-  [SITE_ROUTES.forumAppeals]: 'Apex Legends ban appeal questions',
+  '/': '[SEO keyword phrase] home',
+  [SITE_ROUTES.cloudDma]: '[SEO keyword phrase] add-on A',
+  [SITE_ROUTES.review]: '[SEO keyword phrase] review',
+  [SITE_ROUTES.blog]: '[SEO keyword phrase] guides',
+  [SITE_ROUTES.blogValorantAimbot]: '[SEO keyword phrase] aimbot settings guide',
+  [SITE_ROUTES.blogValorantPlayerEsp]: '[SEO keyword phrase] player esp guide',
+  [SITE_ROUTES.blogValorantAbilityEsp]: '[SEO keyword phrase] ability esp guide',
+  [SITE_ROUTES.blogCloudDmaValorant]: '[SEO keyword phrase] cloud dma guide',
+  [SITE_ROUTES.blogValorantHwid]: '[SEO keyword phrase] hwid spoofer guide',
+  [SITE_ROUTES.blogGameSkinChanger]: '[SEO keyword phrase] skin changer guide',
+  [SITE_ROUTES.forum]: '[SEO keyword phrase] forum',
+  [SITE_ROUTES.forumAimbotSmoothness]: '[SEO keyword phrase] aimbot smoothness thread',
+  [SITE_ROUTES.forumEspDistance]: '[SEO keyword phrase] esp distance thread',
+  [SITE_ROUTES.forumWorldVisuals]: '[SEO keyword phrase] world visual thread',
+  [SITE_ROUTES.forumSpikeTimer]: '[SEO keyword phrase] spike timer thread',
+  [SITE_ROUTES.forumConfigProfiles]: '[SEO keyword phrase] config profiles thread',
+  [SITE_ROUTES.forumCloudDmaSetup]: '[SEO keyword phrase] cloud dma setup thread',
+  [SITE_ROUTES.forumTpmHwid]: '[SEO keyword phrase] tpm hwid thread',
+  [SITE_ROUTES.forumSkinChanger]: '[SEO keyword phrase] skin changer thread',
 };
 
 export { INDEXABLE_MONEY_ROUTES } from '../../config/site.mjs';
@@ -56,20 +60,24 @@ const og = (file: string) => `/og/${file}`;
 
 export const OG_IMAGES: Record<string, string> = {
   '/': og('home.jpg'),
-  [SITE_ROUTES.cloudDma]: og('cloud-dma.jpg'),
-  [SITE_ROUTES.review]: og('cheats-review.jpg'),
+  [SITE_ROUTES.cloudDma]: og('default.jpg'),
+  [SITE_ROUTES.review]: og('default.jpg'),
   [SITE_ROUTES.blog]: og('default.jpg'),
-  [SITE_ROUTES.blogJavelin]: og('default.jpg'),
-  [SITE_ROUTES.blogBanRisk]: og('default.jpg'),
-  [SITE_ROUTES.blogAimbot]: og('default.jpg'),
-  [SITE_ROUTES.blogEsp]: og('default.jpg'),
-  [SITE_ROUTES.blogCloudDma]: og('cloud-dma-setup.jpg'),
-  [SITE_ROUTES.blogHwidBan]: og('default.jpg'),
+  [SITE_ROUTES.blogValorantAimbot]: og('default.jpg'),
+  [SITE_ROUTES.blogValorantPlayerEsp]: og('default.jpg'),
+  [SITE_ROUTES.blogValorantAbilityEsp]: og('default.jpg'),
+  [SITE_ROUTES.blogCloudDmaValorant]: og('default.jpg'),
+  [SITE_ROUTES.blogValorantHwid]: og('default.jpg'),
+  [SITE_ROUTES.blogGameSkinChanger]: og('default.jpg'),
   [SITE_ROUTES.forum]: og('default.jpg'),
-  [SITE_ROUTES.forumDetection]: og('default.jpg'),
-  [SITE_ROUTES.forumCloudDma]: og('default.jpg'),
-  [SITE_ROUTES.forumHwid]: og('default.jpg'),
-  [SITE_ROUTES.forumAppeals]: og('default.jpg'),
+  [SITE_ROUTES.forumAimbotSmoothness]: og('default.jpg'),
+  [SITE_ROUTES.forumEspDistance]: og('default.jpg'),
+  [SITE_ROUTES.forumWorldVisuals]: og('default.jpg'),
+  [SITE_ROUTES.forumSpikeTimer]: og('default.jpg'),
+  [SITE_ROUTES.forumConfigProfiles]: og('default.jpg'),
+  [SITE_ROUTES.forumCloudDmaSetup]: og('default.jpg'),
+  [SITE_ROUTES.forumTpmHwid]: og('default.jpg'),
+  [SITE_ROUTES.forumSkinChanger]: og('default.jpg'),
   '/about/': og('default.jpg'),
   default: og('default.jpg'),
 };

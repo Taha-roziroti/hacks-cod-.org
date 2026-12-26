@@ -134,7 +134,7 @@ function checkPage(route) {
     errors.push(`${route}: missing WebSite JSON-LD`);
   }
 
-  const productRoutes = new Set(['/', '/apex-legends-cloud-dma/']);
+  const productRoutes = new Set(['/', '/cloud-dma/']);
   const hasProduct = html.includes('"@type":"Product"') || html.includes('"@type": "Product"');
   if (hasProduct && !productRoutes.has(route)) {
     errors.push(`${route}: Product JSON-LD is only used on the homepage and Cloud DMA product page`);
@@ -216,7 +216,7 @@ if (!fs.existsSync(sitemapPath)) {
 
 const robots = fs.readFileSync(path.join(process.cwd(), 'public', 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) {
-  errors.push('robots.txt must point to apex sitemap');
+  errors.push('robots.txt must point to site sitemap');
 }
 
 if (errors.length) {

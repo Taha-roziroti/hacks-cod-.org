@@ -1,5 +1,7 @@
 ---
 import '../../styles/content-markdown.css';
+import '../../styles/content-enhancements.css';
+import '../../styles/faq-page.css';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
@@ -11,7 +13,11 @@ import { loadContentPage } from '../../utils/loadContentPage';
 import { injectAffiliateLinksInEntry, checkoutPanelProductId, checkoutProductForSlug } from '../../utils/affiliateLinks';
 import { breadcrumbSchema, faqPageSchemaFromPairs, webPageSchema } from '../../utils/schema';
 import { SITE_NAME, ogImageForPath } from '../../data/site';
-import { faqItemsFromMarkdown, faqItemsFromNumberedHeadings } from '../../utils/markdownFaq';
+import {
+  faqItemsFromH2QuestionHeadings,
+  faqItemsFromMarkdown,
+  faqItemsFromNumberedHeadings,
+} from '../../utils/markdownFaq';
 import { productJsonLdForRoute } from '../../utils/productPageJsonLd';
 import { PAGE_PREVIEW, PAGE_PREVIEW_ALT } from '../../data/previewImages';
 import { checkoutChooserIntroForSlug } from '../../data/checkoutChooserIntro';
@@ -55,10 +61,15 @@ const useCheckoutChooser = !checkoutProductProp && directPanelProduct === null;
 const { Content } = await render(injectAffiliateLinksInEntry(entry, slug));
 
 const numberedFaqs = faqItemsFromNumberedHeadings(entry.body);
-const pageFaqs = numberedFaqs.length ? numberedFaqs : faqItemsFromMarkdown(entry.body);
+const h2Faqs = faqItemsFromH2QuestionHeadings(entry.body);
+const pageFaqs = numberedFaqs.length
+  ? numberedFaqs
+  : h2Faqs.length
+    ? h2Faqs
+    : faqItemsFromMarkdown(entry.body);
 const PRODUCT_NAMES: Record<string, string> = {
-  '/': 'Apex Hacks',
-  '/apex-legends-cloud-dma/': 'Cloud DMA for Apex Legends',
+  '/': '[Product name]',
+  '/cloud-dma/': '[Product name] Add-on A',
 };
 const productName = PRODUCT_NAMES[slug] ?? data.title;
 const productLd = productJsonLdForRoute(slug, productName, data.description, checkoutProduct);
@@ -77,12 +88,13 @@ const previewWidth = previewShot?.width ?? 1920;
 const previewHeight = previewShot?.height ?? 1080;
 const checkoutChooserIntro = useCheckoutChooser ? checkoutChooserIntroForSlug(slug) : undefined;
 const CONTINUE_LABELS: Record<string, string> = {
-  '/apex-legends-cloud-dma/': 'Continue to Cloud DMA checkout',
-  '/apex-legends-hwid-spoofer/': 'Continue to HWID checkout',
-  '/apex-legends-skin-changer/': 'Continue to Skin Changer checkout',
-  '/apex-legends-game-accounts/': 'Continue to Game Accounts checkout',
+  '/cloud-dma/': '[Button label] Add-on A checkout',
+  '/hwid-spoofer/': '[Button label] Utility B checkout',
+  '/utility/': '[Button label] Utility C checkout',
+  '/addon/': '[Button label] Add-on D checkout',
 };
-const continueLabel = CONTINUE_LABELS[slug] ?? 'Continue to checkout';
+const continueLabel = CONTINUE_LABELS[slug] ?? '[Button label] Checkout';
+const isFaqPage = slug === '/faq/';
 ---
 
 <BaseLayout
@@ -137,7 +149,7 @@ const continueLabel = CONTINUE_LABELS[slug] ?? 'Continue to checkout';
       <article class="border-b border-border bg-muted/20 py-10 md:py-14">
         <div class="mx-auto max-w-6xl px-5">
           <Breadcrumbs items={breadcrumbs} class="mb-6 md:mb-8" />
-          <div class="content-markdown mt-2 max-w-3xl">
+          <div class:list={['content-markdown mt-2 max-w-3xl', isFaqPage && 'faq-page-markdown']}>
             {previewSrc ? (
               <ContentHeroImage
                 src={previewSrc}

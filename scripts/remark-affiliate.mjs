@@ -1,41 +1,17 @@
 import { visit } from 'unist-util-visit';
-function normalizeSlug(slug) {
-  return slug.endsWith('/') ? slug : `${slug}/`;
-}
+import {
+  AFFILIATE_LINK_PLACEHOLDER,
+  affiliateHrefForContentSlug,
+  affiliateHrefForLinkLabel,
+} from '../src/config/checkout-redirects.mjs';
 
-const DIRECT_CHECKOUT_PAGE = /\/apex-legends-(cloud-dma|hwid-spoofer|skin-changer|game-accounts)\//;
-
-function isDirectCheckoutSlug(slug) {
-  return DIRECT_CHECKOUT_PAGE.test(normalizeSlug(slug));
-}
-
-function checkoutProductForSlug(slug) {
-  const normalized = normalizeSlug(slug);
-  if (normalized.includes('cloud-dma')) return 'cloudDma';
-  if (normalized.includes('hwid-spoofer')) return 'hwidSpoofer';
-  if (normalized.includes('skin-changer')) return 'skinChanger';
-  if (normalized.includes('game-accounts')) return 'ugc';
-  return 'mainProduct';
-}
-
-const PRODUCT_BRIDGE_SLUG = {
-  mainProduct: 'main-product',
-  cloudDma: 'cloud-dma',
-  hwidSpoofer: 'hwid-spoofer',
-  skinChanger: 'skin-changer',
-  ugc: 'ugc',
-};
-
-function checkoutPath(product) {
-  const slug = PRODUCT_BRIDGE_SLUG[product] ?? PRODUCT_BRIDGE_SLUG.mainProduct;
-  return `/go/${slug}/`;
-}
-
-function affiliateHrefForContentSlug(slug) {
-  if (isDirectCheckoutSlug(slug)) {
-    return checkoutPath(checkoutProductForSlug(slug));
-  }
-  return '/go/';
+function linkLabel(node) {
+  if (!node.children?.length) return '';
+  return node.children
+    .filter((c) => c.type === 'text')
+    .map((c) => c.value)
+    .join('')
+    .trim();
 }
 
 function slugFromFile(file) {
@@ -51,11 +27,12 @@ function slugFromFile(file) {
 
 export function remarkAffiliate() {
   return (tree, file) => {
-    const href = affiliateHrefForContentSlug(slugFromFile(file));
+    const pageSlug = slugFromFile(file);
     visit(tree, 'link', (node) => {
-      if (node.url === 'CHECKOUT_LINK_PLACEHOLDER') {
-        node.url = href;
-      }
+      const url = node.url;
+      if (url !== AFFILIATE_LINK_PLACEHOLDER && url !== 'CHECKOUT_LINK_PLACEHOLDER') return;
+      const label = linkLabel(node);
+      node.url = affiliateHrefForLinkLabel(label, pageSlug);
     });
   };
 }

@@ -12,7 +12,11 @@ import { getPageSeoEntry } from '../config/pageSeo';
 import { loadContentPage } from '../utils/loadContentPage';
 import { injectAffiliateLinksInEntry } from '../utils/affiliateLinks';
 import { breadcrumbSchema, collectionPageSchema, faqPageSchemaFromPairs, webPageSchema } from '../utils/schema';
-import { faqItemsFromMarkdown, faqItemsFromNumberedHeadings } from '../utils/markdownFaq';
+import {
+  faqItemsFromH2QuestionHeadings,
+  faqItemsFromMarkdown,
+  faqItemsFromNumberedHeadings,
+} from '../utils/markdownFaq';
 import { ogImageForPath } from '../data/site';
 
 const seo = getPageSeoEntry('/faq/')!;
@@ -21,7 +25,12 @@ const data = entry.data as { title: string; description: string; slug: string };
 const { Content } = await render(injectAffiliateLinksInEntry(entry, '/faq/'));
 
 const numberedFaqs = faqItemsFromNumberedHeadings(entry.body);
-const pageFaqs = numberedFaqs.length ? numberedFaqs : faqItemsFromMarkdown(entry.body);
+const h2Faqs = faqItemsFromH2QuestionHeadings(entry.body);
+const pageFaqs = numberedFaqs.length
+  ? numberedFaqs
+  : h2Faqs.length
+    ? h2Faqs
+    : faqItemsFromMarkdown(entry.body);
 
 const featured = blogPosts.find((p) => p.featured) ?? blogPosts[0];
 const rest = blogPosts.filter((p) => p.slug !== featured?.slug);
@@ -44,7 +53,7 @@ const jsonLd = [
     <div class="mx-auto max-w-6xl px-5">
       <Breadcrumbs items={breadcrumbs} />
       <header class="mt-8 max-w-3xl">
-        <h1 class="m-0 font-[family-name:var(--font-heading)] text-4xl font-normal leading-tight tracking-tight text-foreground md:text-5xl">
+        <h1 class="m-0 text-4xl font-normal leading-tight text-foreground md:text-5xl">
           [Section title] Help center
         </h1>
         <p class="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">

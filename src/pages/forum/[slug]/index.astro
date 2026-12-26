@@ -1,45 +1,60 @@
 ---
+import '../../../styles/content-markdown.css';
+import '../../../styles/content-enhancements.css';
+import '../../../styles/forum.css';
+import '../../../styles/forum-content.css';
+import { getCollection } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import ForumThreadDetail from '../../../components/forum/ForumThreadDetail.astro';
-import { FORUM_THREAD_SLUGS } from '../../../data/forumThreads';
+import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import { getForumPost } from '../../../data/forum';
+import { FORUM_THREAD_MEDIA } from '../../../data/forumThreadMedia';
 import { getPageSeoEntry } from '../../../config/pageSeo';
-import { discussionForumPostingSchema, breadcrumbSchema, webPageSchema } from '../../../utils/schema';
+import { loadContentPage } from '../../../utils/loadContentPage';
+import { injectAffiliateLinksInEntry } from '../../../utils/affiliateLinks';
+import { breadcrumbSchema, webPageSchema } from '../../../utils/schema';
 import { ogImageForPath } from '../../../data/site';
+import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../../../utils/responsiveImage';
 
-export function getStaticPaths() {
-  return FORUM_THREAD_SLUGS.map((slug) => ({ params: { slug } }));
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages
+    .filter((page) => {
+      const data = page.data as { slug?: string };
+      return data.slug?.startsWith('/forum/') && data.slug !== '/forum/';
+    })
+    .map((page) => {
+      const data = page.data as { slug: string };
+      const stem = data.slug.replace(/^\/forum\//, '').replace(/\/$/, '');
+      return { params: { slug: stem } };
+    });
 }
 
 const { slug } = Astro.params;
 const route = `/forum/${slug}/`;
 const seo = getPageSeoEntry(route);
-const post = slug ? getForumPost(slug) : undefined;
+const card = slug ? getForumPost(slug) : undefined;
+const entry = await loadContentPage(route);
+const data = entry.data as { title: string; description: string; date?: string };
+const { Content } = await render(injectAffiliateLinksInEntry(entry, route));
 
-if (!post) {
-  throw new Error(`Unknown forum thread: ${slug}`);
-}
+const title = seo?.title ?? data.title;
+const description = seo?.description ?? data.description;
+const published =
+  data.date && data.date !== '[PUBLICATION_DATE]' ? data.date : undefined;
 
-const title = seo?.title ?? post.title;
-const description = seo?.description ?? post.excerpt;
+const media = slug ? FORUM_THREAD_MEDIA[slug] : undefined;
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Apex forum', path: '/forum/' },
-  { name: post.title, path: route },
+  { name: 'Forum', path: '/forum/' },
+  { name: card?.title ?? title, path: route },
 ];
 
 const jsonLd = [
   webPageSchema({ name: title, description, url: route }),
   breadcrumbSchema(breadcrumbs),
-  discussionForumPostingSchema({
-    name: post.title,
-    text: [post.excerpt, ...post.body].join(' '),
-    url: route,
-    author: post.author,
-    comments: post.commentsCount,
-  }),
 ];
 ---
 
@@ -48,17 +63,34 @@ const jsonLd = [
   description={description}
   ogImage={ogImageForPath(route)}
   ogType="article"
-  articlePublishedTime={post.postedAt}
+  articlePublishedTime={published}
   jsonLd={jsonLd}
 >
-  <div class="py-10 md:py-14">
+  <div class="forum-page py-10 md:py-14">
     <div class="mx-auto max-w-6xl px-5">
-      <Breadcrumbs items={breadcrumbs} class="mb-8" />
-      <ForumThreadDetail post={post} />
+      <Breadcrumbs items={breadcrumbs} class="mb-4 w-full sm:mb-8" />
+      <div class="forum-content-shell">
+        <p class="forum-thread-lead">Discussion starter</p>
+        {
+          media ? (
+            <figure class="forum-thread-hero">
+              <ResponsiveImage
+                src={media.src}
+                alt={media.alt}
+                width={media.width}
+                height={media.height}
+                widths={HERO_IMAGE_WIDTHS}
+                sizes={HERO_IMAGE_SIZES}
+                loading="eager"
+                class="w-full"
+              />
+            </figure>
+          ) : null
+        }
+        <article class="content-markdown forum-thread-markdown" data-content-body>
+          <Content />
+        </article>
+      </div>
     </div>
   </div>
-  <script>
-    import { initForumVotes } from '../../../scripts/forum-votes.ts';
-    initForumVotes();
-  </script>
 </BaseLayout>

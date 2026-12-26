@@ -9,39 +9,32 @@ import {
   type BreadcrumbItem,
 } from './schema';
 
+const ROUTE_CRUMBS: Record<string, BreadcrumbItem[]> = {
+  '/cloud-dma/': [
+    { name: '[Card title] Home', path: '/' },
+    { name: '[Card title] Add-on A', path: '/cloud-dma/' },
+  ],
+  '/hwid-spoofer/': [
+    { name: '[Card title] Home', path: '/' },
+    { name: '[Card title] Utility B', path: '/hwid-spoofer/' },
+  ],
+  '/utility/': [
+    { name: '[Card title] Home', path: '/' },
+    { name: '[Card title] Utility C', path: '/utility/' },
+  ],
+  '/addon/': [
+    { name: '[Card title] Home', path: '/' },
+    { name: '[Card title] Add-on D', path: '/addon/' },
+  ],
+  '/review/': [
+    { name: '[Card title] Home', path: '/' },
+    { name: '[Card title] Product review', path: '/review/' },
+  ],
+};
+
 export function breadcrumbsForRoute(route: string): BreadcrumbItem[] {
-  if (route === '/') return [{ name: 'Home', path: '/' }];
-  if (route === '/apex-legends-cloud-dma/') {
-    return [
-      { name: 'Home', path: '/' },
-      { name: 'Cloud DMA for Apex', path: '/apex-legends-cloud-dma/' },
-    ];
-  }
-  if (route === '/apex-legends-hwid-spoofer/') {
-    return [
-      { name: 'Home', path: '/' },
-      { name: 'HWID Spoofer', path: '/apex-legends-hwid-spoofer/' },
-    ];
-  }
-  if (route === '/apex-legends-skin-changer/') {
-    return [
-      { name: 'Home', path: '/' },
-      { name: 'Skin Changer', path: '/apex-legends-skin-changer/' },
-    ];
-  }
-  if (route === '/apex-legends-game-accounts/') {
-    return [
-      { name: 'Home', path: '/' },
-      { name: 'Game Accounts', path: '/apex-legends-game-accounts/' },
-    ];
-  }
-  if (route === '/apex-legends-cheats-review/') {
-    return [
-      { name: 'Home', path: '/' },
-      { name: 'Apex cheats review', path: '/apex-legends-cheats-review/' },
-    ];
-  }
-  return [{ name: 'Home', path: '/' }];
+  if (route === '/') return [{ name: '[Card title] Home', path: '/' }];
+  return ROUTE_CRUMBS[route] ?? [{ name: '[Card title] Home', path: '/' }];
 }
 
 export function jsonLdForContentPage(input: {
@@ -58,24 +51,24 @@ export function jsonLdForContentPage(input: {
     if (input.route === '/') {
       blocks.push(
         productSchema({
-          name: 'Apex Hacks',
+          name: 'Valorant Hacks',
           description: input.metaDescription,
           url: '/',
           offerUrl: MAIN_PRODUCT_CHECKOUT,
-          sku: 'apex-legends-software',
+          sku: 'main-product',
           productId: PRODUCT_ID,
           omitOffers: true,
         }),
       );
-    } else if (input.route === '/apex-legends-cloud-dma/') {
+    } else if (input.route === '/cloud-dma/') {
       blocks.push(
         productSchema({
-          name: 'Cloud DMA for Apex Legends',
+          name: '[Product name] Add-on A',
           description: input.metaDescription,
-          url: '/apex-legends-cloud-dma/',
+          url: '/cloud-dma/',
           offerUrl: CLOUD_DMA_CHECKOUT,
           sku: 'cloud-dma',
-          productId: `${SITE_URL}/apex-legends-cloud-dma/#product`,
+          productId: `${SITE_URL}/cloud-dma/#product`,
           omitOffers: true,
         }),
       );
@@ -117,6 +110,6 @@ export function defaultEndCtaHref(
   if (checkout === 'cloud-dma') return checkoutPath('cloudDma');
   if (checkout === 'hwid-spoofer') return checkoutPath('hwidSpoofer');
   if (checkout === 'main-product') return checkoutPath('mainProduct');
-  if (route.includes('apex-legends-cloud-dma')) return checkoutPath('cloudDma');
+  if (route.includes('/cloud-dma/')) return checkoutPath('cloudDma');
   return PRIMARY_CHECKOUT_PATH;
 }

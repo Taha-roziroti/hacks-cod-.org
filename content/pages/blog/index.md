@@ -1,28 +1,29 @@
 ---
-title: "Apex Guides | Anti-Cheat & Setup"
-description: "In-depth guides on Javelin, EA enforcement, ESP and aim labels, Cloud DMA on one PC, and account vs hardware vocabulary—written for buyers with real concerns."
+title: "Valorant Hacks Guides | Features and Tools"
+description: "Read Valorant guides about aim controls, player visuals, spike information, configuration options and related gaming tools."
 slug: "/blog/"
+schema:
+  - BreadcrumbList
 ---
 
-# Guides
+# Valorant Hacks Guides
 
-These articles are the plain-language layer on top of our product pages. They assume you are skeptical of hype, you worry about bans, patches, and Windows firmware, and you want names and dates—not forum shortcuts.
+These guides walk through individual menu sections and catalog products in the Valorant Hacks lineup.
 
-**Start here if you are new**
+Pick a tile below when you need depth on one topic—aim controls, player ESP, ability world visuals, saved configs, Cloud DMA, the HWID utility, or cosmetics.
 
-1. [Cheat ban policy walkthrough](/blog/can-you-get-banned-for-apex-legends-cheats/) — policy risk in frank terms.
-2. [September 2026 Javelin briefing](/blog/apex-legends-javelin-anticheat-explained/) — engine change with official links.
-3. [Login versus hardware vocabulary](/blog/apex-account-ban-vs-hwid-ban/) — account problems vs fingerprint tables.
+[[pills guide-pills]]
 
-**Feature naming (what our SKU actually lists)**
+## Aim settings and player visuals
 
-- [Advanced Aimbot terminology](/blog/what-is-apex-legends-aimbot/) — search word vs catalog label.
-- [ESP toggle glossary](/blog/apex-legends-esp-explained/) — boxes, skeletons, loot, and clutter.
+[[cards blog-aim-player]]
 
-**Infrastructure**
+## World visuals
 
-- [Hyper-V Cloud DMA primer](/blog/what-is-cloud-dma/) — one machine, add-on SKUs, failure modes.
+[[cards blog-world]]
 
-Publish dates on each card reflect when we last expanded the article—sorted newest first by default on this hub.
+## Configuration and catalog products
 
-Catalog overview: [Apex Hacks hub listing](/). Discussion with sources: [Apex community forum index](/forum/).
+[[cards blog-tools]]
+
+Need the full SKU comparison first? Visit the [main Valorant Hacks products page](/review/).

@@ -1,0 +1,75 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import { PRODUCT_SHOWCASE_ROWS } from '../data/productShowcase';
+import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../utils/responsiveImage';
+import Icon from './icons/Icon.astro';
+import '../styles/home-product-showcase.css';
+import '../styles/brand-glow.css';
+
+interface Props {
+  heading?: string;
+  lead?: string;
+  sectionId?: string;
+}
+
+const {
+  heading = 'Products',
+  lead = 'Every SKU in the lineup—screenshots and copy for each product on one scrollable page.',
+  sectionId = 'products',
+} = Astro.props;
+---
+
+<section
+  class="home-product-showcase border-t border-border bg-background py-12 md:py-16"
+  id={sectionId}
+  aria-labelledby="product-showcase-heading"
+>
+  <div class="home-product-showcase__inner mx-auto max-w-6xl px-5">
+    <header class="home-product-showcase__intro" data-reveal="up">
+      <h1 id="product-showcase-heading" class="home-product-showcase__title">{heading}</h1>
+      <p class="home-product-showcase__lead">{lead}</p>
+    </header>
+
+    <ul class="home-product-showcase__list m-0 list-none p-0">
+      {
+        PRODUCT_SHOWCASE_ROWS.map((row, index) => (
+          <li
+            id={row.id}
+            class:list={[
+              'home-product-showcase__row scroll-mt-28',
+              index % 2 === 1 && 'home-product-showcase__row--reverse',
+            ]}
+          >
+            <div class="home-product-showcase__media">
+              <figure class="home-product-showcase__figure brand-glow-border">
+                <div class="brand-glow-border__inner">
+                  <ResponsiveImage
+                    src={row.image}
+                    alt={row.alt}
+                    width={row.width}
+                    height={row.height}
+                    widths={HERO_IMAGE_WIDTHS}
+                    sizes={HERO_IMAGE_SIZES}
+                    direct={row.direct}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={index === 0 ? 'high' : undefined}
+                    class="home-product-showcase__img"
+                  />
+                </div>
+              </figure>
+            </div>
+            <div class="home-product-showcase__copy">
+              <h2 class="home-product-showcase__row-title">
+                <span class="home-product-showcase__row-icon" aria-hidden="true">
+                  <Icon name={row.icon} size={22} />
+                </span>
+                {row.title}
+              </h2>
+              <p class="home-product-showcase__row-text">{row.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

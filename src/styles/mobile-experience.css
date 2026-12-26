@@ -1,0 +1,173 @@
+/* Mobile navigation, breadcrumbs, and touch-first layout (SEO + usability). */
+
+@media (max-width: 1023px) {
+  .site-header__menu-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 54;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: color-mix(in oklab, #000 62%, transparent);
+    cursor: pointer;
+  }
+
+  .site-header__menu[open] .site-header__menu-backdrop {
+    display: block;
+  }
+
+  .site-header__menu-panel {
+    position: fixed;
+    z-index: 65;
+    left: var(--layout-gutter, 1rem);
+    right: var(--layout-gutter, 1rem);
+    top: calc(var(--floating-nav-clearance, 4.75rem) + 0.25rem);
+    width: auto;
+    max-width: none;
+    max-height: min(72vh, 26rem);
+    padding: 0.5rem;
+    gap: 0.25rem;
+    border-radius: 0.875rem;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 12%, var(--border)),
+      0 20px 48px color-mix(in oklab, #000 45%, transparent);
+  }
+
+  .site-header__menu[open] .site-header__menu-panel {
+    display: flex;
+    animation: mobile-nav-in 0.22s ease-out;
+  }
+
+  .site-header__menu-link {
+    min-height: 2.75rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.625rem;
+  }
+
+  .site-header__menu-link:active {
+    background: color-mix(in oklab, var(--primary) 14%, var(--muted));
+  }
+
+  .site-header__menu > summary {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-header__menu-icon-close {
+    display: none;
+  }
+
+  .site-header__menu[open] .site-header__menu-icon-open {
+    display: none;
+  }
+
+  .site-header__menu[open] .site-header__menu-icon-close {
+    display: inline-flex;
+  }
+
+  body.site-mobile-nav-open {
+    overflow: hidden;
+    touch-action: none;
+  }
+}
+
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Breadcrumbs — full width, scrollable trail, 44px+ touch targets */
+@media (max-width: 639px) {
+  .site-breadcrumbs {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    gap: 0.5rem;
+    padding: 0.8rem 0.85rem;
+    border-radius: 0.875rem;
+    background: color-mix(in oklab, var(--card) 92%, var(--primary) 8%);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 18%, var(--border)),
+      0 10px 28px color-mix(in oklab, #000 28%, transparent);
+  }
+
+  .site-breadcrumbs__eyebrow {
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--primary) 80%, var(--muted-foreground));
+  }
+
+  .site-breadcrumbs__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    margin: 0 -0.15rem;
+    padding: 0.1rem 0.15rem 0.2rem;
+    mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+  }
+
+  .site-breadcrumbs [data-slot='breadcrumb-list'] {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+    width: max-content;
+    min-width: 100%;
+    padding-right: 1.5rem;
+  }
+
+  .site-breadcrumbs [data-slot='breadcrumb-item'] {
+    flex-shrink: 0;
+  }
+
+  .site-breadcrumbs [data-slot='breadcrumb-link'],
+  .site-breadcrumbs [data-slot='breadcrumb-page'] {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.55rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border-radius: 0.5rem;
+    max-width: none;
+  }
+
+  .site-breadcrumbs [data-slot='breadcrumb-link']:active {
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+  }
+
+  .site-breadcrumbs [data-slot='breadcrumb-separator'] {
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  .site-breadcrumbs [data-slot='breadcrumb-separator'] svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .site-breadcrumbs__eyebrow {
+    display: none;
+  }
+
+  .site-breadcrumbs__scroll {
+    overflow: visible;
+    mask-image: none;
+  }
+}

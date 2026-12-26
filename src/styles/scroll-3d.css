@@ -1,0 +1,11 @@
+/* Hint for GSAP fade reveals (see motion.ts) */
+
+.scroll-reveal-target {
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-target {
+    will-change: auto;
+  }
+}

@@ -2,14 +2,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const dist = path.join(process.cwd(), 'dist');
-const PLACEHOLDER = 'CHECKOUT_LINK_PLACEHOLDER';
+const PLACEHOLDER = 'AFFILIATE_LINK_PLACEHOLDER';
 
 function hrefForFile(file) {
   const rel = file.replace(/\\/g, '/');
   if (rel.includes('cloud-dma')) return '/go/cloud-dma/';
   if (rel.includes('hwid-spoofer')) return '/go/hwid-spoofer/';
-  if (rel.includes('skin-changer')) return '/go/skin-changer/';
-  if (rel.includes('game-accounts')) return '/go/ugc/';
+  if (rel.includes('utility') || rel.includes('skin-changer')) return '/go/skin-changer/';
+  if (rel.includes('addon') || rel.includes('game-accounts')) return '/go/ugc/';
+  if (rel.includes('review')) return '/go/main-product/';
   if (rel.includes('/cheats/')) return '/go/main-product/';
   return '/go/';
 }

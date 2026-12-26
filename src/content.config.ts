@@ -7,6 +7,8 @@ const marketingPage = z.object({
   description: z.string(),
   slug: z.string(),
   robots: z.string().optional(),
+  schema: z.array(z.string()).optional(),
+  date: z.string().optional(),
 });
 
 const legacyPage = z.object({

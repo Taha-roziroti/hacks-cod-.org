@@ -12,7 +12,7 @@ const { class: className = '', linkRequirements = false } = Astro.props;
   aria-labelledby="cloud-dma-additional-hardware"
 >
   <h2 id="cloud-dma-additional-hardware" class="text-base font-semibold text-foreground">
-    Optional hardware and hosting
+    Hardware and hosting
   </h2>
   <p class="mt-2 text-muted-foreground">
     Cloud DMA workflows may require separate hardware, firmware, or a dedicated host. Confirm every line item on checkout
@@ -21,7 +21,7 @@ const { class: className = '', linkRequirements = false } = Astro.props;
   <ul class="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
     <li>DMA boards, KVM, or capture devices when your build lists them as required</li>
     <li>Hyper-V capable Windows hosts or dedicated VMs from your hosting vendor</li>
-    <li>Optional priority delivery or extended activation windows when listed on checkout</li>
+    <li>Priority delivery or extended activation windows when listed on checkout</li>
   </ul>
   {
     linkRequirements ? (
@@ -34,7 +34,7 @@ const { class: className = '', linkRequirements = false } = Astro.props;
         <a href="/faq/#help-answers" class="text-primary underline underline-offset-2">
           help center FAQ
         </a>{' '}
-        before you add optional hardware.
+        before you add listed hardware.
       </p>
     ) : (
       <p class="mt-3 text-muted-foreground">
@@ -42,7 +42,7 @@ const { class: className = '', linkRequirements = false } = Astro.props;
         <a href="/go/" class="text-primary underline underline-offset-2">
           checkout hub
         </a>{' '}
-        if an add-on line item is unclear.
+        if a line item is unclear.
       </p>
     )
   }

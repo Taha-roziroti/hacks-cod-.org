@@ -1,5 +1,7 @@
 ---
 import '../styles/content-markdown.css';
+import '../styles/content-enhancements.css';
+import '../styles/home-package-section.css';
 import { render } from 'astro:content';
 import { loadContentPage } from '../utils/loadContentPage';
 import { injectAffiliateLinksInEntry } from '../utils/affiliateLinks';
@@ -10,8 +12,9 @@ const slug = data.slug.endsWith('/') ? data.slug : `${data.slug}/`;
 const { Content } = await render(injectAffiliateLinksInEntry(entry, slug));
 ---
 
-<section class="border-t border-border bg-muted/15 py-12 md:py-16" id="package-overview">
-  <article class="content-markdown home-page-shell mx-auto max-w-3xl px-5 md:max-w-4xl" data-content-body>
+<section class="home-package-section border-t border-border bg-muted/15 py-12 md:py-16" id="package-overview">
+  <div class="home-package-section__bg" aria-hidden="true"></div>
+  <article class="home-package-section__inner content-markdown home-page-shell" data-content-body>
     <Content />
   </article>
 </section>

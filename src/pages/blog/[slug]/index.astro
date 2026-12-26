@@ -24,7 +24,7 @@ const { slug } = Astro.params;
 const route = `/blog/${slug}/`;
 const seo = getPageSeoEntry(route);
 const meta = blogPosts.find((p) => p.slug === slug);
-const title = seo?.title ?? meta?.title ?? 'Apex Legends guide';
+const title = seo?.title ?? meta?.title ?? '[Page title] Guide';
 const description = seo?.description ?? meta?.desc ?? '';
 const datePublished = meta ? blogPostDateIso(meta.date) : '2026-10-01T12:00:00.000Z';
 
@@ -43,7 +43,7 @@ const extraJsonLd = [
   id={route}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Apex Legends guides', path: '/blog/' },
+    { name: 'Valorant Hacks Guides', path: '/blog/' },
     { name: title, path: route },
   ]}
   useProductShell={false}
