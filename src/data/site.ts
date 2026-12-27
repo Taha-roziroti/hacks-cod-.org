@@ -18,12 +18,12 @@ export const SITE_PURPOSE =
   'Cod Hacks documents and sells Modern Warfare 4 PC hacks, companion utilities, and setup guides for Windows players.';
 
 export const SITE_ABOUT = [
-  '[Card title] Product overview',
-  '[Card title] Hosting requirements',
-  '[Card title] Policy explainers',
-  '[Card title] Community forum',
-  '[Card title] Desktop platform',
-  '[Card title] Account risk guides',
+  'MW4 product catalog',
+  'Cloud DMA requirements',
+  'Policy and risk explainers',
+  'Site-authored MW4 forum',
+  'Windows 10 and 11 PC builds',
+  'Account delivery tiers',
 ] as const;
 
 export const LISTED_PRICES = {

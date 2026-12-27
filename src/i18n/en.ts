@@ -51,10 +51,10 @@ export const en: Translations = {
     modesLabel: 'Listed modes',
     modes: ['6v6 & Ground War', 'Hajin DMZ'],
     metrics: [
-      { label: 'Catalog products', strong: '5' },
-      { label: 'MW4 blogs', strong: '16+' },
-      { label: 'Forum threads', strong: '12' },
-      { label: 'Core features', strong: 'Aim & ESP' },
+      { label: 'cheats', strong: 'Streamproof' },
+      { label: 'help & service', strong: '24/7' },
+      { label: 'forum threads', strong: '12' },
+      { label: 'delivery assistance', strong: 'Live' },
     ],
   },
   features: {

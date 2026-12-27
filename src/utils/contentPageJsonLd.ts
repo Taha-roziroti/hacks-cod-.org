@@ -11,38 +11,38 @@ import {
 
 const ROUTE_CRUMBS: Record<string, BreadcrumbItem[]> = {
   '/mw4-hacks/': [
-    { name: '[Card title] Home', path: '/' },
+    { name: 'Home', path: '/' },
     { name: 'MW4 Hacks', path: '/mw4-hacks/' },
   ],
   '/game-accounts/': [
-    { name: '[Card title] Home', path: '/' },
+    { name: 'Home', path: '/' },
     { name: 'Game Accounts', path: '/game-accounts/' },
   ],
   '/cloud-dma/': [
-    { name: '[Card title] Home', path: '/' },
-    { name: '[Card title] Add-on A', path: '/cloud-dma/' },
+    { name: 'Home', path: '/' },
+    { name: 'Cloud DMA', path: '/cloud-dma/' },
   ],
   '/hwid-spoofer/': [
-    { name: '[Card title] Home', path: '/' },
-    { name: '[Card title] Utility B', path: '/hwid-spoofer/' },
+    { name: 'Home', path: '/' },
+    { name: 'HWID Spoofer', path: '/hwid-spoofer/' },
   ],
   '/utility/': [
-    { name: '[Card title] Home', path: '/' },
-    { name: '[Card title] Utility C', path: '/utility/' },
+    { name: 'Home', path: '/' },
+    { name: 'Skin Changer', path: '/utility/' },
   ],
   '/addon/': [
-    { name: '[Card title] Home', path: '/' },
-    { name: '[Card title] Add-on D', path: '/addon/' },
+    { name: 'Home', path: '/' },
+    { name: 'Game Accounts', path: '/addon/' },
   ],
   '/review/': [
-    { name: '[Card title] Home', path: '/' },
-    { name: '[Card title] Product review', path: '/review/' },
+    { name: 'Home', path: '/' },
+    { name: 'Products', path: '/review/' },
   ],
 };
 
 export function breadcrumbsForRoute(route: string): BreadcrumbItem[] {
-  if (route === '/') return [{ name: '[Card title] Home', path: '/' }];
-  return ROUTE_CRUMBS[route] ?? [{ name: '[Card title] Home', path: '/' }];
+  if (route === '/') return [{ name: 'Home', path: '/' }];
+  return ROUTE_CRUMBS[route] ?? [{ name: 'Home', path: '/' }];
 }
 
 export function jsonLdForContentPage(input: {

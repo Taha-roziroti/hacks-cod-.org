@@ -14,7 +14,10 @@ const href = withTrailingSlash(`/forum/${post.slug}`);
 const siteAuthored = post.siteAuthored === true;
 const initial = siteAuthored ? 'S' : authorInitial(post.author);
 const stamp = post.postedAt ? formatForumTimestamp(post.postedAt) : post.age;
-const authorLabel = siteAuthored ? 'Site-authored starter' : post.author;
+const authorLabel = siteAuthored ? 'Cod Hacks editorial' : post.author;
+const threadActionLabel = siteAuthored
+  ? `Read ${post.title.split('|')[0]?.trim() ?? 'thread'}`
+  : `${post.slug} thread · ${post.comments?.length ?? post.commentsCount} replies`;
 ---
 
 <article
@@ -42,9 +45,7 @@ const authorLabel = siteAuthored ? 'Site-authored starter' : post.author;
     <div class="forum-post-actions">
       <a href={href}>
         <Icon name="messageCircle" size={14} aria-hidden="true" />
-        {siteAuthored
-          ? `[Button label] Open ${post.title}`
-          : `${post.slug} thread · ${post.comments?.length ?? post.commentsCount} replies`}
+        {threadActionLabel}
       </a>
       <span>
         <Icon name="users" size={14} aria-hidden="true" />
