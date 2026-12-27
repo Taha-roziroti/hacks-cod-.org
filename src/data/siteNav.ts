@@ -18,68 +18,48 @@ export const SITE_NAV_ICONS: Record<string, IconName> = {
 export const PRIMARY_SITE_NAV: readonly NavLink[] = [
   {
     href: '/',
-    label: 'Home',
-    shortLabel: 'Home',
-    ariaLabel: 'Valorant Hacks home',
+    label: '[Nav label] Home',
+    shortLabel: '[Nav label] Home',
+    ariaLabel: '[Aria label] Home',
   },
   {
     href: PRODUCTS_PAGE_PATH,
-    label: 'Products',
-    shortLabel: 'Products',
-    ariaLabel: 'Full Valorant Hacks product lineup',
+    label: '[Nav label] Products',
+    shortLabel: '[Nav label] Products',
+    ariaLabel: '[Aria label] Products',
   },
   {
     href: '/blog/',
-    label: 'Guides',
-    shortLabel: 'Guides',
-    ariaLabel: 'Valorant hacks setup and feature guides',
+    label: '[Nav label] Guides',
+    shortLabel: '[Nav label] Guides',
+    ariaLabel: '[Aria label] Guides',
   },
   {
     href: '/faq/',
-    label: 'FAQ',
-    shortLabel: 'FAQ',
-    ariaLabel: 'Valorant hacks frequently asked questions',
+    label: '[Nav label] FAQ',
+    shortLabel: '[Nav label] FAQ',
+    ariaLabel: '[Aria label] FAQ',
   },
   {
     href: '/forum/',
-    label: 'Forum',
-    shortLabel: 'Forum',
-    ariaLabel: 'Valorant hacks discussions and tips',
+    label: '[Nav label] Forum',
+    shortLabel: '[Nav label] Forum',
+    ariaLabel: '[Aria label] Forum',
   },
 ] as const;
 
 export const FOOTER_EXPLORE_LINKS: readonly NavLink[] = [
-  {
-    href: '/',
-    label: 'Home',
-    ariaLabel: 'Back to the Valorant Hacks home page',
-  },
-  {
-    href: PRODUCTS_PAGE_PATH,
-    label: 'Products',
-    ariaLabel: 'View all Valorant Hacks products on one page',
-  },
-  {
-    href: '/blog/',
-    label: 'Guides',
-    ariaLabel: 'Read Valorant aimbot, ESP, and DMA guides',
-  },
-  {
-    href: '/forum/',
-    label: 'Forum',
-    ariaLabel: 'Browse Valorant hacks forum threads',
-  },
-  {
-    href: '/faq/',
-    label: 'FAQ',
-    ariaLabel: 'Valorant hacks frequently asked questions',
-  },
+  { href: '/', label: '[Nav label] Home', ariaLabel: '[Aria label] Home' },
+  { href: PRODUCTS_PAGE_PATH, label: '[Nav label] Products', ariaLabel: '[Aria label] Products' },
+  { href: '/blog/', label: '[Nav label] Guides', ariaLabel: '[Aria label] Guides' },
+  { href: '/forum/', label: '[Nav label] Forum', ariaLabel: '[Aria label] Forum' },
+  { href: '/faq/', label: '[Nav label] FAQ', ariaLabel: '[Aria label] FAQ' },
 ] as const;
 
 export const FOOTER_PRODUCT_LINKS: readonly NavLink[] = [
   {
-    href: PRODUCTS_PAGE_PATH,
-    label: 'Full product lineup',
-    ariaLabel: 'Valorant Hacks, Cloud DMA, spoofer, skins, and accounts',
+    href: `${PRODUCTS_PAGE_PATH}#main-product`,
+    label: '[Nav label] Main product',
+    ariaLabel: '[Aria label] Main product',
   },
-] as const;
+];

@@ -1,6 +1,6 @@
 ---
 title: "[Page title] Guide module B | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide module B. Replace bracketed placeholders before launch so metadata and body copy stay unique on this"
+description: "[Page description] Summary placeholder for Guide module B.Replace bracketed copy before launch on this route."
 slug: "/blog/guide-module-b/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/blog/guide-module-b/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] guide module b CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label guide-module-b](AFFILIATE_LINK_PLACEHOLDER)

@@ -10,6 +10,14 @@ import {
 } from './schema';
 
 const ROUTE_CRUMBS: Record<string, BreadcrumbItem[]> = {
+  '/mw4-hacks/': [
+    { name: '[Card title] Home', path: '/' },
+    { name: 'MW4 Hacks', path: '/mw4-hacks/' },
+  ],
+  '/game-accounts/': [
+    { name: '[Card title] Home', path: '/' },
+    { name: 'Game Accounts', path: '/game-accounts/' },
+  ],
   '/cloud-dma/': [
     { name: '[Card title] Home', path: '/' },
     { name: '[Card title] Add-on A', path: '/cloud-dma/' },
@@ -51,7 +59,7 @@ export function jsonLdForContentPage(input: {
     if (input.route === '/') {
       blocks.push(
         productSchema({
-          name: 'Valorant Hacks',
+          name: '[Product name]',
           description: input.metaDescription,
           url: '/',
           offerUrl: MAIN_PRODUCT_CHECKOUT,

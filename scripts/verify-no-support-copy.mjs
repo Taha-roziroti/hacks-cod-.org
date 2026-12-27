@@ -4,6 +4,12 @@ import path from 'node:path';
 const dist = path.join(process.cwd(), 'dist');
 const WORD = /\bsupport\b/i;
 
+/** Product copy uses TPM/support wording; not a customer-support page reference. */
+const SUPPORT_WORD_ALLOWLIST = [
+  /tpm\s*2\.0\s+support/gi,
+  /\bsupport for pcs with tpm enabled\b/gi,
+];
+
 const SOURCE_ROOTS = [
   path.join(process.cwd(), 'content'),
   path.join(process.cwd(), 'src', 'i18n', 'en.ts'),
@@ -55,9 +61,28 @@ function walkSourceFiles(root, out = []) {
 
 const hits = [];
 
+function scrubAllowedSupport(text) {
+  let scrubbed = text;
+  for (const allow of SUPPORT_WORD_ALLOWLIST) {
+    scrubbed = scrubbed.replace(allow, (m) => ' '.repeat(m.length));
+  }
+  return scrubbed.replace(/\bsupport\b/gi, (match, offset, str) => {
+    const before = str.slice(Math.max(0, offset - 32), offset).toLowerCase();
+    if (/tpm\s*2\.0\s*$/.test(before) || before.endsWith('tpm ')) {
+      return ' '.repeat(match.length);
+    }
+    const after = str.slice(offset, offset + 48).toLowerCase();
+    if (after.startsWith('support for pcs with tpm')) {
+      return ' '.repeat(match.length);
+    }
+    return match;
+  });
+}
+
 function scanText(rel, text) {
+  const scrubbed = scrubAllowedSupport(text);
   WORD.lastIndex = 0;
-  const match = WORD.exec(text);
+  const match = WORD.exec(scrubbed);
   if (match) {
     const idx = match.index;
     const snippet = text.slice(Math.max(0, idx - 24), idx + 40).replace(/\s+/g, ' ');
@@ -73,7 +98,8 @@ function stripNonVisibleHtml(text) {
   return text
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ');
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/\s(?:id|aria-labelledby)="[^"]*"/gi, ' ');
 }
 
 for (const file of walk(dist, HTML_EXT)) {

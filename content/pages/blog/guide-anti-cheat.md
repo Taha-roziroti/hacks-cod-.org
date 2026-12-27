@@ -1,6 +1,6 @@
 ---
 title: "[Page title] Guide anti-cheat | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide anti-cheat. Replace bracketed placeholders before launch so metadata and body copy stay unique on this"
+description: "[Page description] Summary placeholder for Guide anti-cheat.Replace bracketed copy before launch on this route."
 slug: "/blog/guide-anti-cheat/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/blog/guide-anti-cheat/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] guide anti cheat CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label guide-anti-cheat](AFFILIATE_LINK_PLACEHOLDER)

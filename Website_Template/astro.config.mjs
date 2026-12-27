@@ -27,10 +27,6 @@ export default defineConfig({
     '/affiliate-disclosure/': '/about/',
     '/cloud-dma/': '/addon/',
     '/hwid-spoofer/': '/utility/',
-    '/r6-esp/': '/feature-a/',
-    '/r6-aimbot/': '/feature-b/',
-    '/r6-cheat-pricing/': '/pricing/',
-    '/r6-cheat-requirements/': '/requirements/',
   },
   compressHTML: true,
   prefetch: {

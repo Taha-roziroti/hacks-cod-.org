@@ -5,19 +5,20 @@ import '../../styles/faq-page.css';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
-import CheckoutDirectPanel from '../checkout/CheckoutDirectPanel.astro';
 import CheckoutProductChooser from '../checkout/CheckoutProductChooser.astro';
 import type { CheckoutProductId } from '../checkout/CheckoutProductPicker.astro';
 import AdditionalCostsCallout from '../checkout/AdditionalCostsCallout.astro';
 import { loadContentPage } from '../../utils/loadContentPage';
-import { injectAffiliateLinksInEntry, checkoutPanelProductId, checkoutProductForSlug } from '../../utils/affiliateLinks';
+import { injectAffiliateLinksInEntry, checkoutPanelProductId } from '../../utils/affiliateLinks';
 import { breadcrumbSchema, faqPageSchemaFromPairs, webPageSchema } from '../../utils/schema';
 import { SITE_NAME, ogImageForPath } from '../../data/site';
 import {
   faqItemsFromH2QuestionHeadings,
+  faqItemsFromH3QuestionHeadings,
   faqItemsFromMarkdown,
   faqItemsFromNumberedHeadings,
 } from '../../utils/markdownFaq';
+import { normalizeSchemaTypes } from '../../utils/normalizeSchema';
 import { productJsonLdForRoute } from '../../utils/productPageJsonLd';
 import { PAGE_PREVIEW, PAGE_PREVIEW_ALT } from '../../data/previewImages';
 import { checkoutChooserIntroForSlug } from '../../data/checkoutChooserIntro';
@@ -45,7 +46,13 @@ const {
 } = Astro.props;
 
 const entry = await loadContentPage(id);
-const data = entry.data as { title: string; description: string; slug: string; robots?: string };
+const data = entry.data as {
+  title: string;
+  description: string;
+  slug: string;
+  robots?: string;
+  schema?: string[];
+};
 
 if (!('slug' in data) || !('title' in data) || !('description' in data)) {
   throw new Error(`MarkdownSeoPage requires title, description, and slug: ${id}`);
@@ -53,31 +60,34 @@ if (!('slug' in data) || !('title' in data) || !('description' in data)) {
 
 const slug = data.slug.endsWith('/') || data.slug === '/' ? data.slug : `${data.slug}/`;
 const pageNoindex = noindex || /noindex/i.test(data.robots ?? '');
-const directPanelProduct = checkoutPanelProductId(slug);
-const checkoutProduct: CheckoutProductId =
-  checkoutProductProp ?? directPanelProduct ?? 'main-product';
-const useCheckoutChooser = !checkoutProductProp && directPanelProduct === null;
+const pageCatalogProduct = checkoutPanelProductId(slug);
+const sidebarCheckoutProduct: CheckoutProductId =
+  checkoutProductProp ?? pageCatalogProduct ?? 'main-product';
 
 const { Content } = await render(injectAffiliateLinksInEntry(entry, slug));
 
 const numberedFaqs = faqItemsFromNumberedHeadings(entry.body);
+const h3Faqs = faqItemsFromH3QuestionHeadings(entry.body);
 const h2Faqs = faqItemsFromH2QuestionHeadings(entry.body);
 const pageFaqs = numberedFaqs.length
   ? numberedFaqs
-  : h2Faqs.length
-    ? h2Faqs
-    : faqItemsFromMarkdown(entry.body);
-const PRODUCT_NAMES: Record<string, string> = {
-  '/': '[Product name]',
-  '/cloud-dma/': '[Product name] Add-on A',
-};
-const productName = PRODUCT_NAMES[slug] ?? data.title;
-const productLd = productJsonLdForRoute(slug, productName, data.description, checkoutProduct);
+  : h3Faqs.length
+    ? h3Faqs
+    : h2Faqs.length
+      ? h2Faqs
+      : faqItemsFromMarkdown(entry.body);
+const schemaTypes = normalizeSchemaTypes(data.schema);
+const productName = data.title;
+const productLd = schemaTypes.includes('Product')
+  ? productJsonLdForRoute(slug, productName, data.description, sidebarCheckoutProduct)
+  : null;
 const jsonLd = [
   webPageSchema({ name: data.title, description: data.description, url: slug }),
   breadcrumbSchema(breadcrumbs),
   ...(productLd ? [productLd] : []),
-  ...(pageFaqs.length >= 2 ? [faqPageSchemaFromPairs(pageFaqs)] : []),
+  ...(schemaTypes.includes('FAQPage') && pageFaqs.length >= 2
+    ? [faqPageSchemaFromPairs(pageFaqs)]
+    : []),
   ...extraJsonLd,
 ];
 const routeOg = ogImageForPath(slug);
@@ -86,7 +96,7 @@ const previewAlt = PAGE_PREVIEW_ALT[slug];
 const previewShot = previewSrc ? SHOWCASE_SHOTS.find((s) => s.src === previewSrc) : undefined;
 const previewWidth = previewShot?.width ?? 1920;
 const previewHeight = previewShot?.height ?? 1080;
-const checkoutChooserIntro = useCheckoutChooser ? checkoutChooserIntroForSlug(slug) : undefined;
+const checkoutChooserIntro = checkoutChooserIntroForSlug(slug);
 const CONTINUE_LABELS: Record<string, string> = {
   '/cloud-dma/': '[Button label] Add-on A checkout',
   '/hwid-spoofer/': '[Button label] Utility B checkout',
@@ -133,15 +143,11 @@ const isFaqPage = slug === '/faq/';
             ) : null}
           </article>
           <div class="not-prose mt-8 lg:mt-0">
-            {useCheckoutChooser ? (
-              <CheckoutProductChooser
-                defaultProduct="main-product"
-                intro={checkoutChooserIntro}
-                continueLabel={continueLabel}
-              />
-            ) : (
-              <CheckoutDirectPanel product={checkoutProduct} continueLabel={continueLabel} />
-            )}
+            <CheckoutProductChooser
+              defaultProduct={sidebarCheckoutProduct}
+              intro={checkoutChooserIntro}
+              continueLabel={continueLabel}
+            />
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 ---
 title: "[Page title] Guide account risk | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide account risk. Replace bracketed placeholders before launch so metadata and body copy stay unique on this"
+description: "[Page description] Summary placeholder for Guide account risk.Replace bracketed copy before launch on this route."
 slug: "/blog/guide-account-risk/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/blog/guide-account-risk/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] guide account risk CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label guide-account-risk](AFFILIATE_LINK_PLACEHOLDER)

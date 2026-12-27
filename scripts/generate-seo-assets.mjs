@@ -10,14 +10,16 @@ const hero = (name) => path.join(root, 'public', 'images', 'hero', name);
 const fallback = path.join(root, 'public', 'images', 'showcase', 'slot-16x9.svg');
 
 /** OG JPEG masters (1200×630) — sourced from first-party showcase stills when present. */
+const placeholder = showcase('placeholder-16x9.webp');
+
 const OUTPUT_SOURCES = [
-  ['default.jpg', showcase('apex-esp-boxes-vending-area.webp')],
-  ['home.jpg', hero('apex-legends-heroes.webp')],
-  ['cloud-dma.jpg', showcase('apex-cloud-dma-dashboard-overlay.webp')],
-  ['cloud-dma-setup.jpg', showcase('apex-esp-silhouettes-indoor-corridor.webp')],
-  ['requirements.jpg', showcase('apex-esp-outdoor-knocked-highlight.webp')],
-  ['faq.jpg', showcase('apex-gameplay-canyon-hemlok-hud.webp')],
-  ['cheats-review.jpg', showcase('apex-esp-flatline-skeleton-labels.webp')],
+  ['default.jpg', placeholder],
+  ['home.jpg', placeholder],
+  ['cloud-dma.jpg', placeholder],
+  ['cloud-dma-setup.jpg', placeholder],
+  ['requirements.jpg', placeholder],
+  ['faq.jpg', placeholder],
+  ['cheats-review.jpg', placeholder],
 ];
 
 function resolveSource(candidate) {

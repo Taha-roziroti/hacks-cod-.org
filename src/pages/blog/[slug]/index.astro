@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import MarkdownSeoPage from '../../../components/content/MarkdownSeoPage.astro';
 import { guideArticleSchema } from '../../../utils/schema';
-import { getPageSeoEntry } from '../../../config/pageSeo';
+import { loadContentPage } from '../../../utils/loadContentPage';
+import { normalizeSchemaTypes } from '../../../utils/normalizeSchema';
 import { blogPosts } from '../../../data/blog/posts';
 import { blogPostDateIso } from '../../../data/blog';
 
@@ -22,28 +23,32 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const route = `/blog/${slug}/`;
-const seo = getPageSeoEntry(route);
+const entry = await loadContentPage(route);
+const pageData = entry.data as { title: string; description: string; schema?: string[] };
+const title = pageData.title;
+const description = pageData.description;
+const schemaTypes = normalizeSchemaTypes(pageData.schema);
 const meta = blogPosts.find((p) => p.slug === slug);
-const title = seo?.title ?? meta?.title ?? '[Page title] Guide';
-const description = seo?.description ?? meta?.desc ?? '';
 const datePublished = meta ? blogPostDateIso(meta.date) : '2026-10-01T12:00:00.000Z';
 
-const extraJsonLd = [
-  guideArticleSchema({
-    name: title,
-    description,
-    url: route,
-    datePublished,
-    articleType: 'BlogPosting',
-  }),
-];
+const extraJsonLd = schemaTypes.includes('BlogPosting')
+  ? [
+      guideArticleSchema({
+        name: title,
+        description,
+        url: route,
+        datePublished,
+        articleType: 'BlogPosting',
+      }),
+    ]
+  : [];
 ---
 
 <MarkdownSeoPage
   id={route}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Valorant Hacks Guides', path: '/blog/' },
+    { name: 'Modern Warfare 4 Guides', path: '/blog/' },
     { name: title, path: route },
   ]}
   useProductShell={false}

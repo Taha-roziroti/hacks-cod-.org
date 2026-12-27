@@ -5,6 +5,7 @@ import { loadContentPage } from '../utils/loadContentPage';
 import { jsonLdForContentPage } from '../utils/contentPageJsonLd';
 import { ogImageForPath } from '../data/site';
 import { PLACEHOLDER_COPY } from '../data/placeholders';
+import { normalizeSchemaTypes } from '../utils/normalizeSchema';
 import { faqPageSchemaFromPairs, itemListSchema, webPageSchema } from '../utils/schema';
 import { faqItemsFromMarkdown } from '../utils/markdownFaq';
 import { HERO_SHOWCASE_SLIDES } from '../data/showcaseImages';
@@ -16,7 +17,8 @@ const home = homeEntry.data as {
   slug: string;
   schema?: string[];
 };
-const homeSchemaTypes = home.schema ?? ['BreadcrumbList', 'Product'];
+const homeSchemaTypes = normalizeSchemaTypes(home.schema);
+const homeSchemaForJsonLd = homeSchemaTypes.length ? homeSchemaTypes : ['BreadcrumbList'];
 const homeFaqs = faqItemsFromMarkdown(homeEntry.body);
 
 const jsonLd = [
@@ -26,18 +28,18 @@ const jsonLd = [
     url: '/',
   }),
   itemListSchema([
-    { name: 'Valorant Hacks product lineup', url: '/review/' },
-    { name: 'Main Valorant Hacks', url: '/review/#main-valorant' },
-    { name: 'Cloud DMA', url: '/review/#cloud-dma' },
-    { name: 'HWID Spoofer', url: '/review/#hwid-spoofer' },
-    { name: 'Skin Changer', url: '/review/#skin-changer' },
-    { name: 'Game Accounts', url: '/review/#game-accounts' },
+    { name: '[Card title] Product lineup', url: '/review/' },
+    { name: '[Card title] Main product', url: '/review/#main-product' },
+    { name: '[Card title] Add-on A', url: '/review/#cloud-dma' },
+    { name: '[Card title] Utility B', url: '/review/#hwid-spoofer' },
+    { name: '[Card title] Add-on C', url: '/review/#skin-changer' },
+    { name: '[Card title] Add-on D', url: '/review/#game-accounts' },
   ]),
   ...jsonLdForContentPage({
     route: '/',
     seoTitle: home.title,
     metaDescription: home.description,
-    schemaTypes: homeSchemaTypes,
+    schemaTypes: homeSchemaForJsonLd,
   }),
   ...(homeFaqs.length >= 2 ? [faqPageSchemaFromPairs(homeFaqs)] : []),
 ];

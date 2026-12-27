@@ -27,7 +27,6 @@ const ASTRO_REDIRECTS = [
   ["'/aim/': '/feature-b/'", 'aim alias'],
   ["'/esp/': '/feature-a/'", 'esp alias'],
   ["'/aimbot/': '/feature-b/'", 'aimbot alias'],
-  ["'/r6-esp/': '/feature-a/'", 'legacy r6 esp'],
   ["'/contact/': '/support/'", 'contact alias'],
 ];
 

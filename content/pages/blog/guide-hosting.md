@@ -1,6 +1,6 @@
 ---
 title: "[Page title] Guide hosting | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide hosting. Replace bracketed placeholders before launch so metadata and body copy stay unique on this route."
+description: "[Page description] Summary placeholder for Guide hosting.Replace bracketed copy before launch on this route."
 slug: "/blog/guide-hosting/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/blog/guide-hosting/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] guide hosting CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label guide-hosting](AFFILIATE_LINK_PLACEHOLDER)

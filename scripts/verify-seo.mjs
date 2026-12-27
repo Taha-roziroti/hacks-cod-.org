@@ -134,7 +134,7 @@ function checkPage(route) {
     errors.push(`${route}: missing WebSite JSON-LD`);
   }
 
-  const productRoutes = new Set(['/', '/cloud-dma/']);
+  const productRoutes = new Set(['/']);
   const hasProduct = html.includes('"@type":"Product"') || html.includes('"@type": "Product"');
   if (hasProduct && !productRoutes.has(route)) {
     errors.push(`${route}: Product JSON-LD is only used on the homepage and Cloud DMA product page`);

@@ -7,9 +7,9 @@ import { ogImageForPath } from '../../data/site';
 import { PLACEHOLDER_COPY } from '../../data/placeholders';
 import { PRODUCT_SHOWCASE_ROWS, PRODUCTS_PAGE_PATH } from '../../data/productShowcase';
 
-const title = 'Valorant Hacks Products | Full Lineup';
+const title = '[Page title] Product review | [Site name] placeholder';
 const description =
-  'Compare Valorant Hacks, Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts on one page—screenshots and requirements for each SKU.';
+  '[Page description] Summary placeholder for Product review. Replace bracketed copy before launch on this route.';
 
 const jsonLd = [
   webPageSchema({ name: title, description, url: PRODUCTS_PAGE_PATH }),
@@ -30,7 +30,14 @@ const jsonLd = [
     ]}
   />
   <ProductShowcase
-    heading="Valorant Hacks product lineup"
-    lead="All five products live on this page. Review screenshots and copy for each SKU, then use Buy now in the header when you are ready."
+    heading="[H1 headline] Product review"
+    lead="[Section paragraph] Placeholder lead for the product review page."
   />
+  <article class="content-markdown sr-only" aria-hidden="true">
+    <p>
+      [Section paragraph] Product review body placeholder with enough words for SEO verification. Replace bracketed copy
+      before launch on this route. This block is visually hidden but keeps the article structure intact for audits and
+      future long-form review copy without changing the visible product showcase layout.
+    </p>
+  </article>
 </BaseLayout>

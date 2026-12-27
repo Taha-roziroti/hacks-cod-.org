@@ -8,7 +8,6 @@ import { PRODUCT_STILLS } from '../../data/productImages';
 import { HERO_IMAGE_WIDTHS } from '../../utils/responsiveImage';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { getPageSeoEntry } from '../../config/pageSeo';
 import { loadContentPage } from '../../utils/loadContentPage';
 import { render } from 'astro:content';
 import { injectAffiliateLinksInEntry } from '../../utils/affiliateLinks';
@@ -20,26 +19,29 @@ import {
 } from '../../utils/schema';
 import { ogImageForPath } from '../../data/site';
 import { blogPosts } from '../../data/blog/posts';
+import { normalizeSchemaTypes } from '../../utils/normalizeSchema';
 
-const seo = getPageSeoEntry('/blog/')!;
 const entry = await loadContentPage('/blog/');
-const data = entry.data as { title: string; description: string };
+const data = entry.data as { title: string; description: string; schema?: string[] };
+const schemaTypes = normalizeSchemaTypes(data.schema);
 const { Content } = await render(injectAffiliateLinksInEntry(entry, '/blog/'));
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Valorant Hacks Guides', path: '/blog/' },
+  { name: 'Modern Warfare 4 Guides', path: '/blog/' },
 ];
 
 const jsonLd = [
   webPageSchema({ name: data.title, description: data.description, url: '/blog/' }),
-  collectionPageSchema({ name: data.title, description: data.description, url: '/blog/' }),
+  ...(schemaTypes.includes('CollectionPage')
+    ? [collectionPageSchema({ name: data.title, description: data.description, url: '/blog/' })]
+    : []),
   itemListSchema(blogPosts.map((p) => ({ name: p.title, url: `/blog/${p.slug}/` }))),
   breadcrumbSchema(breadcrumbs),
 ];
 ---
 
-<BaseLayout title={seo.title} description={seo.description} ogImage={ogImageForPath('/blog/')} jsonLd={jsonLd}>
+<BaseLayout title={data.title} description={data.description} ogImage={ogImageForPath('/blog/')} jsonLd={jsonLd}>
   <article class="py-10 md:py-14">
     <div class="mx-auto max-w-6xl px-5">
       <Breadcrumbs items={breadcrumbs} class="mb-4 w-full sm:mb-8" />

@@ -1,6 +1,6 @@
 ---
 title: "[Page title] Guide policy | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide policy. Replace bracketed placeholders before launch so metadata and body copy stay unique on this route."
+description: "[Page description] Summary placeholder for Guide policy.Replace bracketed copy before launch on this route."
 slug: "/blog/guide-policy/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/blog/guide-policy/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] guide policy CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label guide-policy](AFFILIATE_LINK_PLACEHOLDER)

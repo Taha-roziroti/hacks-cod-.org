@@ -9,6 +9,7 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const destination = slug ? checkoutDestinationForSlug(slug) : null;
 const fallback = '/go/';
+const target = destination ?? fallback;
 ---
 
 <!doctype html>
@@ -17,16 +18,9 @@ const fallback = '/go/';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>Redirecting</title>
-    {
-      destination ? (
-        <meta http-equiv="refresh" content={`0;url=${destination}`} />
-      ) : (
-        <meta http-equiv="refresh" content={`0;url=${fallback}`} />
-      )
-    }
-    <script is:inline define:vars={{ destination, fallback }}>
-      window.location.replace(destination || fallback);
+    <title></title>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
     </script>
   </head>
   <body></body>

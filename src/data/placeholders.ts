@@ -9,14 +9,13 @@ export const DISCORD_LINK_PLACEHOLDER = 'DISCORD_LINK_PLACEHOLDER';
 export const CHECKOUT_LINK_PLACEHOLDER = AFFILIATE_LINK_PLACEHOLDER;
 
 export const PLACEHOLDER_COPY = {
-  title: 'Valorant Hacks',
-  eyebrow: 'Windows 10 & 11 PC',
-  subtitle:
-    'Private PC software with aimbot tuning, player ESP, world visuals, and saved configs for Windows 10 and 11.',
+  title: '[Hero headline]',
+  eyebrow: '[Section eyebrow]',
+  subtitle: '[Section paragraph] Site summary placeholder for the primary product catalog.',
   feature: '[Feature summary]',
-  cta: '[Header button]',
-  productName: 'Valorant Hacks',
-  siteName: 'Valorant Hacks',
+  cta: '[Button label]',
+  productName: '[Product name]',
+  siteName: '[Site name]',
 } as const;
 
 export const SITE_ROUTES = {
@@ -28,20 +27,16 @@ export const SITE_ROUTES = {
   gameAccounts: '/review/#game-accounts',
   review: '/review/',
   blog: '/blog/',
-  blogValorantAimbot: '/blog/valorant-aimbot-settings/',
-  blogValorantPlayerEsp: '/blog/valorant-player-visuals/',
-  blogValorantAbilityEsp: '/blog/valorant-ability-esp/',
-  blogCloudDmaValorant: '/blog/cloud-dma-valorant/',
-  blogValorantHwid: '/blog/valorant-hwid-spoofer/',
-  blogGameSkinChanger: '/blog/game-skin-changer/',
+  blogGuideAntiCheat: '/blog/guide-anti-cheat/',
+  blogGuidePolicy: '/blog/guide-policy/',
+  blogGuideModuleA: '/blog/guide-module-a/',
+  blogGuideModuleB: '/blog/guide-module-b/',
+  blogGuideHosting: '/blog/guide-hosting/',
+  blogGuideAccountRisk: '/blog/guide-account-risk/',
   forum: '/forum/',
-  forumAimbotSmoothness: '/forum/aimbot-smoothness-speed/',
-  forumEspDistance: '/forum/esp-distance-options/',
-  forumWorldVisuals: '/forum/world-visual-settings/',
-  forumSpikeTimer: '/forum/spike-timer-display/',
-  forumConfigProfiles: '/forum/config-profiles/',
-  forumCloudDmaSetup: '/forum/cloud-dma-setup/',
-  forumTpmHwid: '/forum/tpm-hwid-tool/',
-  forumSkinChanger: '/forum/skin-changer-options/',
+  forumThreadDetection: '/forum/thread-detection/',
+  forumThreadCompatA: '/forum/thread-compat-a/',
+  forumThreadCompatB: '/forum/thread-compat-b/',
+  forumThreadAccounts: '/forum/thread-accounts/',
   about: '/about/',
 } as const;

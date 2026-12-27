@@ -42,10 +42,8 @@ export const en: Translations = {
     status: 'Built for Windows 10 and 11 · 64-bit',
     eyebrow: PLACEHOLDER_COPY.eyebrow,
     titleLine1: PLACEHOLDER_COPY.title,
-    titleLine2:
-      'Private PC software with aimbot tuning, player ESP, ability world visuals, and saved configs—alongside Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts in the same catalog.',
-    subtitle:
-      'Open a product page to see the exact feature list, Windows build notes, and setup guides before you continue to checkout.',
+    titleLine2: '[Section paragraph] Hero supporting line placeholder for the product catalog.',
+    subtitle: '[Section paragraph] Hero subtitle placeholder for feature lists and setup notes.',
     ctaPrimary: 'Buy now',
     ctaDiscord: 'Browse guides',
     modesLabel: 'Play modes',
@@ -54,7 +52,7 @@ export const en: Translations = {
       { label: 'Products', strong: 'Streamproof' },
       { label: 'Updates', strong: '24/7' },
       { label: 'Forum', strong: 'Community' },
-      { label: 'Support', strong: 'Live' },
+      { label: '[Metric label]', strong: 'Live' },
     ],
   },
   features: {
@@ -353,7 +351,7 @@ export const en: Translations = {
   footer: {
     explore: 'Explore',
     tagline:
-      'Guides, screenshots, and product pages for Valorant aimbot, ESP, Cloud DMA, and the rest of the lineup—pick a product, then finish purchase on checkout.',
+      '[Section paragraph] Guides, product pages, and screenshots—pick a product, then finish purchase via the checkout placeholder.',
     exploreLinks: [],
     legal: 'Legal',
     privacy: 'Privacy',

@@ -60,19 +60,19 @@ export const guideCards = [
   {
     title: '[Card title] Guide anti-cheat',
     desc: '[Card paragraph] Placeholder summary for the feature article.',
-    href: SITE_ROUTES.blogValorantAimbot,
+    href: SITE_ROUTES.blogGuideAntiCheat,
     readLabel: '[Button label] Read guide',
   },
   {
     title: '[Card title] Guide module B',
     desc: '[Card paragraph] Placeholder summary for the module guide.',
-    href: SITE_ROUTES.blogModuleB,
+    href: SITE_ROUTES.blogGuideModuleB,
     readLabel: '[Button label] Read guide',
   },
   {
     title: '[Card title] Guide hosting',
     desc: '[Card paragraph] Placeholder summary for the hosting guide.',
-    href: SITE_ROUTES.blogHosting,
+    href: SITE_ROUTES.blogGuideHosting,
     readLabel: '[Button label] Read guide',
   },
 ] as const;

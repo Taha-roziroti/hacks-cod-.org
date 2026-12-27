@@ -42,7 +42,9 @@ const authorLabel = siteAuthored ? 'Site-authored starter' : post.author;
     <div class="forum-post-actions">
       <a href={href}>
         <Icon name="messageCircle" size={14} aria-hidden="true" />
-        {siteAuthored ? 'Read discussion starter' : `${post.slug} thread · ${post.comments?.length ?? post.commentsCount} replies`}
+        {siteAuthored
+          ? `[Button label] Open ${post.title}`
+          : `${post.slug} thread · ${post.comments?.length ?? post.commentsCount} replies`}
       </a>
       <span>
         <Icon name="users" size={14} aria-hidden="true" />

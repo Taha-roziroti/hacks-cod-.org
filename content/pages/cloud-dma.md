@@ -1,6 +1,6 @@
 ---
 title: "[Page title] Add-on A overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Add-on A. Replace bracketed placeholders before launch so metadata and body copy stay unique on this route."
+description: "[Page description] Summary placeholder for Add-on A.Replace bracketed copy before launch on this route."
 slug: "/cloud-dma/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/cloud-dma/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] cloud dma CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label cloud-dma](AFFILIATE_LINK_PLACEHOLDER)

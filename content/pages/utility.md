@@ -1,6 +1,6 @@
 ---
 title: "[Page title] Utility C overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Utility C. Replace bracketed placeholders before launch so metadata and body copy stay unique on this route."
+description: "[Page description] Summary placeholder for Utility C.Replace bracketed copy before launch on this route."
 slug: "/utility/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/utility/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] utility CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label utility](AFFILIATE_LINK_PLACEHOLDER)

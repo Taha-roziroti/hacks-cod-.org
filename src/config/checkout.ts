@@ -57,30 +57,9 @@ export function checkoutPathForProductId(product: CheckoutProductPageId): string
   }
 }
 
-/** Map internal product slugs to checkout redirect paths. */
-export function checkoutForSlug(slug: string): string {
-  switch (slug) {
-    case 'hwid-spoofer':
-      return checkoutPath('hwidSpoofer');
-    case 'skin-changer':
-      return checkoutPath('skinChanger');
-    case 'ugc':
-    case 'game-accounts':
-      return checkoutPath('ugc');
-    case 'cloud-dma':
-      return checkoutPath('cloudDma');
-    case 'main-product':
-      return checkoutPath('mainProduct');
-    case 'lite':
-    case 'pro':
-    case 'elite':
-    case 'unlock-all':
-      return checkoutPath('mainProduct');
-    case 'ugc':
-    case 'account-recovery':
-    default:
-      return PRIMARY_CHECKOUT_PATH;
-  }
+/** Map internal product slugs to the on-site product chooser. */
+export function checkoutForSlug(_slug: string): string {
+  return PRIMARY_CHECKOUT_PATH;
 }
 
 /** Resolve blog CTA or legacy href values to internal checkout paths. */

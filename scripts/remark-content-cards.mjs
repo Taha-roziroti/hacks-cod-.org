@@ -14,7 +14,7 @@ function cardHtml(id, options = {}) {
   const card = CONTENT_LINK_CARDS[id];
   if (!card) return `<!-- unknown card: ${escapeHtml(id)} -->`;
   const tone = card.tone ?? 'primary';
-  const image = CARD_IMAGES[id];
+  const image = CARD_IMAGES?.[id];
   const hasMedia = Boolean(image);
   const spotlight = Boolean(options.spotlight);
   const pill = `<span class="content-link-card__pill">${escapeHtml(card.pill)}</span>`;

@@ -14,6 +14,21 @@ const hero = path.join(root, 'public', 'images', 'hero');
 
 const PLACEHOLDER_IMG = '/images/showcase/placeholder-16x9.webp';
 
+const SHOWCASE_KEEP = new Set([
+  'placeholder-16x9.webp',
+  'placeholder-16x9-1920.webp',
+  'placeholder-16x9-2560.webp',
+  'placeholder-16x9-3840.webp',
+  'slot-16x9.svg',
+]);
+
+const HERO_KEEP = new Set([
+  'placeholder-16x9.webp',
+  'placeholder-16x9-1920.webp',
+  'placeholder-16x9-2560.webp',
+  'placeholder-16x9-3840.webp',
+]);
+
 function bodyFor(label, slug) {
   const paras = [];
   for (let i = 1; i <= 8; i += 1) {
@@ -50,36 +65,23 @@ ${bodyFor(label, slug)}
   fs.writeFileSync(filePath, md, 'utf8');
 }
 
-function removeMatching(dir, pattern) {
-  if (!fs.existsSync(dir)) return 0;
-  let n = 0;
-  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, ent.name);
-    if (ent.isDirectory()) n += removeMatching(p, pattern);
-    else if (pattern.test(ent.name)) {
-      fs.unlinkSync(p);
-      n += 1;
-    }
-  }
-  return n;
-}
-
 function clearDirExcept(dir, keep) {
-  if (!fs.existsSync(dir)) return;
+  if (!fs.existsSync(dir)) return 0;
+  let removed = 0;
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     if (keep.has(ent.name)) continue;
     const p = path.join(dir, ent.name);
     if (ent.isDirectory()) fs.rmSync(p, { recursive: true, force: true });
     else fs.unlinkSync(p);
+    removed += 1;
   }
+  return removed;
 }
 
-// 1. Remove game-titled images
-const removedShowcase = removeMatching(showcase, /^apex-/i);
-const removedHero = removeMatching(hero, /^apex-/i);
-console.log(`Removed ${removedShowcase} showcase + ${removedHero} hero apex-titled images.`);
+const removedShowcase = clearDirExcept(showcase, SHOWCASE_KEEP);
+const removedHero = clearDirExcept(hero, HERO_KEEP);
+console.log(`Removed ${removedShowcase} showcase + ${removedHero} hero non-placeholder images.`);
 
-// 2. Clear old markdown (keep structure dirs)
 for (const f of fs.readdirSync(pages)) {
   if (f.endsWith('.md')) fs.unlinkSync(path.join(pages, f));
 }
@@ -102,6 +104,14 @@ mk('home.md', {
   slug: '/',
   h1: '[H1 headline] Home',
   label: 'Home',
+});
+
+mk('faq.md', {
+  title: '[Page title] FAQ | [Site name] placeholder',
+  description: '[Page description] Summary placeholder for FAQ.',
+  slug: '/faq/',
+  h1: '[H1 headline] FAQ',
+  label: 'FAQ',
 });
 
 for (const [file, slug, label] of [

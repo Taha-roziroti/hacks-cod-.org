@@ -1,8 +1,6 @@
 ---
 import { t } from '../i18n';
 import { CHECKOUT_HUB_PATH } from '../config/checkout';
-import { checkoutHrefForProductId } from '../data/checkoutProducts';
-import { checkoutPanelProductId } from '../utils/affiliateLinks';
 import { Button } from '@/components/starwind/button';
 import Icon from './icons/Icon.astro';
 import { SITE_LOGO_ALT } from '../utils/imageAlt';
@@ -10,14 +8,7 @@ import { SITE_NAV_ICONS } from '../data/siteNav';
 import '../styles/site-header.css';
 import '../styles/brand-glow.css';
 
-const headerPath =
-  Astro.url.pathname.endsWith('/') || Astro.url.pathname === ''
-    ? Astro.url.pathname || '/'
-    : `${Astro.url.pathname}/`;
-const headerProductId = checkoutPanelProductId(headerPath);
-const purchaseUrl = headerProductId
-  ? checkoutHrefForProductId(headerProductId)
-  : CHECKOUT_HUB_PATH;
+const purchaseUrl = CHECKOUT_HUB_PATH;
 
 const navLinkClass =
   'nav-link flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium leading-none text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:px-3 xl:gap-2 xl:px-4 xl:text-sm';

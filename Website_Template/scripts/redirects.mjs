@@ -42,14 +42,6 @@ export const PATH_REDIRECTS = new Map([
   ['/guides/cloud-dma-setup/', '/cloud-dma/'],
   ['/sitemap-index.xml', '/sitemap.xml'],
   ['/sitemap-0.xml', '/sitemap.xml'],
-  ['/r6-esp', '/feature-a/'],
-  ['/r6-esp/', '/feature-a/'],
-  ['/r6-aimbot', '/feature-b/'],
-  ['/r6-aimbot/', '/feature-b/'],
-  ['/r6-cheat-pricing', '/pricing/'],
-  ['/r6-cheat-pricing/', '/pricing/'],
-  ['/r6-cheat-requirements', '/requirements/'],
-  ['/r6-cheat-requirements/', '/requirements/'],
 ]);
 
 /** Paths that should not receive a forced trailing slash. */

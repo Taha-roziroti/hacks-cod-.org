@@ -1,6 +1,6 @@
 ---
 title: "[Page title] Add-on D overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Add-on D. Replace bracketed placeholders before launch so metadata and body copy stay unique on this route."
+description: "[Page description] Summary placeholder for Add-on D.Replace bracketed copy before launch on this route."
 slug: "/addon/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/addon/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] addon CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label addon](AFFILIATE_LINK_PLACEHOLDER)

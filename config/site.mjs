@@ -11,10 +11,6 @@ export const INDEXABLE_MONEY_ROUTES = ['/'];
 /** Canonical SEO pages included in sitemap.xml (noindex routes omitted). */
 export const INDEXABLE_SEO_ROUTES = [
   '/',
-  '/cloud-dma/',
-  '/hwid-spoofer/',
-  '/utility/',
-  '/addon/',
   '/review/',
   '/blog/',
   '/blog/guide-anti-cheat/',

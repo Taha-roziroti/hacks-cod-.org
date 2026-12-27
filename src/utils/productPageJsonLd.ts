@@ -2,7 +2,16 @@ import type { CheckoutProductId } from '../components/checkout/CheckoutProductPi
 import { checkoutPath } from '../config/checkout';
 import { productSchema } from './schema';
 
-const LISTED_PRODUCT_PAGES = new Set(['/', '/cloud-dma/']);
+const PRODUCT_ROUTES: Record<
+  string,
+  { sku: string; offerProduct: 'mainProduct' | 'cloudDma' | 'hwidSpoofer' | 'ugc' }
+> = {
+  '/': { sku: 'main-product', offerProduct: 'mainProduct' },
+  '/cloud-dma/': { sku: 'cloud-dma', offerProduct: 'cloudDma' },
+  '/mw4-hacks/': { sku: 'main-product', offerProduct: 'mainProduct' },
+  '/hwid-spoofer/': { sku: 'hwid-spoofer', offerProduct: 'hwidSpoofer' },
+  '/game-accounts/': { sku: 'game-accounts', offerProduct: 'ugc' },
+};
 
 export function productJsonLdForRoute(
   route: string,
@@ -10,16 +19,15 @@ export function productJsonLdForRoute(
   description: string,
   _checkout: CheckoutProductId,
 ): Record<string, unknown> | null {
-  if (!LISTED_PRODUCT_PAGES.has(route)) return null;
-
-  const isCloudDma = route === '/cloud-dma/';
+  const config = PRODUCT_ROUTES[route];
+  if (!config) return null;
 
   return productSchema({
     name,
     description,
     url: route,
-    offerUrl: checkoutPath(isCloudDma ? 'cloudDma' : 'mainProduct'),
-    sku: isCloudDma ? 'cloud-dma' : 'main-product',
+    offerUrl: checkoutPath(config.offerProduct),
+    sku: config.sku,
     omitOffers: true,
   });
 }

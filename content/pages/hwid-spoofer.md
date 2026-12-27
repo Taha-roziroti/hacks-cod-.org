@@ -1,36 +1,40 @@
 ---
-title: "[Page title] Utility B overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Utility B. Replace bracketed placeholders before launch so metadata and body copy stay unique on this route."
+title: "HWID Spoofer for Windows | Cod Hacks"
+description: "Explore the HWID Spoofer, including hardware identifier options, a hardware cleaner, TPM 2.0 support and Windows requirements."
 slug: "/hwid-spoofer/"
+schema: "Product"
 ---
 
-# [H1 headline] Utility B
+# HWID Spoofer
 
-[Section paragraph 1] Placeholder copy for **Utility B** (/hwid-spoofer/). Replace before launch.
+The HWID Spoofer product lists a hardware spoofer, an included cleaner and TPM 2.0 support. Its product details cover hardware identifiers such as disk serials, MAC addresses and GPU IDs.
 
-[Section paragraph 2] Placeholder copy for **Utility B** (/hwid-spoofer/). Replace before launch.
+The listed system requirements include Windows 10 or 11 64-bit, TPM 2.0 support and a stable internet connection for activation and updates.
 
-[Section paragraph 3] Placeholder copy for **Utility B** (/hwid-spoofer/). Replace before launch.
+[View HWID Spoofer](AFFILIATE_LINK_PLACEHOLDER)
 
-[Section paragraph 4] Placeholder copy for **Utility B** (/hwid-spoofer/). Replace before launch.
+## Hardware Spoofer
 
-[Section paragraph 5] Placeholder copy for **Utility B** (/hwid-spoofer/). Replace before launch.
+The hardware spoofer is the main product feature. The listed hardware identifiers include disk serials, MAC addresses, GPU IDs and related identifiers.
 
-[Section paragraph 6] Placeholder copy for **Utility B** (/hwid-spoofer/). Replace before launch.
+A hardware cleaner is included in the product feature list.
 
-[Section paragraph 7] Placeholder copy for **Utility B** (/hwid-spoofer/). Replace before launch.
+## TPM 2.0 Support
 
-[Section paragraph 8] Placeholder copy for **Utility B** (/hwid-spoofer/). Replace before launch.
+The HWID Spoofer listing specifies TPM 2.0 support. TPM is also included in the listed Windows configuration requirements.
 
-## [H2 section title]
+The product information describes support for PCs with TPM enabled.
 
-[Section paragraph] Supporting detail for Utility B.
+## Windows Requirements
 
-### [H3 subsection title]
+The listed operating systems are Windows 10 and Windows 11, both 64-bit.
 
-[Section paragraph] Additional placeholder text for scanners and layout checks.
+The product's system requirements also list HVCI, Core Isolation, TPM and Secure Boot as enabled settings. TPM 2.0 support is included in the hardware spoofer feature list.
 
-![[Image description]](/images/showcase/placeholder-16x9.webp)
+## Activation and Updates
 
+The listed requirements include administrator rights for the product's setup steps and a stable internet connection for activation and updates.
 
-[Button label] hwid spoofer CTA](AFFILIATE_LINK_PLACEHOLDER)
+The product provides a guide for its listed setup process.
+
+[Explore HWID Spoofer](AFFILIATE_LINK_PLACEHOLDER)

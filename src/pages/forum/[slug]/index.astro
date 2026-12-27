@@ -10,10 +10,10 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import { getForumPost } from '../../../data/forum';
 import { FORUM_THREAD_MEDIA } from '../../../data/forumThreadMedia';
-import { getPageSeoEntry } from '../../../config/pageSeo';
 import { loadContentPage } from '../../../utils/loadContentPage';
 import { injectAffiliateLinksInEntry } from '../../../utils/affiliateLinks';
-import { breadcrumbSchema, webPageSchema } from '../../../utils/schema';
+import { breadcrumbSchema, collectionPageSchema, webPageSchema } from '../../../utils/schema';
+import { normalizeSchemaTypes } from '../../../utils/normalizeSchema';
 import { ogImageForPath } from '../../../data/site';
 import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../../../utils/responsiveImage';
 
@@ -33,14 +33,14 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const route = `/forum/${slug}/`;
-const seo = getPageSeoEntry(route);
 const card = slug ? getForumPost(slug) : undefined;
 const entry = await loadContentPage(route);
-const data = entry.data as { title: string; description: string; date?: string };
+const data = entry.data as { title: string; description: string; date?: string; schema?: string[] };
+const schemaTypes = normalizeSchemaTypes(data.schema);
 const { Content } = await render(injectAffiliateLinksInEntry(entry, route));
 
-const title = seo?.title ?? data.title;
-const description = seo?.description ?? data.description;
+const title = data.title;
+const description = data.description;
 const published =
   data.date && data.date !== '[PUBLICATION_DATE]' ? data.date : undefined;
 
@@ -48,12 +48,15 @@ const media = slug ? FORUM_THREAD_MEDIA[slug] : undefined;
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Forum', path: '/forum/' },
-  { name: card?.title ?? title, path: route },
+  { name: 'MW4 Forum', path: '/forum/' },
+  { name: title, path: route },
 ];
 
 const jsonLd = [
   webPageSchema({ name: title, description, url: route }),
+  ...(schemaTypes.includes('CollectionPage')
+    ? [collectionPageSchema({ name: title, description, url: route })]
+    : []),
   breadcrumbSchema(breadcrumbs),
 ];
 ---

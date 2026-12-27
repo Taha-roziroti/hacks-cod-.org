@@ -1,96 +1,100 @@
 ---
-title: "Valorant Hacks FAQ | Product Details"
-description: "Find answers about Valorant hacks, aim controls, player visuals, Windows requirements, Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts."
+title: "MW4 Hacks FAQ | Features and PC Requirements"
+description: "Find answers about MW4 hacks, aim settings, triggerbot, Player ESP, radar, Hajin DMZ and Cloud DMA."
 slug: "/faq/"
-schema:
-  - FAQPage
-  - BreadcrumbList
+schema: "FAQPage"
 ---
 
-# Valorant Hacks FAQ
+# MW4 Hacks FAQ
 
-These answers cover the main VALORANT product and the Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts listings on the home page. They follow the same feature lists shown in the product screenshots.
+This FAQ covers common questions about the Modern Warfare 4 PC product. It explains the listed game modes, aim options, triggerbot settings, Player ESP, radar, Hajin DMZ features and PC setup.
 
-[[pills product-pills]]
+## Game and Mode Questions
 
-## What is included in the main Valorant Hacks product?
+### Which version of Modern Warfare 4 does the product cover?
 
-The main product has separate feature groups for aimbot settings, player visuals, world visuals and configuration management.
+The product listing covers the PC build of Modern Warfare 4. It names the launch 6v6 playlist, Ground War, Gunfight and Hajin DMZ.
 
-The aimbot section contains individual aim controls. The player visual section lists information and display options for in-game characters. World visuals cover selected in-game elements, while the configuration section contains the options for managing saved configurations.
+### Which multiplayer modes are listed?
 
-You can find the complete product lineup on the [main Valorant Hacks page](/).
+The listed modes are launch 6v6 multiplayer, Ground War, Gunfight and Hajin DMZ. The product also has separate saved configurations for 6v6 and DMZ.
 
-## Which aimbot controls are listed?
+### Does the product have separate settings for different modes?
 
-The product listing names the following aimbot controls:
+The product lists one saved configuration for 6v6 and another for DMZ. This gives the two modes separate saved profiles.
 
-- Enable Aimbot
-- Smoothness
-- Speed
-- FOV
-- Stickiness
-- Aimbot Filter
-- Aimbot Bone
-- Visible Check
-- Draw FOV
-- Draw Target Line
+## Aimbot Questions
 
-These are the labels shown in the supplied product feature list. The [Valorant aimbot settings guide](/blog/valorant-aimbot-settings/) covers the menu options in more detail.
+### How does the aimbot move toward an operator?
 
-## Which player information options are available?
+The aimbot is described as easing onto the selected operator rather than snapping to the target. The aim stays within the circle set around the crosshair.
 
-The product listing includes health bars, shield bars, agent information, rank, equipment name and level.
+### Which target areas are available?
 
-It also names visual display options such as boxes, snaplines, view direction, skeletons and head circles. Distance and maximum-distance controls are included in the same player visual category.
+The listed choices are head, upper chest or closest. These are selectable target preferences within the aimbot settings.
 
-The [player ESP guide](/blog/valorant-player-visuals/) covers these options separately.
+### Can the aimbot skip certain operators?
 
-## Which Windows versions are listed for the main product?
+Yes. The listed options include skipping teammates and downed operators. The product also includes a distance cap.
 
-The main product page lists these operating system versions:
+### Does the aimbot account for walls?
 
-- Windows 10, versions 21H2 and 22H2.
-- Windows 11, versions 21H2, 22H2, 23H2 and 24H2.
+The product description states that operators behind a wall are left alone by the aim feature. The triggerbot listing specifies the same wall check.
 
-The product listing also identifies 64-bit Windows system information for the related hardware and infrastructure tools.
+## Triggerbot Questions
 
-## What PC specifications are listed for the main product?
+### How does the triggerbot work?
 
-The main VALORANT listing specifies:
+The triggerbot fires when the crosshair is already on an operator. It does not move the crosshair toward the operator.
 
-- Processor: Intel Core i5 or AMD Ryzen 5, or better.
-- Graphics card: NVIDIA GTX 1060 or AMD RX 580, or better.
-- Memory: 8 GB minimum, with 16 GB recommended.
-- Storage: 500 MB of free space.
-- Internet: a stable connection for authentication.
+### Which triggerbot target areas are available?
 
-These are the specifications displayed in the supplied main product listing.
+The listed triggerbot choices are head and upper chest. The feature also includes a short delay before the shot.
 
-## What is Cloud DMA?
+### Does the triggerbot have a hold-key option?
 
-Cloud DMA is described as the infrastructure layer for the product collection. Its listing describes a Hyper-V-based virtual environment on a single gaming PC, with activation through an encrypted service connection.
+Yes. The triggerbot feature list includes a hold-key option.
 
-The Cloud DMA listing also identifies Greenward, Static Server and AWS as separate required products. They are shown separately from the Cloud DMA purchase.
+## Player ESP and Radar Questions
 
-You can find it directly under the main offering on the [complete product collection](/).
+### What information can Player ESP display?
 
-## What is included in the Game Accounts listing?
+The listed visual information includes box or corner-box markers, skeleton, health, armor plates and distance. It can also show operator names, the weapon in hand and snaplines.
 
-The supplied Game Accounts page describes ready-made accounts with ranked, leveled and starter options.
+### Are operator names displayed automatically?
 
-The catalogue covers gaming accounts for different titles. License length and delivery windows are shown on checkout when you open the game accounts SKU.
+The product description says names are off until they are turned on. The listed Player ESP options also include squad colors and a different color for someone behind cover.
 
-The [Game Accounts listing](AFFILIATE_LINK_PLACEHOLDER) contains the account offering.
+### Does the radar have adjustable settings?
 
-## Where can I see all five products together?
+Yes. The 2D radar includes operator markers, a radar range setting and a zoom setting.
 
-The main page contains the five supplied product listings in their intended order:
+## Hajin DMZ Questions
 
-1. Main Valorant Hacks product.
-2. Cloud DMA.
-3. HWID Spoofer.
-4. Skin Changer.
-5. Game Accounts.
+### Which loot categories are included in Hajin DMZ?
 
-Visit the [complete Valorant product lineup](/) to compare each listing before you continue to checkout.
+The listed categories include cash, bags, armor and ammunition. The display also covers contracts, extraction points and vehicles on the farmland roads.
+
+### Does the DMZ loot layer appear in 6v6?
+
+The product listing states that the DMZ loot layer stays off in 6v6. The product has a separate saved configuration for each of these modes.
+
+## Windows and Cloud DMA Questions
+
+### Which Windows versions are listed for MW4?
+
+The MW4 product lists Windows 10 and Windows 11. Its system configuration specifies HVCI, Core Isolation, TPM and Secure Boot enabled.
+
+### What is Cloud DMA used for?
+
+Cloud DMA is the infrastructure layer listed for full functionality on supported builds. Its installer provisions a Hyper-V-based virtual environment on one Windows PC.
+
+### What hardware is listed for Cloud DMA?
+
+The requirements specify CPU virtualization through Intel VT-x or AMD-V, the ability to enable the Hyper-V role, at least 8 GB of system RAM and stable broadband internet. The recommended memory amount is 16 GB.
+
+### Which additional components are listed for Cloud DMA?
+
+The setup listing names GREENWARD, Static Server and AWS as separate required products. Static Server and AWS are two distinct components.
+
+[Explore the MW4 product](AFFILIATE_LINK_PLACEHOLDER)

@@ -1,66 +1,33 @@
-/** Hero stills for forum discussion starters (alt text lives here, not in markdown). */
+import { MW4_STILLS } from './mw4Showcase';
+import { PLACEHOLDER_IMAGE, PLACEHOLDER_IMAGE_ALT } from './placeholders';
 
-export interface ForumThreadMedia {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
+const t = (still: (typeof MW4_STILLS)[keyof typeof MW4_STILLS]) => ({
+  src: still.src,
+  alt: still.alt,
+});
 
-export const FORUM_THREAD_MEDIA: Record<string, ForumThreadMedia> = {
-  'aimbot-smoothness-speed': {
-    src: '/images/showcase/valorant-ui-aimbot.webp',
-    alt: 'Valorant aimbot settings panel showing Smoothness, Speed, Stickiness and FOV entries.',
-    width: 1024,
-    height: 646,
-  },
-  'esp-distance-options': {
-    src: '/images/showcase/valorant-ui-visuals.webp',
-    alt: 'Valorant player ESP menu showing distance limits, boxes, and agent information fields.',
-    width: 1024,
-    height: 646,
-  },
-  'world-visual-settings': {
-    src: '/images/showcase/valorant-ui-world.webp',
-    alt: 'Valorant world visuals menu showing ability and trap display options.',
-    width: 1024,
-    height: 646,
-  },
-  'spike-timer-display': {
-    src: '/images/showcase/valorant-ui-world-alt.webp',
-    alt: 'Valorant spike information options including defuse progress and time readouts.',
-    width: 1024,
-    height: 646,
-  },
-  'config-profiles': {
-    src: '/images/showcase/valorant-ui-misc.webp',
-    alt: 'Valorant configuration menu with create, save, load and unload profile actions.',
-    width: 1024,
-    height: 646,
-  },
-  'cloud-dma-setup': {
-    src: '/images/showcase/valorant-cloud-dma.webp',
-    alt: 'Cloud DMA product illustration showing the Hyper-V virtual environment on one PC.',
-    width: 738,
-    height: 415,
-  },
-  'tpm-hwid-tool': {
-    src: '/images/showcase/valorant-hwid-spoofer.webp',
-    alt: 'HWID Spoofer interface showing hardware utility and TPM 2.0 options.',
-    width: 1024,
-    height: 576,
-  },
-  'skin-changer-options': {
-    src: '/images/showcase/valorant-skin-changer.webp',
-    alt: 'Skin changer catalogue showing weapon skins, outfits and knife cosmetics.',
-    width: 299,
-    height: 168,
-  },
+export const FORUM_THREAD_MEDIA: Record<string, { src: string; alt: string }> = {
+  'mw4-aimbot-discussion': t(MW4_STILLS.uiAimbotPanel),
+  'mw4-triggerbot-question': t(MW4_STILLS.gameplayAimRed),
+  'mw4-player-esp-discussion': t(MW4_STILLS.gameplayIndoorSkeleton),
+  'mw4-radar-discussion': t(MW4_STILLS.gameplayEspRadarOverlay),
+  'mw4-dmz-loot-discussion': t(MW4_STILLS.gameplayDmzMall),
+  'mw4-6v6-esp-discussion': t(MW4_STILLS.gameplayWallhackIndoor),
+  'mw4-saved-configs-discussion': t(MW4_STILLS.uiMiscPanel),
+  'mw4-pc-modes-discussion': t(MW4_STILLS.gameplayThirdKill),
+  'mw4-recoil-spread-discussion': t(MW4_STILLS.gameplayOfficeXp),
+  'mw4-crosshair-discussion': t(MW4_STILLS.gameplayScopeBoxes),
+  'mw4-cloud-dma-discussion': t(MW4_STILLS.gameplayShipDeck2),
+  'mw4-windows-requirements-discussion': t(MW4_STILLS.gameplayShipMount),
+  'thread-detection': { src: PLACEHOLDER_IMAGE, alt: PLACEHOLDER_IMAGE_ALT },
+  'thread-compat-a': { src: PLACEHOLDER_IMAGE, alt: PLACEHOLDER_IMAGE_ALT },
+  'thread-compat-b': { src: PLACEHOLDER_IMAGE, alt: PLACEHOLDER_IMAGE_ALT },
+  'thread-accounts': { src: PLACEHOLDER_IMAGE, alt: PLACEHOLDER_IMAGE_ALT },
 };
 
-export const FORUM_HUB_MEDIA: ForumThreadMedia = {
-  src: '/images/showcase/valorant-promo-lineup.webp',
-  alt: 'Valorant Hacks forum topics covering aimbot, ESP, world visuals, Cloud DMA and utilities.',
-  width: 1024,
-  height: 575,
-};
+export const FORUM_HUB_MEDIA = {
+  src: MW4_STILLS.gameplayShipEnemy.src,
+  alt: MW4_STILLS.gameplayShipEnemy.alt,
+  width: MW4_STILLS.gameplayShipEnemy.width,
+  height: MW4_STILLS.gameplayShipEnemy.height,
+} as const;

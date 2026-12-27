@@ -38,7 +38,7 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: 'faqStatus',
     q: '[FAQ question] What do feature labels mean?',
     a: a(
-      `[FAQ answer] Placeholder answer with a link to ${link('[Link label] Aimbot settings guide', SITE_ROUTES.blogValorantAimbot)}.`,
+      `[FAQ answer] Placeholder answer with a link to ${link('[Link label] Guide module A', SITE_ROUTES.blogGuideModuleA)}.`,
     ),
   },
   {
@@ -47,7 +47,7 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: 'faqDiscordHelp',
     q: '[FAQ question] Where are PC requirements listed?',
     a: a(
-      `[FAQ answer] Placeholder answer linking to ${link('[Link label] Cloud DMA guide', SITE_ROUTES.blogCloudDmaValorant)} and the ${link('[Link label] Cloud DMA setup thread', SITE_ROUTES.forumCloudDmaSetup)}.`,
+      `[FAQ answer] Placeholder answer linking to ${link('[Link label] Guide hosting', SITE_ROUTES.blogGuideHosting)} and the ${link('[Link label] Thread compatibility A', SITE_ROUTES.forumThreadCompatA)}.`,
     ),
   },
   {
@@ -56,7 +56,7 @@ export const siteFaqs: SiteFaqItem[] = [
     icon: 'faqComparePlans',
     q: '[FAQ question] Are third-party tools detected?',
     a: a(
-      `[FAQ answer] Placeholder safety answer with ${link('[Link label] aimbot settings guide', SITE_ROUTES.blogValorantAimbot)} and ${link('[Link label] aimbot smoothness thread', SITE_ROUTES.forumAimbotSmoothness)}.`,
+      `[FAQ answer] Placeholder safety answer with ${link('[Link label] Guide anti-cheat', SITE_ROUTES.blogGuideAntiCheat)} and ${link('[Link label] Thread detection', SITE_ROUTES.forumThreadDetection)}.`,
     ),
   },
 ];

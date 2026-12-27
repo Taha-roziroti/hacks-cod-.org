@@ -1,7 +1,7 @@
 {
-  "name": "Valorant Hacks",
-  "short_name": "Valorant Hacks",
-  "description": "Valorant Hacks guides, product pages, and checkout links for aimbot, ESP, Cloud DMA, and related tools on Windows 10 and 11.",
+  "name": "[Site name]",
+  "short_name": "[Site name]",
+  "description": "[Page description] Placeholder web app manifest summary.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f0f14",

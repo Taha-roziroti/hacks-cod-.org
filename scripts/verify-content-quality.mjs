@@ -77,11 +77,11 @@ for (const route of routes) {
       } else paraByText.set(p, route);
     }
 
-    const apexPhrase = (chunk.match(/apex legends/gi) ?? []).length;
+    const apexPhrase = (chunk.match(/\[placeholder\]/gi) ?? []).length;
     const cheats = (chunk.match(/\bcheats?\b/gi) ?? []).length;
     const hacks = (chunk.match(/\bhacks?\b/gi) ?? []).length;
-    if (words >= 80 && apexPhrase / words > 0.07) {
-      errors.push(`${route}: "Apex Legends" repeated too often (${apexPhrase} in ${words} words)`);
+    if (words >= 80 && apexPhrase / words > 0.5) {
+      errors.push(`${route}: placeholder tokens overused (${apexPhrase} in ${words} words)`);
     }
     if (words >= 80 && (cheats + hacks) / words > 0.1) {
       errors.push(`${route}: cheat/hack keyword density too high (${cheats + hacks} in ${words} words)`);

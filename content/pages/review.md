@@ -1,6 +1,6 @@
 ---
-title: "[Page title] Product review | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Product review. Replace bracketed placeholders before launch so metadata and body copy stay unique on this"
+title: "[Page title] Product review overview | [Site name] placeholder"
+description: "[Page description] Summary placeholder for Product review.Replace bracketed copy before launch on this route."
 slug: "/review/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/review/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] review CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label review](AFFILIATE_LINK_PLACEHOLDER)

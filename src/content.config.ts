@@ -7,7 +7,13 @@ const marketingPage = z.object({
   description: z.string(),
   slug: z.string(),
   robots: z.string().optional(),
-  schema: z.array(z.string()).optional(),
+  schema: z
+    .union([z.string(), z.array(z.string())])
+    .optional()
+    .transform((value) => {
+      if (value === undefined) return undefined;
+      return Array.isArray(value) ? value : [value];
+    }),
   date: z.string().optional(),
 });
 

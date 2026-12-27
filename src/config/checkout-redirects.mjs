@@ -5,7 +5,7 @@ export const AFFILIATE_LINK_PLACEHOLDER = 'AFFILIATE_LINK_PLACEHOLDER';
 export const CHECKOUT_LINK_PLACEHOLDER = AFFILIATE_LINK_PLACEHOLDER;
 
 export const CHECKOUT_URLS = {
-  mainProduct: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fvalorant&sf=zadeyo',
+  mainProduct: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fmw4&sf=zadeyo',
   cloudDma: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fcloud-dma',
   hwidSpoofer: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fhwid-spoofer',
   skinChanger: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fskin-changer&sf=zadeyo',
@@ -64,31 +64,14 @@ export function isDirectCheckoutPageSlug(_slug) {
   return false;
 }
 
-/** Hub on general pages; product bridge on dedicated product routes. */
-export function affiliateHrefForContentSlug(slug) {
-  if (isDirectCheckoutPageSlug(slug)) {
-    return checkoutBridgePath(checkoutProductForPageSlug(slug));
-  }
+/** All purchase CTAs open the on-site product chooser (`/go/`). */
+export function affiliateHrefForContentSlug(_slug) {
   return CHECKOUT_HUB_PATH;
 }
 
-/** Map CTA anchor text to the correct product bridge (home page, etc.). */
-export function affiliateHrefForLinkLabel(label, pageSlug) {
-  const text = String(label ?? '').toLowerCase();
-  if (text.includes('cloud dma')) return checkoutBridgePath('cloudDma');
-  if (text.includes('hwid')) return checkoutBridgePath('hwidSpoofer');
-  if (text.includes('skin changer')) return checkoutBridgePath('skinChanger');
-  if (text.includes('game account')) return checkoutBridgePath('ugc');
-  if (
-    text.includes('main valorant') ||
-    text.includes('valorant hacks plan') ||
-    text.includes('valorant hacks product') ||
-    text.includes('main valorant hacks product') ||
-    text.includes('valorant hacks collection')
-  ) {
-    return checkoutBridgePath('mainProduct');
-  }
-  return affiliateHrefForContentSlug(pageSlug);
+/** Map CTA anchor text — always routes to the product chooser first. */
+export function affiliateHrefForLinkLabel(_label, _pageSlug) {
+  return CHECKOUT_HUB_PATH;
 }
 
 /** Edge / serve redirects for legacy `/go/*` paths (none use external URLs here). */

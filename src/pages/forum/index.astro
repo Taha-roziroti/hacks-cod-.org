@@ -10,8 +10,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ForumPostCard from '../../components/forum/ForumPostCard.astro';
 import { forumPosts } from '../../data/forum';
-import { getPageSeoEntry } from '../../config/pageSeo';
 import { loadContentPage } from '../../utils/loadContentPage';
+import { normalizeSchemaTypes } from '../../utils/normalizeSchema';
 import { render } from 'astro:content';
 import { injectAffiliateLinksInEntry } from '../../utils/affiliateLinks';
 import {
@@ -22,25 +22,27 @@ import {
 } from '../../utils/schema';
 import { ogImageForPath } from '../../data/site';
 
-const seo = getPageSeoEntry('/forum/')!;
 const entry = await loadContentPage('/forum/');
-const data = entry.data as { title: string; description: string };
+const data = entry.data as { title: string; description: string; schema?: string[] };
+const schemaTypes = normalizeSchemaTypes(data.schema);
 const { Content } = await render(injectAffiliateLinksInEntry(entry, '/forum/'));
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Valorant Hacks Forum', path: '/forum/' },
+  { name: 'MW4 Forum', path: '/forum/' },
 ];
 
 const jsonLd = [
   webPageSchema({ name: data.title, description: data.description, url: '/forum/' }),
-  collectionPageSchema({ name: data.title, description: data.description, url: '/forum/' }),
+  ...(schemaTypes.includes('CollectionPage')
+    ? [collectionPageSchema({ name: data.title, description: data.description, url: '/forum/' })]
+    : []),
   itemListSchema(forumPosts.map((p) => ({ name: p.title, url: `/forum/${p.slug}/` }))),
   breadcrumbSchema(breadcrumbs),
 ];
 ---
 
-<BaseLayout title={seo.title} description={seo.description} ogImage={ogImageForPath('/forum/')} jsonLd={jsonLd}>
+<BaseLayout title={data.title} description={data.description} ogImage={ogImageForPath('/forum/')} jsonLd={jsonLd}>
   <div class="forum-page py-10 md:py-14">
     <div class="mx-auto max-w-6xl px-5">
       <Breadcrumbs items={breadcrumbs} class="mb-4 w-full sm:mb-8" />

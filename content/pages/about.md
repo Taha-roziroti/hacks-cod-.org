@@ -1,6 +1,6 @@
 ---
 title: "[Page title] About overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for About. Replace bracketed placeholders before launch so metadata and body copy stay unique on this route."
+description: "[Page description] Summary placeholder for About.Replace bracketed copy before launch on this route."
 slug: "/about/"
 ---
 
@@ -33,4 +33,4 @@ slug: "/about/"
 ![[Image description]](/images/showcase/placeholder-16x9.webp)
 
 
-[Button label] about CTA](AFFILIATE_LINK_PLACEHOLDER)
+[Button label about](AFFILIATE_LINK_PLACEHOLDER)

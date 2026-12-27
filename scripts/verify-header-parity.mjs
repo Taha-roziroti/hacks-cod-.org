@@ -4,12 +4,11 @@ import path from 'node:path';
 const dist = path.join(process.cwd(), 'dist');
 const routes = [
   '/',
-  '/cloud-dma/',
-  '/hwid-spoofer/',
-  '/utility/',
-  '/addon/',
+  '/review/',
   '/blog/',
   '/forum/',
+  '/faq/',
+  '/go/',
 ];
 
 function readHtml(route) {
@@ -57,8 +56,8 @@ if (reference && !reference.includes('[Site name]')) {
 if (reference && reference.includes('Support') && reference.includes('aria-label="Primary"')) {
   errors.push('Primary nav must not include a Support link');
 }
-if (reference && !reference.includes('[Nav label] Utility B')) {
-  errors.push('Primary nav must include [Nav label] Utility B (full product catalog)');
+if (reference && !reference.includes('[Nav label] Products')) {
+  errors.push('Primary nav must include [Nav label] Products (full product catalog)');
 }
 
 if (errors.length) {
