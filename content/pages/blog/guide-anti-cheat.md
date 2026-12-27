@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Guide anti-cheat | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide anti-cheat.Replace bracketed copy before launch on this route."
+title: "Windows security notes | Cod Hacks"
+description: "Summary of Windows security toggles listed for MW4 PC builds, with a link to the full Windows requirements guide."
 slug: "/blog/guide-anti-cheat/"
 ---
 
-# [H1 headline] Guide anti-cheat
+# Windows security settings for MW4
 
-[Section paragraph 1] Placeholder copy for **Guide anti-cheat** (/blog/guide-anti-cheat/). Replace before launch.
+HVCI, Core Isolation, TPM, and Secure Boot appear in the MW4 Windows requirements guide. This page summarizes why those toggles are listed.
 
-[Section paragraph 2] Placeholder copy for **Guide anti-cheat** (/blog/guide-anti-cheat/). Replace before launch.
+For the latest material, visit the [MW4 Windows requirements guide](/blog/mw4-windows-requirements/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Guide anti-cheat** (/blog/guide-anti-cheat/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Guide anti-cheat** (/blog/guide-anti-cheat/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Guide anti-cheat** (/blog/guide-anti-cheat/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Guide anti-cheat** (/blog/guide-anti-cheat/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Guide anti-cheat** (/blog/guide-anti-cheat/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Guide anti-cheat** (/blog/guide-anti-cheat/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Guide anti-cheat.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label guide-anti-cheat](AFFILIATE_LINK_PLACEHOLDER)
+Security notes summarize toggles named in the Windows requirements guide.

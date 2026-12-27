@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Thread detection | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Thread detection.Replace bracketed copy before launch on this route."
+title: "Detection discussion archive | Cod Hacks"
+description: "Archived forum notes about detection topics, with links to current MW4 aim and feature discussions on Cod Hacks."
 slug: "/forum/thread-detection/"
 ---
 
-# [H1 headline] Thread detection
+# Detection discussion archive
 
-[Section paragraph 1] Placeholder copy for **Thread detection** (/forum/thread-detection/). Replace before launch.
+This archived thread summarizes older detection questions. Use MW4 forum threads for current feature discussions.
 
-[Section paragraph 2] Placeholder copy for **Thread detection** (/forum/thread-detection/). Replace before launch.
+For the latest material, visit the [MW4 aimbot discussion](/forum/mw4-aimbot-discussion/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Thread detection** (/forum/thread-detection/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Thread detection** (/forum/thread-detection/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Thread detection** (/forum/thread-detection/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Thread detection** (/forum/thread-detection/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Thread detection** (/forum/thread-detection/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Thread detection** (/forum/thread-detection/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Thread detection.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label thread-detection](AFFILIATE_LINK_PLACEHOLDER)
+Detection archives point readers to current MW4 discussions instead of old threads.

@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Guide module B | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide module B.Replace bracketed copy before launch on this route."
+title: "MW4 visuals archive | Cod Hacks"
+description: "Legacy archive route that points to the live MW4 Player ESP settings guide for boxes, skeletons, and operator fields."
 slug: "/blog/guide-module-b/"
 ---
 
-# [H1 headline] Guide module B
+# MW4 Player ESP archive
 
-[Section paragraph 1] Placeholder copy for **Guide module B** (/blog/guide-module-b/). Replace before launch.
+This archive route points readers to the MW4 Player ESP settings guide for boxes, skeletons, and operator fields.
 
-[Section paragraph 2] Placeholder copy for **Guide module B** (/blog/guide-module-b/). Replace before launch.
+For the latest material, visit the [MW4 Player ESP settings guide](/blog/mw4-player-esp-settings/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Guide module B** (/blog/guide-module-b/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Guide module B** (/blog/guide-module-b/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Guide module B** (/blog/guide-module-b/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Guide module B** (/blog/guide-module-b/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Guide module B** (/blog/guide-module-b/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Guide module B** (/blog/guide-module-b/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Guide module B.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label guide-module-b](AFFILIATE_LINK_PLACEHOLDER)
+Visual archive pages defer to the live Player ESP guide for marker examples.

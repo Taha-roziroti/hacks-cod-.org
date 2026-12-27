@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Product review overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Product review.Replace bracketed copy before launch on this route."
+title: "MW4 product catalog | Cod Hacks"
+description: "Cod Hacks product lineup with MW4 Hacks and companion utilities."
 slug: "/review/"
 ---
 
-# [H1 headline] Product review
+# Modern Warfare 4 product catalog
 
-[Section paragraph 1] Placeholder copy for **Product review** (/review/). Replace before launch.
+This page mirrors the public product catalog with MW4 Hacks, Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts. Use the live catalog route for screenshots and purchase links.
 
-[Section paragraph 2] Placeholder copy for **Product review** (/review/). Replace before launch.
+For the latest material, visit the [live product catalog](/review/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Product review** (/review/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Product review** (/review/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Product review** (/review/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Product review** (/review/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Product review** (/review/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Product review** (/review/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Product review.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label review](AFFILIATE_LINK_PLACEHOLDER)
+Cod Hacks maintains this catalog overview separately from the game publisher.

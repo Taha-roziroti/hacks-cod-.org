@@ -27,32 +27,32 @@ const sectionById: Record<CheckoutProductId, string> = {
 export const CHECKOUT_CATALOG_PRODUCTS: CheckoutCatalogProduct[] = [
   {
     id: 'main-product',
-    label: '[Product name] Main product',
-    detail: '[Section paragraph] Placeholder detail for the main product.',
+    label: 'MW4 Hacks',
+    detail: 'Aimbot, player ESP, triggerbot, radar, and Hajin DMZ features for Modern Warfare 4 PC.',
     pagePath: productSectionHref(sectionById['main-product']),
   },
   {
     id: 'cloud-dma',
-    label: '[Product name] Add-on A',
-    detail: '[Section paragraph] Placeholder detail for add-on A.',
+    label: 'Cloud DMA',
+    detail: 'Hyper-V infrastructure layer listed for full functionality on supported MW4 builds.',
     pagePath: productSectionHref(sectionById['cloud-dma']),
   },
   {
     id: 'hwid-spoofer',
-    label: '[Product name] Utility B',
-    detail: '[Section paragraph] Placeholder detail for utility B.',
+    label: 'HWID Spoofer',
+    detail: 'Hardware ID utility with cleaner and TPM 2.0 support on 64-bit Windows 10 and 11.',
     pagePath: productSectionHref(sectionById['hwid-spoofer']),
   },
   {
     id: 'skin-changer',
-    label: '[Product name] Add-on C',
-    detail: '[Section paragraph] Placeholder detail for add-on C.',
+    label: 'Skin Changer',
+    detail: 'Cosmetic unlocker for weapon skins, outfits, and knife variants on supported titles.',
     pagePath: productSectionHref(sectionById['skin-changer']),
   },
   {
     id: 'game-accounts',
-    label: '[Product name] Add-on D',
-    detail: '[Section paragraph] Placeholder detail for add-on D.',
+    label: 'Game Accounts',
+    detail: 'Ready-made ranked, leveled, and starter accounts with rotating stock.',
     pagePath: productSectionHref(sectionById['game-accounts']),
   },
 ];
@@ -65,9 +65,9 @@ export function checkoutHrefForProduct(id: CheckoutProductId): string {
   return checkoutPathForProductId(id);
 }
 
-export const CHECKOUT_HUB_LABEL = '[Button label] Checkout hub';
+export const CHECKOUT_HUB_LABEL = 'Choose a product';
 
-export const PRODUCTS_PAGE_LABEL = '[Nav label] Products';
+export const PRODUCTS_PAGE_LABEL = 'Products';
 
 export const CHECKOUT_PRODUCT_IDS = CHECKOUT_CATALOG_PRODUCTS.map((p) => p.id);
 

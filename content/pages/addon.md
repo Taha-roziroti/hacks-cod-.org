@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Add-on D overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Add-on D.Replace bracketed copy before launch on this route."
+title: "Add-on products | Cod Hacks"
+description: "Add-on listings next to the MW4 Hacks core product."
 slug: "/addon/"
 ---
 
-# [H1 headline] Add-on D
+# Add-on products
 
-[Section paragraph 1] Placeholder copy for **Add-on D** (/addon/). Replace before launch.
+Add-on pages describe extras outside the MW4 feature matrix. Browse the catalog for Cloud DMA, cosmetics, and account listings.
 
-[Section paragraph 2] Placeholder copy for **Add-on D** (/addon/). Replace before launch.
+For the latest material, visit the [product catalog](/review/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Add-on D** (/addon/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Add-on D** (/addon/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Add-on D** (/addon/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Add-on D** (/addon/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Add-on D** (/addon/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Add-on D** (/addon/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Add-on D.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label addon](AFFILIATE_LINK_PLACEHOLDER)
+Add-on summaries link back to the main MW4 Hacks listing for shared Windows notes.

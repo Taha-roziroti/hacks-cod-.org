@@ -71,7 +71,7 @@ export function jsonLdForContentPage(input: {
     } else if (input.route === '/cloud-dma/') {
       blocks.push(
         productSchema({
-          name: '[Product name] Add-on A',
+          name: 'Cloud DMA',
           description: input.metaDescription,
           url: '/cloud-dma/',
           offerUrl: CLOUD_DMA_CHECKOUT,

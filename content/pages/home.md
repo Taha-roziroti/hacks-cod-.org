@@ -5,13 +5,15 @@ slug: "/"
 schema: "BreadcrumbList, Product"
 ---
 
-# Call of Duty Hacks
-
 Cod Hacks focuses on Call of Duty hacks for the PC version of Modern Warfare 4. The main MW4 product brings together aimbot, player ESP, triggerbot, radar and Hajin DMZ features. The product listing also covers the launch 6v6 playlist, Ground War, Gunfight and Hajin DMZ.
 
 The site is organized around the MW4 product and its listed features. You'll find the main product information, separate sections for additional products, and guides covering individual parts of the feature set.
 
 [Explore Modern Warfare 4 Hacks](AFFILIATE_LINK_PLACEHOLDER)
+
+[[cards product-lineup]]
+
+![MW4 aimbot settings menu beside in-game operator markers](/images/showcase/mw4-ui-aimbot-panel.webp)
 
 ## Modern Warfare 4 Hacks for PC
 
@@ -69,7 +71,11 @@ The HWID Spoofer listing describes hardware identifier features, a hardware clea
 
 [Explore the HWID Spoofer](/hwid-spoofer/)
 
+![MW4 player ESP and radar-style overlay on a multiplayer map](/images/showcase/mw4-gameplay-esp-radar-overlay.webp)
+
 ## MW4 Guides and Frequently Asked Questions
+
+[[cards help-links]]
 
 The blog covers individual MW4 features, including aim options, triggerbot settings, player visuals, radar and Hajin DMZ loot. Each guide focuses on one subject rather than repeating the entire product description.
 

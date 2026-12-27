@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Utility C overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Utility C.Replace bracketed copy before launch on this route."
+title: "Companion utilities | Cod Hacks"
+description: "Overview of utilities published beside the MW4 core product."
 slug: "/utility/"
 ---
 
-# [H1 headline] Utility C
+# Companion utilities
 
-[Section paragraph 1] Placeholder copy for **Utility C** (/utility/). Replace before launch.
+This utility overview summarizes add-on tools documented on Cod Hacks. See the product catalog for HWID Spoofer, Skin Changer, and Game Accounts sections.
 
-[Section paragraph 2] Placeholder copy for **Utility C** (/utility/). Replace before launch.
+For the latest material, visit the [product catalog](/review/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Utility C** (/utility/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Utility C** (/utility/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Utility C** (/utility/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Utility C** (/utility/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Utility C** (/utility/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Utility C** (/utility/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Utility C.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label utility](AFFILIATE_LINK_PLACEHOLDER)
+Utility pages summarize companion tools without repeating full MW4 feature lists.

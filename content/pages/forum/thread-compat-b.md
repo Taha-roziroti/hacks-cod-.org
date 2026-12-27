@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Thread compat B | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Thread compatibility B.Replace bracketed copy before launch on this route."
+title: "World visuals discussion archive | Cod Hacks"
+description: "Archived world-visual notes with links to Hajin DMZ loot and radar discussions for Modern Warfare 4 PC."
 slug: "/forum/thread-compat-b/"
 ---
 
-# [H1 headline] Thread compatibility B
+# World visuals archive
 
-[Section paragraph 1] Placeholder copy for **Thread compatibility B** (/forum/thread-compat-b/). Replace before launch.
+This archived thread discussed world overlays. See DMZ loot and radar discussions for current Hajin DMZ notes.
 
-[Section paragraph 2] Placeholder copy for **Thread compatibility B** (/forum/thread-compat-b/). Replace before launch.
+For the latest material, visit the [MW4 DMZ loot discussion](/forum/mw4-dmz-loot-discussion/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Thread compatibility B** (/forum/thread-compat-b/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Thread compatibility B** (/forum/thread-compat-b/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Thread compatibility B** (/forum/thread-compat-b/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Thread compatibility B** (/forum/thread-compat-b/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Thread compatibility B** (/forum/thread-compat-b/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Thread compatibility B** (/forum/thread-compat-b/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Thread compatibility B.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label thread-compat-b](AFFILIATE_LINK_PLACEHOLDER)
+World-visual archives highlight DMZ loot threads with Hajin map examples.

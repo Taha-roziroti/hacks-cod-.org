@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Guide hosting | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide hosting.Replace bracketed copy before launch on this route."
+title: "Cloud DMA archive | Cod Hacks"
+description: "Legacy archive route that points to the MW4 Cloud DMA requirements guide with Hyper-V and hardware notes for PC."
 slug: "/blog/guide-hosting/"
 ---
 
-# [H1 headline] Guide hosting
+# Cloud DMA hosting archive
 
-[Section paragraph 1] Placeholder copy for **Guide hosting** (/blog/guide-hosting/). Replace before launch.
+This archive route points readers to the MW4 Cloud DMA requirements guide for Hyper-V and hardware notes.
 
-[Section paragraph 2] Placeholder copy for **Guide hosting** (/blog/guide-hosting/). Replace before launch.
+For the latest material, visit the [MW4 Cloud DMA requirements guide](/blog/mw4-cloud-dma-requirements/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Guide hosting** (/blog/guide-hosting/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Guide hosting** (/blog/guide-hosting/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Guide hosting** (/blog/guide-hosting/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Guide hosting** (/blog/guide-hosting/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Guide hosting** (/blog/guide-hosting/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Guide hosting** (/blog/guide-hosting/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Guide hosting.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label guide-hosting](AFFILIATE_LINK_PLACEHOLDER)
+Hosting archive pages defer to the Cloud DMA requirements guide for hardware tables.

@@ -1,36 +1,25 @@
 ---
-title: "[Page title] About overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for About.Replace bracketed copy before launch on this route."
+title: "About Cod Hacks | Modern Warfare 4 publishers"
+description: "Learn who publishes Cod Hacks, which MW4 product pages and guides we maintain, and how to request corrections before you purchase."
 slug: "/about/"
 ---
 
-# [H1 headline] About
+# About Cod Hacks
 
-[Section paragraph 1] Placeholder copy for **About** (/about/). Replace before launch.
+Cod Hacks publishes and sells the Modern Warfare 4 PC products listed on this website. We are not the game publisher, and screenshots on the site describe the catalogs we sell—not live anti-cheat telemetry.
 
-[Section paragraph 2] Placeholder copy for **About** (/about/). Replace before launch.
+## What we publish
 
-[Section paragraph 3] Placeholder copy for **About** (/about/). Replace before launch.
+You will find the MW4 Hacks core product, Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts alongside feature guides and site-authored forum threads. Guides explain individual settings; checkout receipts handle billing questions.
 
-[Section paragraph 4] Placeholder copy for **About** (/about/). Replace before launch.
+## How we present proof
 
-[Section paragraph 5] Placeholder copy for **About** (/about/). Replace before launch.
+Gameplay stills and menu captures are labeled in alt text so shoppers know what each image shows. When a publisher update changes UI lighting or layouts, we replace stills and adjust copy instead of leaving outdated claims online.
 
-[Section paragraph 6] Placeholder copy for **About** (/about/). Replace before launch.
+## Independence and navigation
 
-[Section paragraph 7] Placeholder copy for **About** (/about/). Replace before launch.
+Header navigation follows the public page list— we do not accept payment to reorder feature bullets or to add safety claims we will not publish in writing.
 
-[Section paragraph 8] Placeholder copy for **About** (/about/). Replace before launch.
+## Contact and corrections
 
-## [H2 section title]
-
-[Section paragraph] Supporting detail for About.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label about](AFFILIATE_LINK_PLACEHOLDER)
+Report broken links, wrong product names, or accessibility issues using the inbox printed on your checkout receipt. License delivery, HWID resets, and refund questions go through that same channel.

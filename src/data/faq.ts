@@ -36,41 +36,41 @@ export const siteFaqs: SiteFaqItem[] = [
     id: 'features-meaning',
     topic: 'products',
     icon: 'faqStatus',
-    q: '[FAQ question] What do feature labels mean?',
+    q: 'What does the MW4 Hacks product include?',
     a: a(
-      `[FAQ answer] Placeholder answer with a link to ${link('[Link label] Guide module A', SITE_ROUTES.blogGuideModuleA)}.`,
+      `The listing covers aimbot, player ESP, triggerbot, radar, and Hajin DMZ loot layers. Read the ${link('MW4 aimbot settings guide', SITE_ROUTES.blogMw4Aimbot)} for detail on aim controls.`,
     ),
   },
   {
     id: 'requirements',
     topic: 'setup',
     icon: 'faqDiscordHelp',
-    q: '[FAQ question] Where are PC requirements listed?',
+    q: 'Where are Windows and Cloud DMA requirements listed?',
     a: a(
-      `[FAQ answer] Placeholder answer linking to ${link('[Link label] Guide hosting', SITE_ROUTES.blogGuideHosting)} and the ${link('[Link label] Thread compatibility A', SITE_ROUTES.forumThreadCompatA)}.`,
+      `Start with the ${link('MW4 Windows requirements guide', SITE_ROUTES.blogMw4Windows)} and the ${link('Cloud DMA requirements guide', SITE_ROUTES.blogMw4CloudDma)}. Forum notes live in the ${link('Cloud DMA discussion', '/forum/mw4-cloud-dma-discussion/')}.`,
     ),
   },
   {
     id: 'detection',
     topic: 'safety',
     icon: 'faqComparePlans',
-    q: '[FAQ question] Are third-party tools detected?',
+    q: 'Does Cod Hacks guarantee undetected play?',
     a: a(
-      `[FAQ answer] Placeholder safety answer with ${link('[Link label] Guide anti-cheat', SITE_ROUTES.blogGuideAntiCheat)} and ${link('[Link label] Thread detection', SITE_ROUTES.forumThreadDetection)}.`,
+      `We document listed features and setup steps only. Compare the ${link('anti-cheat overview', SITE_ROUTES.blogGuideAntiCheat)} archive and the ${link('detection thread archive', SITE_ROUTES.forumThreadDetection)} before you enable anything in-game.`,
     ),
   },
 ];
 
 export const SITE_FAQ_SECTION_COPY = {
   eyebrow: 'FAQ',
-  title: '[Section title] Frequently asked questions',
-  subtitle: '[Section paragraph] Placeholder FAQ intro with links to guides and community threads.',
+  title: 'Frequently asked questions',
+  subtitle: 'Quick answers about MW4 features, Windows setup, and companion products—with links to guides and forum threads.',
 } as const;
 
 export const CONTEXTUAL_FAQ_SECTION_COPY = {
   eyebrow: 'FAQ',
-  title: '[Section title] Questions on this page',
-  subtitle: '[Section paragraph] Placeholder contextual FAQ intro.',
+  title: 'Questions on this page',
+  subtitle: 'Answers tied to the product or guide you are reading.',
 } as const;
 
 export const SITE_FAQ_FILTER_TOPICS = ['all', 'setup', 'products', 'safety'] as const;

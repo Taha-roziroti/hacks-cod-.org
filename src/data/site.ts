@@ -15,7 +15,7 @@ export const TITLE_PREFIX = PLACEHOLDER_COPY.title;
 export const PRODUCT_ID = `${SITE_URL}/#product`;
 
 export const SITE_PURPOSE =
-  '[Section paragraph] Site purpose placeholder describing what this website documents and sells.';
+  'Cod Hacks documents and sells Modern Warfare 4 PC hacks, companion utilities, and setup guides for Windows players.';
 
 export const SITE_ABOUT = [
   '[Card title] Product overview',

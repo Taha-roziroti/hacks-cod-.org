@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Thread accounts | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Thread accounts.Replace bracketed copy before launch on this route."
+title: "Game Accounts discussion archive | Cod Hacks"
+description: "Archived forum notes about ready-made accounts with a link to the current Game Accounts product listing."
 slug: "/forum/thread-accounts/"
 ---
 
-# [H1 headline] Thread accounts
+# Accounts discussion archive
 
-[Section paragraph 1] Placeholder copy for **Thread accounts** (/forum/thread-accounts/). Replace before launch.
+This archived thread discussed account listings. See Game Accounts pages for the current listing copy.
 
-[Section paragraph 2] Placeholder copy for **Thread accounts** (/forum/thread-accounts/). Replace before launch.
+For the latest material, visit the [Game Accounts listing](/game-accounts/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Thread accounts** (/forum/thread-accounts/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Thread accounts** (/forum/thread-accounts/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Thread accounts** (/forum/thread-accounts/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Thread accounts** (/forum/thread-accounts/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Thread accounts** (/forum/thread-accounts/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Thread accounts** (/forum/thread-accounts/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Thread accounts.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label thread-accounts](AFFILIATE_LINK_PLACEHOLDER)
+Account archives highlight the Game Accounts listing rather than forum replies.

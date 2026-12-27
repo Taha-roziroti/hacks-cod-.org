@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Thread compat A | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Thread compatibility A.Replace bracketed copy before launch on this route."
+title: "Player ESP discussion archive | Cod Hacks"
+description: "Archived ESP compatibility notes with a link to the live MW4 Player ESP discussion and settings guides."
 slug: "/forum/thread-compat-a/"
 ---
 
-# [H1 headline] Thread compatibility A
+# ESP compatibility archive
 
-[Section paragraph 1] Placeholder copy for **Thread compatibility A** (/forum/thread-compat-a/). Replace before launch.
+This archived thread covered ESP distance fields. See the MW4 Player ESP discussion for current notes.
 
-[Section paragraph 2] Placeholder copy for **Thread compatibility A** (/forum/thread-compat-a/). Replace before launch.
+For the latest material, visit the [MW4 Player ESP discussion](/forum/mw4-player-esp-discussion/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Thread compatibility A** (/forum/thread-compat-a/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Thread compatibility A** (/forum/thread-compat-a/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Thread compatibility A** (/forum/thread-compat-a/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Thread compatibility A** (/forum/thread-compat-a/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Thread compatibility A** (/forum/thread-compat-a/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Thread compatibility A** (/forum/thread-compat-a/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Thread compatibility A.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label thread-compat-a](AFFILIATE_LINK_PLACEHOLDER)
+ESP archives highlight Player ESP discussions with updated marker language.

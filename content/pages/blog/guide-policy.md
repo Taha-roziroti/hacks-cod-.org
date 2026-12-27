@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Guide policy | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Guide policy.Replace bracketed copy before launch on this route."
+title: "Guide publishing policy | Cod Hacks"
+description: "Explains how Cod Hacks publishes independent MW4 guides, screenshots, and product pages separate from checkout copy."
 slug: "/blog/guide-policy/"
 ---
 
-# [H1 headline] Guide policy
+# Guide publishing policy
 
-[Section paragraph 1] Placeholder copy for **Guide policy** (/blog/guide-policy/). Replace before launch.
+Cod Hacks publishes feature guides separately from purchase copy. Screenshots describe menus; payment flows stay on product pages.
 
-[Section paragraph 2] Placeholder copy for **Guide policy** (/blog/guide-policy/). Replace before launch.
+For the latest material, visit the [About Cod Hacks](/about/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Guide policy** (/blog/guide-policy/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Guide policy** (/blog/guide-policy/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Guide policy** (/blog/guide-policy/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Guide policy** (/blog/guide-policy/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Guide policy** (/blog/guide-policy/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Guide policy** (/blog/guide-policy/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Guide policy.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label guide-policy](AFFILIATE_LINK_PLACEHOLDER)
+Publishing policy pages describe editorial rules for guides and screenshots.

@@ -18,48 +18,48 @@ export const SITE_NAV_ICONS: Record<string, IconName> = {
 export const PRIMARY_SITE_NAV: readonly NavLink[] = [
   {
     href: '/',
-    label: '[Nav label] Home',
-    shortLabel: '[Nav label] Home',
-    ariaLabel: '[Aria label] Home',
+    label: 'Home',
+    shortLabel: 'Home',
+    ariaLabel: 'Cod Hacks home',
   },
   {
     href: PRODUCTS_PAGE_PATH,
-    label: '[Nav label] Products',
-    shortLabel: '[Nav label] Products',
-    ariaLabel: '[Aria label] Products',
+    label: 'Products',
+    shortLabel: 'Products',
+    ariaLabel: 'MW4 and companion products',
   },
   {
     href: '/blog/',
-    label: '[Nav label] Guides',
-    shortLabel: '[Nav label] Guides',
-    ariaLabel: '[Aria label] Guides',
+    label: 'Guides',
+    shortLabel: 'Guides',
+    ariaLabel: 'MW4 feature guides',
   },
   {
     href: '/faq/',
-    label: '[Nav label] FAQ',
-    shortLabel: '[Nav label] FAQ',
-    ariaLabel: '[Aria label] FAQ',
+    label: 'FAQ',
+    shortLabel: 'FAQ',
+    ariaLabel: 'MW4 product FAQ',
   },
   {
     href: '/forum/',
-    label: '[Nav label] Forum',
-    shortLabel: '[Nav label] Forum',
-    ariaLabel: '[Aria label] Forum',
+    label: 'Forum',
+    shortLabel: 'Forum',
+    ariaLabel: 'MW4 feature discussions',
   },
 ] as const;
 
 export const FOOTER_EXPLORE_LINKS: readonly NavLink[] = [
-  { href: '/', label: '[Nav label] Home', ariaLabel: '[Aria label] Home' },
-  { href: PRODUCTS_PAGE_PATH, label: '[Nav label] Products', ariaLabel: '[Aria label] Products' },
-  { href: '/blog/', label: '[Nav label] Guides', ariaLabel: '[Aria label] Guides' },
-  { href: '/forum/', label: '[Nav label] Forum', ariaLabel: '[Aria label] Forum' },
-  { href: '/faq/', label: '[Nav label] FAQ', ariaLabel: '[Aria label] FAQ' },
+  { href: '/', label: 'Home', ariaLabel: 'Cod Hacks home' },
+  { href: PRODUCTS_PAGE_PATH, label: 'Products', ariaLabel: 'Product catalog' },
+  { href: '/blog/', label: 'Guides', ariaLabel: 'MW4 guides' },
+  { href: '/forum/', label: 'Forum', ariaLabel: 'MW4 forum' },
+  { href: '/faq/', label: 'FAQ', ariaLabel: 'MW4 FAQ' },
 ] as const;
 
 export const FOOTER_PRODUCT_LINKS: readonly NavLink[] = [
   {
     href: `${PRODUCTS_PAGE_PATH}#main-product`,
-    label: '[Nav label] Main product',
-    ariaLabel: '[Aria label] Main product',
+    label: 'MW4 Hacks',
+    ariaLabel: 'Main MW4 product',
   },
-];
+] as const;

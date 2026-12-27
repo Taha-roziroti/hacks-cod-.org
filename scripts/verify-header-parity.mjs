@@ -50,14 +50,14 @@ for (const route of routes) {
   }
 }
 
-if (reference && !reference.includes('[Site name]')) {
-  errors.push('Header brand must show “[Site name]” placeholder');
+if (reference && !reference.includes('Cod Hacks')) {
+  errors.push('Header brand must show “Cod Hacks”');
 }
 if (reference && reference.includes('Support') && reference.includes('aria-label="Primary"')) {
   errors.push('Primary nav must not include a Support link');
 }
-if (reference && !reference.includes('[Nav label] Products')) {
-  errors.push('Primary nav must include [Nav label] Products (full product catalog)');
+if (reference && !reference.includes('Products')) {
+  errors.push('Primary nav must include Products (full product catalog)');
 }
 
 if (errors.length) {

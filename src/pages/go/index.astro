@@ -6,7 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { PLACEHOLDER_COPY } from '../../data/placeholders';
 
 const title = `Choose a product | ${PLACEHOLDER_COPY.siteName}`;
-const description = '[Page description] Placeholder summary for the checkout chooser.';
+const description = 'Choose MW4 Hacks, Cloud DMA, HWID Spoofer, Skin Changer, or Game Accounts, then continue to checkout.';
 ---
 
 <BaseLayout title={title} description={description} noindex={true}>
@@ -20,7 +20,10 @@ const description = '[Page description] Placeholder summary for the checkout cho
       />
       <header class="mt-6">
         <h1 class="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">[H1 headline] Choose product</h1>
-        <p class="mt-3 text-muted-foreground">[Section paragraph] Placeholder copy for the checkout chooser.</p>
+        <p class="mt-3 text-muted-foreground">
+          Select the product you want to purchase. Each option links to its catalog section before you continue to
+          checkout.
+        </p>
       </header>
       <div class="mt-8">
         <CheckoutProductChooser intro={GO_CHECKOUT_INTRO} continueLabel="[Button label] Continue" />

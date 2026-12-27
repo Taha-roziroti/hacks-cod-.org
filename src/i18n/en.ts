@@ -42,17 +42,19 @@ export const en: Translations = {
     status: 'Built for Windows 10 and 11 · 64-bit',
     eyebrow: PLACEHOLDER_COPY.eyebrow,
     titleLine1: PLACEHOLDER_COPY.title,
-    titleLine2: '[Section paragraph] Hero supporting line placeholder for the product catalog.',
-    subtitle: '[Section paragraph] Hero subtitle placeholder for feature lists and setup notes.',
+    titleLine2:
+      'Cod Hacks focuses on Modern Warfare 4 PC—the main MW4 product brings together aimbot, player ESP, triggerbot, radar, and Hajin DMZ loot layers.',
+    subtitle:
+      'Open the product catalog for checkout, read MW4 guides for individual settings, or browse site-authored forum threads on aim, visuals, Cloud DMA, and utilities.',
     ctaPrimary: 'Buy now',
     ctaDiscord: 'Browse guides',
-    modesLabel: 'Play modes',
-    modes: ['[Mode label one]', '[Mode label two]'],
+    modesLabel: 'Listed modes',
+    modes: ['6v6 & Ground War', 'Hajin DMZ'],
     metrics: [
-      { label: 'Products', strong: 'Streamproof' },
-      { label: 'Updates', strong: '24/7' },
-      { label: 'Forum', strong: 'Community' },
-      { label: '[Metric label]', strong: 'Live' },
+      { label: 'Catalog products', strong: '5' },
+      { label: 'MW4 guides', strong: '16+' },
+      { label: 'Forum threads', strong: '12' },
+      { label: 'Core features', strong: 'Aim & ESP' },
     ],
   },
   features: {
@@ -351,7 +353,7 @@ export const en: Translations = {
   footer: {
     explore: 'Explore',
     tagline:
-      '[Section paragraph] Guides, product pages, and screenshots—pick a product, then finish purchase via the checkout placeholder.',
+      'Cod Hacks publishes MW4 guides, product pages, and gameplay stills—choose a product, then finish purchase through the secure checkout chooser.',
     exploreLinks: [],
     legal: 'Legal',
     privacy: 'Privacy',
@@ -373,7 +375,7 @@ export const en: Translations = {
         {
           heading: 'What we publish',
           paragraphs: [
-            '[Section paragraph] Placeholder description of published guides and help center articles.',
+            'We publish MW4 feature guides, Cloud DMA requirements, Windows setup notes, and companion product pages for Skin Changer, Game Accounts, and the HWID Spoofer.',
             'Guide articles explain Windows builds, Cloud DMA when verified, and the difference between account and hardware enforcement.',
           ],
         },

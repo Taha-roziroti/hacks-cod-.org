@@ -98,12 +98,14 @@ const previewWidth = previewShot?.width ?? 1920;
 const previewHeight = previewShot?.height ?? 1080;
 const checkoutChooserIntro = checkoutChooserIntroForSlug(slug);
 const CONTINUE_LABELS: Record<string, string> = {
-  '/cloud-dma/': '[Button label] Add-on A checkout',
-  '/hwid-spoofer/': '[Button label] Utility B checkout',
-  '/utility/': '[Button label] Utility C checkout',
-  '/addon/': '[Button label] Add-on D checkout',
+  '/cloud-dma/': 'Continue to Cloud DMA checkout',
+  '/hwid-spoofer/': 'Continue to HWID Spoofer checkout',
+  '/utility/': 'Continue to utility checkout',
+  '/addon/': 'Continue to add-on checkout',
+  '/mw4-hacks/': 'Get MW4 Hacks',
+  '/game-accounts/': 'Browse Game Accounts checkout',
 };
-const continueLabel = CONTINUE_LABELS[slug] ?? '[Button label] Checkout';
+const continueLabel = CONTINUE_LABELS[slug] ?? 'Continue to checkout';
 const isFaqPage = slug === '/faq/';
 ---
 

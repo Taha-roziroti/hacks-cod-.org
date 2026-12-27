@@ -1,36 +1,13 @@
 ---
-title: "[Page title] Add-on A overview | [Site name] placeholder"
-description: "[Page description] Summary placeholder for Add-on A.Replace bracketed copy before launch on this route."
+title: "Cloud DMA for MW4 | Cod Hacks"
+description: "Hyper-V infrastructure notes for supported Modern Warfare 4 PC builds."
 slug: "/cloud-dma/"
 ---
 
-# [H1 headline] Add-on A
+# Cloud DMA for Modern Warfare 4
 
-[Section paragraph 1] Placeholder copy for **Add-on A** (/cloud-dma/). Replace before launch.
+Cloud DMA provisions a Hyper-V virtual environment on one Windows PC. Read the MW4 Cloud DMA requirements guide for CPU virtualization, memory, and broadband notes.
 
-[Section paragraph 2] Placeholder copy for **Add-on A** (/cloud-dma/). Replace before launch.
+For the latest material, visit the [MW4 Cloud DMA requirements guide](/blog/mw4-cloud-dma-requirements/) route on Cod Hacks.
 
-[Section paragraph 3] Placeholder copy for **Add-on A** (/cloud-dma/). Replace before launch.
-
-[Section paragraph 4] Placeholder copy for **Add-on A** (/cloud-dma/). Replace before launch.
-
-[Section paragraph 5] Placeholder copy for **Add-on A** (/cloud-dma/). Replace before launch.
-
-[Section paragraph 6] Placeholder copy for **Add-on A** (/cloud-dma/). Replace before launch.
-
-[Section paragraph 7] Placeholder copy for **Add-on A** (/cloud-dma/). Replace before launch.
-
-[Section paragraph 8] Placeholder copy for **Add-on A** (/cloud-dma/). Replace before launch.
-
-## [H2 section title]
-
-[Section paragraph] Supporting detail for Add-on A.
-
-### [H3 subsection title]
-
-[Section paragraph] Additional placeholder text for scanners and layout checks.
-
-![[Image description]](/images/showcase/placeholder-16x9.webp)
-
-
-[Button label cloud-dma](AFFILIATE_LINK_PLACEHOLDER)
+Cloud DMA copy is updated when Hyper-V requirements change on supported MW4 builds.

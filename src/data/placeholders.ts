@@ -1,7 +1,8 @@
-/** Site-wide marketing defaults. Fill these in for the new game. */
+/** Site-wide marketing defaults. */
 
 export const PLACEHOLDER_IMAGE = '/images/showcase/placeholder-16x9.webp';
-export const PLACEHOLDER_IMAGE_ALT = '[Image description]';
+export const PLACEHOLDER_IMAGE_ALT =
+  'Modern Warfare 4 PC gameplay still with operator markers and product UI overlays.';
 export const AFFILIATE_LINK_PLACEHOLDER = 'AFFILIATE_LINK_PLACEHOLDER';
 export const DISCORD_LINK_PLACEHOLDER = 'DISCORD_LINK_PLACEHOLDER';
 
@@ -9,13 +10,14 @@ export const DISCORD_LINK_PLACEHOLDER = 'DISCORD_LINK_PLACEHOLDER';
 export const CHECKOUT_LINK_PLACEHOLDER = AFFILIATE_LINK_PLACEHOLDER;
 
 export const PLACEHOLDER_COPY = {
-  title: '[Hero headline]',
-  eyebrow: '[Section eyebrow]',
-  subtitle: '[Section paragraph] Site summary placeholder for the primary product catalog.',
-  feature: '[Feature summary]',
-  cta: '[Button label]',
-  productName: '[Product name]',
-  siteName: '[Site name]',
+  title: 'Call of Duty Hacks',
+  eyebrow: 'Modern Warfare 4 · PC catalog',
+  subtitle:
+    'Cod Hacks documents the MW4 product lineup—aimbot, player ESP, triggerbot, radar, Hajin DMZ features, Cloud DMA, and companion utilities.',
+  feature: 'Aimbot, ESP, radar, and DMZ loot layers for Modern Warfare 4 PC.',
+  cta: 'Explore MW4 Hacks',
+  productName: 'MW4 Hacks',
+  siteName: 'Cod Hacks',
 } as const;
 
 export const SITE_ROUTES = {
@@ -33,6 +35,10 @@ export const SITE_ROUTES = {
   blogGuideModuleB: '/blog/guide-module-b/',
   blogGuideHosting: '/blog/guide-hosting/',
   blogGuideAccountRisk: '/blog/guide-account-risk/',
+  blogMw4Aimbot: '/blog/mw4-aimbot-settings/',
+  blogMw4Esp: '/blog/mw4-player-esp-settings/',
+  blogMw4CloudDma: '/blog/mw4-cloud-dma-requirements/',
+  blogMw4Windows: '/blog/mw4-windows-requirements/',
   forum: '/forum/',
   forumThreadDetection: '/forum/thread-detection/',
   forumThreadCompatA: '/forum/thread-compat-a/',
