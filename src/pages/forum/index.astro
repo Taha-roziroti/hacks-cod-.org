@@ -47,8 +47,11 @@ const jsonLd = [
     <div class="mx-auto max-w-6xl px-5">
       <Breadcrumbs items={breadcrumbs} class="mb-4 w-full sm:mb-8" />
       <p class="forum-results-count mb-0">Browse every starter below—open a thread for screenshots and controls.</p>
-      <div class="forum-hub-layout mb-10">
-        <aside class="min-w-0" aria-label="Forum preview">
+      <div class="blog-hub-layout mb-10">
+        <article class="content-markdown blog-hub-shell forum-hub-shell min-w-0" data-content-body>
+          <Content />
+        </article>
+        <aside class="blog-hub-aside min-w-0" aria-label="Forum preview">
           <figure class="forum-hub-figure hub-media-frame">
             <div class="hub-media-frame__inner">
               <ResponsiveImage
@@ -63,9 +66,6 @@ const jsonLd = [
             </div>
           </figure>
         </aside>
-        <article class="content-markdown forum-hub-intro forum-content-shell min-w-0" data-content-body>
-          <Content />
-        </article>
       </div>
       <div class="forum-post-list" data-reveal-stagger>
         {forumPosts.map((post) => (
