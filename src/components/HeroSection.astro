@@ -90,18 +90,15 @@ const heroMarqueePills = [
         }
         {
           !visualOnly ? (
-            <div class="hero-metric-grid grid w-full gap-2.5 sm:gap-3">
+            <div class="hero-metric-grid">
               {h.metrics.map((m, i) => (
-                <div class="hero-metric-tile flex min-w-0 items-center gap-3 rounded-xl border border-border/80 bg-card/70 px-3.5 py-3 shadow-sm shadow-black/10 transition-colors hover:border-border">
-                  <span
-                    class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted/80"
-                    aria-hidden="true"
-                  >
-                    <Icon name={heroStatIcons[i] ?? 'check'} size={18} />
+                <div class="hero-metric-tile flex items-center border border-border/80 bg-card/70 shadow-sm shadow-black/10 transition-colors hover:border-border">
+                  <span class="hero-metric-tile__icon" aria-hidden="true">
+                    <Icon name={heroStatIcons[i] ?? 'check'} size={14} />
                   </span>
                   <div class="min-w-0">
-                    <p class="font-[family-name:var(--font-heading)] text-base font-semibold tabular-nums leading-none tracking-tight text-foreground">{m.strong}</p>
-                    <p class="mt-1 text-xs leading-tight text-muted-foreground">{m.label}</p>
+                    <p class="hero-metric-tile__strong">{m.strong}</p>
+                    <p class="hero-metric-tile__label">{m.label}</p>
                   </div>
                 </div>
               ))}
