@@ -368,7 +368,7 @@ export const en: Translations = {
         {
           heading: 'Publisher',
           paragraphs: [
-            `[Section paragraph] ${PLACEHOLDER_COPY.siteName} publishes and sells the products listed on this site. We are not the game publisher.`,
+            `${PLACEHOLDER_COPY.siteName} publishes and sells the products listed on this site. We are not the game publisher.`,
             'Licenses ship after you finish payment on checkout.',
           ],
         },
