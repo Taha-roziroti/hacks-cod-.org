@@ -1,5 +1,5 @@
 ---
-title: "MW4 Forum | Cod Hacks"
+title: "MW4 Feature Forum and Discussions | Cod Hacks"
 description: "Browse site-authored Modern Warfare 4 discussions covering aimbot, triggerbot, Player ESP, radar, DMZ, configurations and PC setup."
 slug: "/forum/"
 schema: "CollectionPage"

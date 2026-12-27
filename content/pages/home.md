@@ -2,7 +2,7 @@
 title: "Call of Duty Hacks | Modern Warfare 4 PC"
 description: "Explore Call of Duty hacks focused on Modern Warfare 4 PC, with aimbot, player ESP, radar, DMZ features and additional products."
 slug: "/"
-schema: "BreadcrumbList"
+schema: "BreadcrumbList, Product"
 ---
 
 # Call of Duty Hacks

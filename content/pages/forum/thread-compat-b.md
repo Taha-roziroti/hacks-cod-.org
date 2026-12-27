@@ -1,5 +1,5 @@
 ---
-title: "[Page title] Thread compatibility B | [Site name] placeholder"
+title: "[Page title] Thread compat B | [Site name] placeholder"
 description: "[Page description] Summary placeholder for Thread compatibility B.Replace bracketed copy before launch on this route."
 slug: "/forum/thread-compat-b/"
 ---

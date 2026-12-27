@@ -10,7 +10,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { loadContentPage } from '../../utils/loadContentPage';
 import { render } from 'astro:content';
-import { injectAffiliateLinksInEntry } from '../../utils/affiliateLinks';
 import {
   breadcrumbSchema,
   collectionPageSchema,
@@ -22,9 +21,9 @@ import { blogPosts } from '../../data/blog/posts';
 import { normalizeSchemaTypes } from '../../utils/normalizeSchema';
 
 const entry = await loadContentPage('/blog/');
-const data = entry.data as { title: string; description: string; schema?: string[] };
+const data = entry.data as { title: string; description: string; schema?: string | string[] };
 const schemaTypes = normalizeSchemaTypes(data.schema);
-const { Content } = await render(injectAffiliateLinksInEntry(entry, '/blog/'));
+const { Content } = await render(entry);
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },

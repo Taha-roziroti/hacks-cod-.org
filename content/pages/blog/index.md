@@ -58,5 +58,3 @@ The articles explain individual features. The main product page brings the full 
 [View the MW4 Hacks product](/mw4-hacks/)
 
 For common questions about the product, visit the [MW4 FAQ](/faq/).
-
----
