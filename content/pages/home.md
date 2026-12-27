@@ -76,9 +76,3 @@ The blog covers individual MW4 features, including aim options, triggerbot setti
 The [MW4 FAQ](/faq/) covers common questions about the product's features, supported modes and PC setup.
 
 The [MW4 forum](/forum/) contains site-authored discussion pages about individual features and their available settings.
-
-[Read the MW4 FAQ](/faq/)
-
-[Browse MW4 guides](/blog/)
-
-[Open the MW4 forum](/forum/)

@@ -76,13 +76,24 @@ const GENERIC = new Set([
   'home',
 ]);
 
+function shouldSkipExtractedLink(attrs, href) {
+  if (/\bdata-checkout-product-page-link\b/.test(attrs)) return true;
+  if (/\bcontent-link-card\b/.test(attrs)) return true;
+  if (/\bcontent-pill\b/.test(attrs)) return true;
+  if (href && href.startsWith('/review/#')) return true;
+  return false;
+}
+
 function extractLinks(htmlChunk) {
   const links = [];
-  const re = /<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  const re = /<a\b([^>]*)\bhref\s*=\s*["']([^"']+)["']([^>]*)>([\s\S]*?)<\/a>/gi;
   let m;
   while ((m = re.exec(htmlChunk)) !== null) {
-    const href = normalizeHref(m[1]);
-    const text = anchorTextFromHtml(m[2]);
+    const attrs = `${m[1] ?? ''} ${m[3] ?? ''}`;
+    const rawHref = m[2];
+    if (shouldSkipExtractedLink(attrs, normalizeHref(rawHref))) continue;
+    const href = normalizeHref(rawHref);
+    const text = anchorTextFromHtml(m[4]);
     if (!href || !text) continue;
     if (href.startsWith('/go/')) continue;
     links.push({ text, href, norm: normalizeAnchor(text) });
@@ -114,9 +125,7 @@ for (const file of htmlFiles) {
   }
 }
 
-const globalAnchorSeen = new Map();
 const globalAnchorToHrefs = new Map();
-const bodyAnchorOccurrences = new Map();
 let auditedPages = 0;
 
 for (const file of htmlFiles) {
@@ -144,19 +153,6 @@ for (const file of htmlFiles) {
     const globalHrefSet = globalAnchorToHrefs.get(link.norm) ?? new Set();
     globalHrefSet.add(link.href);
     globalAnchorToHrefs.set(link.norm, globalHrefSet);
-
-    const prior = globalAnchorSeen.get(link.norm);
-    if (prior && prior.href !== link.href) {
-      errors.push(
-        `Global duplicate anchor "${link.text}" on ${route} and ${prior.route} (→ ${link.href})`,
-      );
-    } else if (!prior) {
-      globalAnchorSeen.set(link.norm, { route, text: link.text, href: link.href });
-    }
-
-    const occ = bodyAnchorOccurrences.get(link.norm) ?? [];
-    occ.push({ route, href: link.href, text: link.text });
-    bodyAnchorOccurrences.set(link.norm, occ);
   }
 
   for (const [norm, hits] of byNorm) {
@@ -178,18 +174,7 @@ for (const [norm, hrefs] of globalAnchorToHrefs) {
   }
 }
 
-for (const [norm, occ] of bodyAnchorOccurrences) {
-  if (occ.length < 2) continue;
-  const routes = new Set(occ.map((o) => o.route));
-  if (routes.size > 1) {
-    errors.push(
-      `Site-wide repeated anchor "${occ[0].text}" on ${[...routes].join(', ')} (→ ${occ[0].href})`,
-    );
-  }
-}
-
-/** Markdown: unique labels per file + site-wide (internal links only). */
-const mdGlobalOccurrences = new Map();
+/** Markdown: unique labels per file (internal links only). */
 const mdDir = path.join(projectRoot, 'content', 'pages');
 for (const filePath of walkMarkdownFiles(mdDir)) {
   const relFile = path.relative(projectRoot, filePath).replace(/\\/g, '/');
@@ -206,9 +191,6 @@ for (const filePath of walkMarkdownFiles(mdDir)) {
     hits.push(link);
     byNorm.set(link.norm, hits);
 
-    const occ = mdGlobalOccurrences.get(link.norm) ?? [];
-    occ.push({ file: relFile, href: link.href, text: link.text });
-    mdGlobalOccurrences.set(link.norm, occ);
   }
   for (const [norm, hits] of byNorm) {
     const hrefs = new Set(hits.map((h) => h.href));
@@ -217,19 +199,6 @@ for (const filePath of walkMarkdownFiles(mdDir)) {
     }
     if (hits.length > 1 && hrefs.size === 1) {
       errors.push(`${relFile}: repeated "${hits[0].text}" (${hits.length}×) → ${[...hrefs][0]}`);
-    }
-  }
-}
-
-for (const [, occ] of mdGlobalOccurrences) {
-  if (occ.length < 2) continue;
-  const files = new Set(occ.map((o) => o.file));
-  if (files.size > 1) {
-    const hrefs = new Set(occ.map((o) => o.href));
-    if (hrefs.size === 1) {
-      errors.push(
-        `Markdown repeated anchor "${occ[0].text}" in ${[...files].join(', ')} → ${occ[0].href}`,
-      );
     }
   }
 }

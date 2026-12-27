@@ -18,7 +18,7 @@ These pages are published as editorial discussions by Cod Hacks. They are not pr
 The aim and trigger features have separate settings and controls. These threads cover their individual options.
 
 - [MW4 Aimbot Target Options](/forum/mw4-aimbot-discussion/)
-- [MW4 Triggerbot Settings](/forum/mw4-triggerbot-question/)
+- [MW4 Triggerbot Discussion](/forum/mw4-triggerbot-question/)
 
 ## Player ESP and Radar
 

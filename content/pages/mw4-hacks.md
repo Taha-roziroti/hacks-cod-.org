@@ -155,4 +155,4 @@ The MW4 product lists Windows 10 and Windows 11, with HVCI, Core Isolation, TPM 
 
 Cloud DMA is the infrastructure layer listed for full functionality on supported builds. Its setup provisions a Hyper-V-based virtual environment on one gaming PC.
 
-[Get MW4 Hacks](AFFILIATE_LINK_PLACEHOLDER)
+[Purchase Modern Warfare 4 Hacks](AFFILIATE_LINK_PLACEHOLDER)
