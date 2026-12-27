@@ -1,8 +1,9 @@
 ---
 import ResponsiveImage from './ResponsiveImage.astro';
 import { PRODUCT_SHOWCASE_ROWS } from '../data/productShowcase';
-import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../utils/responsiveImage';
+import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS } from '../utils/responsiveImage';
 import Icon from './icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
 import '../styles/home-product-showcase.css';
 import '../styles/brand-glow.css';
 
@@ -23,6 +24,7 @@ const {
   class="home-product-showcase border-t border-border bg-background py-12 md:py-16"
   id={sectionId}
   aria-labelledby="product-showcase-heading"
+  data-content-body
 >
   <div class="home-product-showcase__inner mx-auto max-w-6xl px-5">
     <header class="home-product-showcase__intro" data-reveal="up">
@@ -30,7 +32,7 @@ const {
       <p class="home-product-showcase__lead">{lead}</p>
     </header>
 
-    <ul class="home-product-showcase__list m-0 list-none p-0">
+    <ul class="home-product-showcase__list m-0 list-none p-0" data-reveal-stagger>
       {
         PRODUCT_SHOWCASE_ROWS.map((row, index) => (
           <li
@@ -41,15 +43,15 @@ const {
             ]}
           >
             <div class="home-product-showcase__media">
-              <figure class="home-product-showcase__figure brand-glow-border">
-                <div class="brand-glow-border__inner">
+              <figure class="home-product-showcase__figure brand-glow-border hub-media-frame">
+                <div class="brand-glow-border__inner hub-media-frame__inner">
                   <ResponsiveImage
                     src={row.image}
                     alt={row.alt}
                     width={row.width}
                     height={row.height}
-                    widths={HERO_IMAGE_WIDTHS}
-                    sizes={HERO_IMAGE_SIZES}
+                    widths={CARD_IMAGE_WIDTHS}
+                    sizes={CARD_IMAGE_SIZES}
                     direct={row.direct}
                     loading={index === 0 ? 'eager' : 'lazy'}
                     fetchPriority={index === 0 ? 'high' : undefined}
@@ -66,6 +68,24 @@ const {
                 {row.title}
               </h2>
               <p class="home-product-showcase__row-text">{row.description}</p>
+              <p class="home-product-showcase__row-detail">{row.detail}</p>
+              <p class="home-product-showcase__platforms">
+                <span class="home-product-showcase__platforms-label">Platforms</span>
+                {row.platforms}
+              </p>
+              <ul class="home-product-showcase__features">
+                {row.features.map((feature) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+              <div class="home-product-showcase__actions">
+                <Button as="a" href={row.buyHref} variant="primary" size="sm">
+                  {row.buyLabel}
+                </Button>
+                <a class="home-product-showcase__link" href={row.detailHref}>
+                  {row.detailLinkLabel}
+                </a>
+              </div>
             </div>
           </li>
         ))

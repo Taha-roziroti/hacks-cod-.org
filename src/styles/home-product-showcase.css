@@ -1,6 +1,6 @@
 .home-product-showcase__intro {
-  max-width: 40rem;
-  margin-bottom: 2.5rem;
+  max-width: 46rem;
+  margin-bottom: 2.75rem;
 }
 
 .home-product-showcase__title {
@@ -24,27 +24,34 @@
 .home-product-showcase__list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.75rem;
 }
 
 @media (min-width: 768px) {
   .home-product-showcase__list {
-    gap: 2.35rem;
+    gap: 3.25rem;
   }
 }
 
 .home-product-showcase__row {
   display: grid;
   gap: 1.5rem;
-  align-items: center;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
+}
+
+.home-product-showcase__row:last-child {
+  border-bottom: 0;
 }
 
 @media (min-width: 768px) {
   .home-product-showcase__row {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 1.35rem 2rem;
-    max-width: 52rem;
-    margin-inline: auto;
+    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+    gap: 1.75rem 2.25rem;
+    max-width: none;
+    margin-inline: 0;
+    align-items: start;
   }
 
   .home-product-showcase__row--reverse .home-product-showcase__media {
@@ -63,16 +70,16 @@
 .home-product-showcase__img {
   display: block;
   width: 100%;
-  max-height: 13.5rem;
+  max-height: 11.5rem;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
-  background: #000;
+  background: color-mix(in oklab, #000 88%, var(--card));
 }
 
 @media (min-width: 768px) {
   .home-product-showcase__img {
-    max-height: 12.5rem;
+    max-height: 12rem;
   }
 }
 
@@ -109,6 +116,50 @@
   font-size: 1.0625rem;
   line-height: 1.7;
   color: var(--muted-foreground);
+}
+
+.home-product-showcase__row-detail {
+  margin: 0.85rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: color-mix(in oklab, var(--muted-foreground) 92%, var(--foreground));
+}
+
+.home-product-showcase__platforms {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.home-product-showcase__platforms-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.home-product-showcase__features {
+  margin: 1rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: color-mix(in oklab, var(--muted-foreground) 88%, var(--foreground));
+}
+
+.home-product-showcase__features li {
+  margin-bottom: 0.35rem;
+}
+
+.home-product-showcase__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
 }
 
 .home-product-showcase__link {

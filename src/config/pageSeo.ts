@@ -17,7 +17,7 @@ const routes: Array<[string, string, string]> = [
   ['/utility/', 'Utility overview | Cod Hacks', 'Companion utility listings that sit beside the core MW4 product catalog.'],
   ['/addon/', 'Add-on overview | Cod Hacks', 'Add-on products documented next to the MW4 Hacks core listing.'],
   ['/review/', 'MW4 product catalog | Cod Hacks', 'Compare MW4 Hacks, Cloud DMA, HWID Spoofer, Skin Changer, and Game Accounts.'],
-  ['/blog/', 'Modern Warfare 4 Guides | Cod Hacks', 'Feature guides for MW4 aimbot, ESP, radar, triggerbot, DMZ loot, and Windows setup.'],
+  ['/blog/', 'Modern Warfare 4 Blogs | Cod Hacks', 'MW4 blogs for aimbot, ESP, radar, triggerbot, DMZ loot, saved configs, and Windows setup.'],
   ['/blog/guide-anti-cheat/', 'MW4 Windows security notes | Cod Hacks', 'Archived notes on Windows security settings listed for MW4 PC builds.'],
   ['/blog/guide-policy/', 'Guide publishing policy | Cod Hacks', 'How Cod Hacks publishes independent MW4 guides and product documentation.'],
   ['/blog/guide-module-a/', 'MW4 aim archive | Cod Hacks', 'Legacy route—see the MW4 aimbot settings guide for current aim documentation.'],

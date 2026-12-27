@@ -47,7 +47,7 @@ export const en: Translations = {
     subtitle:
       'Open the product catalog for checkout, read MW4 guides for individual settings, or browse site-authored forum threads on aim, visuals, Cloud DMA, and utilities.',
     ctaPrimary: 'Buy now',
-    ctaDiscord: 'Browse guides',
+    ctaDiscord: 'Browse blogs',
     modesLabel: 'Listed modes',
     modes: ['6v6 & Ground War', 'Hajin DMZ'],
     metrics: [

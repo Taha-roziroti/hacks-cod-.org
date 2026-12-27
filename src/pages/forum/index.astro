@@ -5,7 +5,7 @@ import '../../styles/content-markdown.css';
 import '../../styles/forum-content.css';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
 import { FORUM_HUB_MEDIA } from '../../data/forumThreadMedia';
-import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../../utils/responsiveImage';
+import { HUB_IMAGE_SIZES, HUB_IMAGE_WIDTHS } from '../../utils/responsiveImage';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ForumPostCard from '../../components/forum/ForumPostCard.astro';
@@ -47,21 +47,27 @@ const jsonLd = [
     <div class="mx-auto max-w-6xl px-5">
       <Breadcrumbs items={breadcrumbs} class="mb-4 w-full sm:mb-8" />
       <p class="forum-results-count mb-0">Browse every starter below—open a thread for screenshots and controls.</p>
-      <article class="content-markdown forum-hub-intro forum-content-shell mb-10" data-content-body>
-        <figure class="forum-hub-figure">
-          <ResponsiveImage
-            src={FORUM_HUB_MEDIA.src}
-            alt={FORUM_HUB_MEDIA.alt}
-            width={FORUM_HUB_MEDIA.width}
-            height={FORUM_HUB_MEDIA.height}
-            widths={HERO_IMAGE_WIDTHS}
-            sizes="(min-width: 1024px) 46rem, 100vw"
-            loading="eager"
-          />
-        </figure>
-        <Content />
-      </article>
-      <div class="forum-post-list">
+      <div class="forum-hub-layout mb-10">
+        <aside class="min-w-0" aria-label="Forum preview">
+          <figure class="forum-hub-figure hub-media-frame">
+            <div class="hub-media-frame__inner">
+              <ResponsiveImage
+                src={FORUM_HUB_MEDIA.src}
+                alt={FORUM_HUB_MEDIA.alt}
+                width={960}
+                height={540}
+                widths={HUB_IMAGE_WIDTHS}
+                sizes={HUB_IMAGE_SIZES}
+                loading="eager"
+              />
+            </div>
+          </figure>
+        </aside>
+        <article class="content-markdown forum-hub-intro forum-content-shell min-w-0" data-content-body>
+          <Content />
+        </article>
+      </div>
+      <div class="forum-post-list" data-reveal-stagger>
         {forumPosts.map((post) => (
           <ForumPostCard post={post} />
         ))}

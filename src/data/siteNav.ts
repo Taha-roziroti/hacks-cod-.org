@@ -30,9 +30,9 @@ export const PRIMARY_SITE_NAV: readonly NavLink[] = [
   },
   {
     href: '/blog/',
-    label: 'Guides',
-    shortLabel: 'Guides',
-    ariaLabel: 'MW4 feature guides',
+    label: 'Blogs',
+    shortLabel: 'Blogs',
+    ariaLabel: 'MW4 feature blogs',
   },
   {
     href: '/faq/',
@@ -51,7 +51,7 @@ export const PRIMARY_SITE_NAV: readonly NavLink[] = [
 export const FOOTER_EXPLORE_LINKS: readonly NavLink[] = [
   { href: '/', label: 'Home', ariaLabel: 'Cod Hacks home' },
   { href: PRODUCTS_PAGE_PATH, label: 'Products', ariaLabel: 'Product catalog' },
-  { href: '/blog/', label: 'Guides', ariaLabel: 'MW4 guides' },
+  { href: '/blog/', label: 'Blogs', ariaLabel: 'MW4 blogs' },
   { href: '/forum/', label: 'Forum', ariaLabel: 'MW4 forum' },
   { href: '/faq/', label: 'FAQ', ariaLabel: 'MW4 FAQ' },
 ] as const;

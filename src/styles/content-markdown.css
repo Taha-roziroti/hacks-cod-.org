@@ -158,13 +158,20 @@
 .content-markdown :where(img) {
   display: block;
   width: 100%;
-  max-width: 56rem;
-  margin: 1.5rem auto 0.5rem;
+  max-width: min(100%, 38rem);
+  max-height: 14.5rem;
+  margin: 1.25rem 0 0.5rem;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 1rem;
+  object-fit: contain;
+  object-position: center left;
+  border-radius: 0.85rem;
   border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--muted) 25%, transparent);
+  background: color-mix(in oklab, #000 75%, var(--card));
+}
+
+.content-markdown :where(figure img) {
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .content-markdown .content-link-card__media img {

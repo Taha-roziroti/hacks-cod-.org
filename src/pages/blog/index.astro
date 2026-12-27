@@ -5,7 +5,7 @@ import '../../styles/content-markdown.css';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
 import { PAGE_PREVIEW, PAGE_PREVIEW_ALT } from '../../data/previewImages';
 import { PRODUCT_STILLS } from '../../data/productImages';
-import { HERO_IMAGE_WIDTHS } from '../../utils/responsiveImage';
+import { HUB_IMAGE_SIZES, HUB_IMAGE_WIDTHS } from '../../utils/responsiveImage';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { loadContentPage } from '../../utils/loadContentPage';
@@ -27,7 +27,7 @@ const { Content } = await render(entry);
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Modern Warfare 4 Guides', path: '/blog/' },
+  { name: 'MW4 Blogs', path: '/blog/' },
 ];
 
 const jsonLd = [
@@ -38,26 +38,35 @@ const jsonLd = [
   itemListSchema(blogPosts.map((p) => ({ name: p.title, url: `/blog/${p.slug}/` }))),
   breadcrumbSchema(breadcrumbs),
 ];
+
+const hubSrc = PAGE_PREVIEW['/blog/'] ?? PRODUCT_STILLS.promoCatalog.src;
+const hubAlt = PAGE_PREVIEW_ALT['/blog/'] ?? PRODUCT_STILLS.promoCatalog.alt;
 ---
 
 <BaseLayout title={data.title} description={data.description} ogImage={ogImageForPath('/blog/')} jsonLd={jsonLd}>
   <article class="py-10 md:py-14">
     <div class="mx-auto max-w-6xl px-5">
       <Breadcrumbs items={breadcrumbs} class="mb-4 w-full sm:mb-8" />
-      <article class="content-markdown blog-hub-shell" data-content-body>
-        <figure class="forum-hub-figure mb-8">
-          <ResponsiveImage
-            src={PAGE_PREVIEW['/blog/'] ?? PRODUCT_STILLS.promoCatalog.src}
-            alt={PAGE_PREVIEW_ALT['/blog/'] ?? PRODUCT_STILLS.promoCatalog.alt}
-            width={1024}
-            height={576}
-            widths={HERO_IMAGE_WIDTHS}
-            sizes="(min-width: 1024px) 72rem, 100vw"
-            loading="eager"
-          />
-        </figure>
-        <Content />
-      </article>
+      <div class="blog-hub-layout">
+        <article class="content-markdown blog-hub-shell min-w-0" data-content-body>
+          <Content />
+        </article>
+        <aside class="blog-hub-aside min-w-0" aria-label="Blog preview">
+          <figure class="forum-hub-figure hub-media-frame">
+            <div class="hub-media-frame__inner">
+              <ResponsiveImage
+                src={hubSrc}
+                alt={hubAlt}
+                width={960}
+                height={540}
+                widths={HUB_IMAGE_WIDTHS}
+                sizes={HUB_IMAGE_SIZES}
+                loading="eager"
+              />
+            </div>
+          </figure>
+        </aside>
+      </div>
     </div>
   </article>
 </BaseLayout>

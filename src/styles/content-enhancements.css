@@ -413,9 +413,64 @@
   height: 15px;
 }
 
+.hub-media-frame {
+  margin: 0;
+  max-width: min(100%, 38rem);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, #000 80%, var(--card));
+}
+
+.hub-media-frame__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 10rem;
+  max-height: 14.5rem;
+  padding: 0.35rem;
+}
+
+.hub-media-frame img {
+  display: block;
+  width: 100%;
+  max-height: 13.5rem;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.blog-hub-layout {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .blog-hub-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    gap: 2rem 2.5rem;
+  }
+
+  .blog-hub-layout .hub-media-frame {
+    position: sticky;
+    top: 6.5rem;
+    margin-top: 0.25rem;
+  }
+}
+
 .blog-hub-shell {
   width: 100%;
   max-width: var(--layout-max-reading, 72rem);
+}
+
+.content-markdown :where(h2 + .content-link-grid),
+.content-markdown :where(h2 + .content-pill-row) {
+  margin-top: 0.35rem;
+}
+
+.content-markdown :where(h2 + p + .content-link-grid) {
+  margin-top: 0.5rem;
 }
 
 .blog-hub-shell.content-markdown :where(h1) {

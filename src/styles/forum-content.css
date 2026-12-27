@@ -137,15 +137,23 @@
 
 .forum-hub-figure {
   margin: 0 0 1.75rem;
-  border-radius: 0.85rem;
-  overflow: hidden;
-  border: 1px solid var(--border);
 }
 
-.forum-hub-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
+.forum-hub-layout {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .forum-hub-layout {
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    gap: 2rem 2.5rem;
+  }
+
+  .forum-hub-layout .hub-media-frame {
+    margin-bottom: 0;
+  }
 }
 
 .forum-site-authored .forum-vote {
