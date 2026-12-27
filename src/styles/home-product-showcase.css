@@ -49,11 +49,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 8.5rem;
+  min-height: 0;
   max-height: 11rem;
   padding: 0.4rem;
   border-radius: 0.85rem;
   background: color-mix(in oklab, #000 82%, var(--card));
+}
+
+.home-product-showcase__media {
+  align-self: flex-start;
 }
 
 @media (min-width: 768px) {
@@ -62,7 +66,7 @@
     gap: 1.75rem 2.5rem;
     max-width: none;
     margin-inline: 0;
-    align-items: flex-start;
+    align-items: start;
   }
 
   .home-product-showcase__row--reverse .home-product-showcase__media {
@@ -138,11 +142,35 @@
   color: color-mix(in oklab, var(--muted-foreground) 92%, var(--foreground));
 }
 
+.home-product-showcase__block {
+  margin-top: 1rem;
+}
+
+.home-product-showcase__block-label {
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.home-product-showcase__modules li {
+  margin-bottom: 0.45rem;
+}
+
 .home-product-showcase__platforms {
   margin: 1rem 0 0;
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--muted-foreground);
+}
+
+.home-product-showcase__delivery {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: color-mix(in oklab, var(--muted-foreground) 92%, var(--foreground));
 }
 
 .home-product-showcase__platforms-label {

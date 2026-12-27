@@ -69,15 +69,34 @@ const {
               </h2>
               <p class="home-product-showcase__row-text">{row.description}</p>
               <p class="home-product-showcase__row-detail">{row.detail}</p>
+              {row.modules && row.modules.length > 0 ? (
+                <div class="home-product-showcase__block">
+                  <p class="home-product-showcase__block-label">Modules &amp; scope</p>
+                  <ul class="home-product-showcase__features home-product-showcase__modules">
+                    {row.modules.map((module) => (
+                      <li>{module}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              <div class="home-product-showcase__block">
+                <p class="home-product-showcase__block-label">Highlights</p>
+                <ul class="home-product-showcase__features">
+                  {row.features.map((feature) => (
+                    <li>{feature}</li>
+                  ))}
+                </ul>
+              </div>
               <p class="home-product-showcase__platforms">
                 <span class="home-product-showcase__platforms-label">Platforms</span>
                 {row.platforms}
               </p>
-              <ul class="home-product-showcase__features">
-                {row.features.map((feature) => (
-                  <li>{feature}</li>
-                ))}
-              </ul>
+              {row.delivery ? (
+                <p class="home-product-showcase__delivery">
+                  <span class="home-product-showcase__platforms-label">Before checkout</span>
+                  {row.delivery}
+                </p>
+              ) : null}
               <div class="home-product-showcase__actions">
                 <Button as="a" href={row.buyHref} variant="primary" size="sm">
                   {row.buyLabel}

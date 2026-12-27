@@ -18,6 +18,8 @@ export interface ProductShowcaseRow {
   description: string;
   detail: string;
   features: readonly string[];
+  modules?: readonly string[];
+  delivery?: string;
   platforms: string;
   detailHref: string;
   detailLinkLabel: string;
@@ -37,16 +39,27 @@ export const PRODUCT_SHOWCASE_ROWS: ProductShowcaseRow[] = [
     icon: 'crosshair',
     title: 'MW4 Hacks',
     description:
-      'The core Modern Warfare 4 PC product—aim, visuals, radar, and Hajin DMZ layers in one Windows build.',
+      'The primary Modern Warfare 4 PC cheat build—soft aim, trigger assistance, player ESP, 2D radar, weapon control, and a full Hajin DMZ loot layer on one Windows install.',
     detail:
-      'MW4 Hacks groups aimbot, triggerbot, Player ESP, 2D radar, No Recoil, No Spread, custom crosshair, and Hajin DMZ loot ESP. Saved configs split 6v6 and DMZ profiles. Cloud DMA is listed for full functionality on supported builds.',
-    features: [
-      'Adjustable aim circle with target selection and operator exclusions',
-      'Player ESP with boxes, skeleton, health, armor, distance, and operator info',
-      'Triggerbot with target areas, delay, and hold-key activation',
-      '2D radar with operator markers, zoom, and range controls',
-      'Hajin DMZ loot ESP for cash, bags, contracts, vehicles, and extractions',
+      'MW4 Hacks is the combat-focused SKU in the catalog. The listing groups aimbot, triggerbot, Player ESP, radar, miscellaneous weapon options, and Hajin DMZ loot ESP under one launcher. You can save separate profiles for 6v6 playlists and DMZ so mode-specific toggles do not overwrite each other.',
+    modules: [
+      'Aimbot — adjustable aim circle, head / upper chest / closest targets, teammate and downed skips, distance cap, easing onto operators',
+      'Triggerbot — crosshair-based firing, head or upper chest areas, hold-key activation, configurable shot delay',
+      'Player ESP — boxes, corner boxes, skeleton, health, armor plates, distance, operator name, weapon, snaplines, squad colors',
+      '2D radar — operator markers with range and zoom for map-style awareness beside on-screen ESP',
+      'Hajin DMZ loot ESP — cash, bags, armor, ammo, contracts, vehicles, and extraction markers (disabled in 6v6)',
+      'Miscellaneous — No Recoil, No Spread, stream-proof overlay notes, custom crosshair, Create / Save / Load / Unload configs',
     ],
+    features: [
+      'Covers launch 6v6, Ground War, Gunfight, and Hajin DMZ on PC',
+      'One saved configuration profile for 6v6 and another for DMZ',
+      'Operator information overlays for name, weapon, and squad color in multiplayer',
+      'DMZ loot categories stay off in 6v6 so playlists keep a cleaner HUD',
+      'Cloud DMA listed when the full feature stack requires the Hyper-V environment',
+      'Checkout runs through the site product chooser with external billing on Zadeyo',
+    ],
+    delivery:
+      'Select MW4 Hacks in the checkout chooser after you confirm Windows build and mode coverage on the long-form product page.',
     platforms: 'Windows 10 and Windows 11 64-bit · 6v6, Ground War, Gunfight, Hajin DMZ',
     detailHref: '/mw4-hacks/',
     detailLinkLabel: 'MW4 Hacks feature overview',
@@ -63,16 +76,25 @@ export const PRODUCT_SHOWCASE_ROWS: ProductShowcaseRow[] = [
     icon: 'monitor',
     title: 'Cloud DMA',
     description:
-      'Infrastructure layer that provisions a Hyper-V virtual environment on your gaming PC for supported MW4 builds.',
+      'Infrastructure SKU that provisions a Hyper-V virtual machine on your gaming PC when an MW4 build lists Cloud DMA as required for the full cheat stack.',
     detail:
-      'Cloud DMA documents the Hyper-V-based setup on one Windows machine: CPU virtualization, system memory, storage, and broadband requirements. It is listed alongside MW4 Hacks when full feature depth requires the virtual environment.',
-    features: [
-      'Hyper-V virtual machine on the same PC you game on',
-      'Listed CPU with virtualization enabled',
-      'Memory and disk requirements for the VM layer',
-      'Broadband connectivity for encrypted activation flows',
-      'Documented alongside MW4 Windows security toggles',
+      'Cloud DMA is not a gameplay cheat module. It documents how to stand up the virtualized layer on one Windows box: CPU virtualization, RAM, disk, and broadband for activation. The SKU names GREENWARD, Static Server, and AWS as separate required components on supported listings.',
+    modules: [
+      'Hyper-V role on the same PC you use for MW4 multiplayer',
+      'Intel VT-x or AMD-V plus firmware virtualization enabled',
+      'Minimum 8 GB system RAM with 16 GB recommended in the listing',
+      'Stable broadband for encrypted activation and update flows',
+      'Windows security toggles aligned with MW4 setup articles (HVCI, isolation, TPM notes)',
     ],
+    features: [
+      'Paired with MW4 Hacks when the product page lists Cloud DMA for full depth',
+      'Documented beside Skin Changer on SKUs that reference the VM layer',
+      'Requirements article covers memory, CPU, and disk expectations',
+      'Forum and blog threads explain how Cloud DMA relates to MW4 cheats',
+      'Purchased through the same checkout chooser as other catalog products',
+    ],
+    delivery:
+      'Choose Cloud DMA in the product chooser only after you read the MW4 Cloud DMA requirements article and confirm your CPU and Windows build.',
     platforms: 'Windows 10 / 11 64-bit with Hyper-V capable CPU',
     detailHref: '/blog/mw4-cloud-dma-requirements/',
     detailLinkLabel: 'Cloud DMA requirements article',
@@ -89,16 +111,23 @@ export const PRODUCT_SHOWCASE_ROWS: ProductShowcaseRow[] = [
     icon: 'shield',
     title: 'HWID Spoofer',
     description:
-      'Hardware identifier utility with an included cleaner and TPM 2.0 support for 64-bit Windows installs.',
+      'Standalone hardware ID utility with a bundled cleaner and TPM 2.0 notes for 64-bit Windows—sold beside MW4 Hacks for players who need a separate utility build.',
     detail:
-      'The HWID Spoofer listing covers hardware ID features, a bundled hardware cleaner, and TPM 2.0 support. It sits in the companion catalog next to MW4 Hacks for players who need a separate utility build.',
-    features: [
-      'Hardware ID spoofer for supported Windows builds',
-      'Included hardware cleaner utility',
-      'TPM 2.0 support on 64-bit Windows 10 and 11',
-      'Documented separately from MW4 gameplay features',
-      'Purchased through the same product chooser as MW4 Hacks',
+      'The HWID Spoofer listing focuses on identifier tooling rather than in-game ESP or aim. Copy on the utility page describes spoofer behavior, the included hardware cleaner, and TPM 2.0 support. It does not replace reading ban-risk language on the site policy pages.',
+    modules: [
+      'Hardware ID spoofer module for supported Windows 10 and 11 installs',
+      'Bundled hardware cleaner utility in the same package',
+      'TPM 2.0 compatibility called out for modern motherboards',
+      'Separate from MW4 aim, ESP, and radar cheat menus',
     ],
+    features: [
+      'Cataloged as a companion utility—not bundled inside MW4 Hacks by default',
+      'Documented on its own product page with requirements and scope',
+      'Selectable in the checkout chooser without mixing SKUs',
+      'Useful when your setup path lists a spoofer before returning to MW4 multiplayer',
+    ],
+    delivery:
+      'Pick HWID Spoofer in the chooser after you read the utility page for scope, cleaner behavior, and Windows build notes.',
     platforms: 'Windows 10 and Windows 11 64-bit',
     detailHref: '/hwid-spoofer/',
     detailLinkLabel: 'HWID Spoofer utility page',
@@ -115,16 +144,23 @@ export const PRODUCT_SHOWCASE_ROWS: ProductShowcaseRow[] = [
     icon: 'layers',
     title: 'Skin Changer',
     description:
-      'Cosmetic unlocker for premium weapon skins, character outfits, and rare knife variants on supported titles.',
+      'Cosmetic unlocker for premium weapon camos, operator outfits, and rare melee variants—separate from MW4 combat cheats but listed in the same Cod Hacks storefront.',
     detail:
-      'Skin Changer focuses on in-game cosmetics rather than MW4 combat features. Its listing notes Windows 10 and Windows 11 plus Cloud DMA in the setup path when the SKU requires the infrastructure layer.',
-    features: [
-      'Premium weapon skin unlocks',
-      'Character outfit variants',
-      'Rare knife cosmetic options',
-      'Cloud DMA noted in setup for supported builds',
-      'Separate from MW4 aim and ESP modules',
+      'Skin Changer targets in-game visuals only. The listing emphasizes weapon skins, outfits, and knife cosmetics on Windows 10 and 11. When the SKU references Cloud DMA, read the infrastructure article before purchase so your setup matches the published requirements.',
+    modules: [
+      'Premium weapon skin unlocks across supported weapon families',
+      'Character outfit and operator cosmetic variants',
+      'Rare knife and melee visual options where listed',
+      'Cloud DMA cross-reference when the SKU requires the VM layer',
     ],
+    features: [
+      'Does not include aimbot, triggerbot, ESP, or radar modules from MW4 Hacks',
+      'Documented separately so cosmetic shoppers do not confuse it with the combat build',
+      'Redirect from legacy /utility/ routes points here in the public catalog',
+      'Checkout chooser treats it as its own product line beside Game Accounts',
+    ],
+    delivery:
+      'Use the Skin Changer section anchor, confirm cosmetic scope on the listing page, then continue through the checkout chooser.',
     platforms: 'Windows 10 and Windows 11 · Cloud DMA where listed',
     detailHref: '/skin-changer-cheats/',
     detailLinkLabel: 'Skin Changer cosmetic listing',
@@ -141,17 +177,24 @@ export const PRODUCT_SHOWCASE_ROWS: ProductShowcaseRow[] = [
     icon: 'users',
     title: 'Game Accounts',
     description:
-      'Ready-made accounts in ranked, leveled, and starter tiers with rotating stock across supported games.',
+      'Delivery SKU for ranked, leveled, and starter accounts on rotating stock—useful when you want a leveled profile without grinding the MW4 playlists yourself.',
     detail:
-      'Game Accounts covers delivery categories shown on the listing—ranked, leveled, and starter profiles. Stock rotates; read the product page before purchase for the titles and tiers currently available.',
-    features: [
-      'Ranked account tier',
-      'Leveled account tier',
-      'Starter account tier',
-      'Rotating stock across supported titles',
-      'Delivery windows described on the listing',
+      'Game Accounts is not a cheat loader. Each tier describes account progress, rank band, or starter status for supported titles as stock rotates. Read the Game Accounts page before checkout so you know which tier is live and what delivery window the listing quotes.',
+    modules: [
+      'Ranked tier — accounts positioned for higher-skill playlists where stock is available',
+      'Leveled tier — progression-focused profiles for players skipping early grind',
+      'Starter tier — baseline accounts for fresh multiplayer access on supported titles',
+      'Stock rotates — titles and tiers change; the listing is the source of truth before payment',
     ],
-    platforms: 'Account delivery per listing category',
+    features: [
+      'Sold beside MW4 Hacks but does not ship aim, ESP, or radar software',
+      'Delivery categories are described separately from Cloud DMA or Skin Changer',
+      'Checkout chooser routes account purchases through the same Zadeyo handoff',
+      'Screenshots on this catalog row show multiplayer context—not account credentials',
+    ],
+    delivery:
+      'Open the Game Accounts product page for live tiers, supported titles, and stated delivery timing before you select this SKU in checkout.',
+    platforms: 'Account delivery per listing category · stock varies by title',
     detailHref: '/game-accounts/',
     detailLinkLabel: 'Game Accounts delivery tiers',
     buyHref: CHECKOUT_HUB_PATH,
