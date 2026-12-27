@@ -155,20 +155,7 @@
   font-weight: 600;
 }
 
-.content-markdown :where(img) {
-  display: block;
-  width: auto;
-  max-width: min(100%, 26rem);
-  max-height: 11rem;
-  height: auto;
-  margin: 1.25rem 0 0.5rem;
-  aspect-ratio: auto;
-  object-fit: contain;
-  object-position: center left;
-  border-radius: 0.85rem;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, #000 75%, var(--card));
-}
+/* Inline markdown images use tokens in media-frames.css */
 
 .content-markdown :where(figure img) {
   margin-left: 0;

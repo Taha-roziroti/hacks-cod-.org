@@ -15,7 +15,7 @@ import { injectAffiliateLinksInEntry } from '../../../utils/affiliateLinks';
 import { breadcrumbSchema, collectionPageSchema, webPageSchema } from '../../../utils/schema';
 import { normalizeSchemaTypes } from '../../../utils/normalizeSchema';
 import { ogImageForPath } from '../../../data/site';
-import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../../../utils/responsiveImage';
+import { HUB_IMAGE_SIZES, HUB_IMAGE_WIDTHS } from '../../../utils/responsiveImage';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -76,17 +76,18 @@ const jsonLd = [
         <p class="forum-thread-lead">Discussion starter</p>
         {
           media ? (
-            <figure class="forum-thread-hero">
-              <ResponsiveImage
-                src={media.src}
-                alt={media.alt}
-                width={media.width}
-                height={media.height}
-                widths={HERO_IMAGE_WIDTHS}
-                sizes={HERO_IMAGE_SIZES}
-                loading="eager"
-                class="w-full"
-              />
+            <figure class="forum-thread-hero hub-media-frame">
+              <div class="hub-media-frame__inner">
+                <ResponsiveImage
+                  src={media.src}
+                  alt={media.alt}
+                  width={media.width}
+                  height={media.height}
+                  widths={HUB_IMAGE_WIDTHS}
+                  sizes={HUB_IMAGE_SIZES}
+                  loading="eager"
+                />
+              </div>
             </figure>
           ) : null
         }

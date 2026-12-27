@@ -337,8 +337,21 @@ html:not(.dark) .product-feature-check .icon-app:hover {
   grid-template-columns: 1fr;
 }
 
+.product-gallery__main {
+  max-width: var(--media-frame-width);
+  border: var(--media-frame-border);
+  border-radius: var(--media-frame-radius);
+  overflow: hidden;
+  background: var(--media-frame-bg);
+  padding: 0.35rem;
+}
+
 .product-gallery__image {
   display: block;
+  width: 100%;
+  max-height: var(--media-frame-max-height);
+  object-fit: contain;
+  object-position: center;
   transition: transform 0.35s ease;
 }
 

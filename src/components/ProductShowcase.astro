@@ -1,7 +1,7 @@
 ---
 import ResponsiveImage from './ResponsiveImage.astro';
 import { PRODUCT_SHOWCASE_ROWS } from '../data/productShowcase';
-import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS } from '../utils/responsiveImage';
+import { HUB_IMAGE_SIZES, HUB_IMAGE_WIDTHS } from '../utils/responsiveImage';
 import Icon from './icons/Icon.astro';
 import { Button } from '@/components/starwind/button';
 import '../styles/home-product-showcase.css';
@@ -50,8 +50,8 @@ const {
                     alt={row.alt}
                     width={row.width}
                     height={row.height}
-                    widths={CARD_IMAGE_WIDTHS}
-                    sizes={CARD_IMAGE_SIZES}
+                    widths={HUB_IMAGE_WIDTHS}
+                    sizes={HUB_IMAGE_SIZES}
                     direct={row.direct}
                     loading={index === 0 ? 'eager' : 'lazy'}
                     fetchPriority={index === 0 ? 'high' : undefined}

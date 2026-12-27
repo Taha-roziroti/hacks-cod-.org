@@ -1,0 +1,63 @@
+/* Sitewide screenshot / UI still frames — one size, contain, no upscale. */
+
+:root {
+  --media-frame-width: min(100%, 22rem);
+  --media-frame-max-height: 9.75rem;
+  --media-frame-inner-min-height: 8.25rem;
+  --media-card-thumb-size: 6.85rem;
+  --media-frame-radius: 0.85rem;
+  --media-frame-border: 1px solid var(--border);
+  --media-frame-bg: color-mix(in oklab, #000 80%, var(--card));
+}
+
+.hub-media-frame,
+.content-hero-frame {
+  margin: 0;
+  max-width: var(--media-frame-width);
+  border-radius: var(--media-frame-radius);
+  overflow: hidden;
+  border: var(--media-frame-border);
+  background: var(--media-frame-bg);
+}
+
+.hub-media-frame__inner,
+.content-hero-frame__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--media-frame-inner-min-height);
+  max-height: var(--media-frame-max-height);
+  padding: 0.35rem;
+}
+
+.hub-media-frame img,
+.content-hero-frame__img,
+.home-product-showcase__img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(var(--media-frame-max-height) - 0.65rem);
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.content-markdown :where(img:not(.content-link-card__media img)) {
+  display: block;
+  width: auto;
+  max-width: var(--media-frame-width);
+  max-height: var(--media-frame-max-height);
+  height: auto;
+  margin: 1.25rem 0 0.5rem;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center left;
+  border-radius: var(--media-frame-radius);
+  border: var(--media-frame-border);
+  background: color-mix(in oklab, #000 75%, var(--card));
+}
+
+.forum-thread-hero.hub-media-frame {
+  margin: 0 0 1.5rem;
+}

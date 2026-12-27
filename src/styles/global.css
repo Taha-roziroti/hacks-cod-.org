@@ -2,6 +2,7 @@
    Page CSS is imported only where used to keep inlined HTML smaller. */
 
 @import "./fluid-layout.css";
+@import "./media-frames.css";
 @import "./mobile-experience.css";
 
 /* Centered page sections — max width matches Tailwind max-w-6xl */

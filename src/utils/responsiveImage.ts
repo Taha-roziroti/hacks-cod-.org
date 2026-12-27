@@ -9,7 +9,9 @@ export const HERO_IMAGE_SIZES = '(min-width: 1024px) 50vw, 100vw';
 export const THUMB_IMAGE_WIDTHS = [1920] as const;
 /** Hub hero frames — cap decode width so images are not upscaled in the layout. */
 export const HUB_IMAGE_WIDTHS = [1920] as const;
-export const HUB_IMAGE_SIZES = '(min-width: 1024px) 38rem, min(92vw, 38rem)';
+/** Matches --media-frame-width (22rem) in media-frames.css */
+export const HUB_IMAGE_SIZES = '(min-width: 1024px) 22rem, min(92vw, 22rem)';
+export const CONTENT_FRAME_SIZES = HUB_IMAGE_SIZES;
 export const DEFAULT_IMAGE_WIDTHS = HQ_IMAGE_WIDTHS;
 
 export function stripRasterExt(src: string): string {

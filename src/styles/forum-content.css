@@ -107,16 +107,6 @@
   font-weight: 600;
 }
 
-.forum-thread-markdown :where(img) {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  margin: 1.5rem 0;
-  border-radius: 0.75rem;
-  border: 1px solid var(--border);
-}
-
 .forum-thread-markdown .content-link-grid {
   max-width: 100%;
 }
@@ -139,20 +129,6 @@
   color: var(--muted-foreground);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-}
-
-.forum-thread-hero {
-  margin: 0 0 1.75rem;
-  overflow: hidden;
-  border-radius: 0.85rem;
-  border: 1px solid var(--border);
-  background: var(--card);
-}
-
-.forum-thread-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .forum-hub-intro {
