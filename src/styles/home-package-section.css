@@ -60,12 +60,18 @@
   margin-top: 0.5rem;
 }
 
-.content-markdown.home-page-shell .content-link-grid--quad {
-  gap: 1.15rem;
+.content-markdown.home-page-shell .content-link-grid--quad,
+.content-markdown.home-page-shell .content-link-grid--lineup {
+  gap: 1rem;
+  margin-bottom: 2.75rem;
 }
 
 @media (min-width: 1024px) {
   .content-markdown.home-page-shell .content-link-grid--quad {
-    gap: 1.35rem 1.5rem;
+    gap: 1.15rem 1.25rem;
+  }
+
+  .content-markdown.home-page-shell .content-link-grid--lineup {
+    gap: 1.05rem 1.15rem;
   }
 }

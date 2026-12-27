@@ -6,8 +6,8 @@ export const CONTENT_LINK_CARDS = {
     pill: 'Main product',
     tone: 'primary',
     icon: 'crosshair',
-    title: 'MW4 Hacks main product',
-    desc: 'Aimbot settings, player information, world visuals, and configuration profiles for Windows 10 21H2/22H2 and Windows 11 21H2 through 24H2.',
+    title: 'MW4 Hacks',
+    desc: 'Aimbot, triggerbot, player ESP, radar, and Hajin DMZ loot layers for Windows 10 and 11 on 6v6, Ground War, Gunfight, and DMZ.',
   },
   'cloud-dma': {
     href: '/review/#cloud-dma',
@@ -15,7 +15,7 @@ export const CONTENT_LINK_CARDS = {
     tone: 'blue',
     icon: 'server',
     title: 'Cloud DMA',
-    desc: 'Hyper-V layer on one gaming PC—virtual environment, listed PC specs, and encrypted activation.',
+    desc: 'Hyper-V virtual machine on one gaming PC with listed CPU, memory, disk, and broadband requirements for supported MW4 builds.',
   },
   'hwid-spoofer': {
     href: '/review/#hwid-spoofer',
@@ -23,7 +23,7 @@ export const CONTENT_LINK_CARDS = {
     tone: 'purple',
     icon: 'shield',
     title: 'HWID Spoofer',
-    desc: 'Hardware ID spoofer with included cleaner and TPM 2.0 support on 64-bit Windows 10 and 11.',
+    desc: 'Hardware ID spoofer with bundled cleaner and TPM 2.0 notes for 64-bit Windows 10 and 11 utility installs.',
   },
   'skin-changer': {
     href: '/review/#skin-changer',
@@ -31,7 +31,7 @@ export const CONTENT_LINK_CARDS = {
     tone: 'orange',
     icon: 'palette',
     title: 'Skin Changer',
-    desc: 'Weapon skins, character outfits, and knife variants across supported game titles.',
+    desc: 'Premium weapon camos, operator outfits, and knife cosmetics on Windows 10 and 11 when Cloud DMA is listed.',
   },
   'game-accounts': {
     href: '/review/#game-accounts',
@@ -39,7 +39,7 @@ export const CONTENT_LINK_CARDS = {
     tone: 'green',
     icon: 'users',
     title: 'Game Accounts',
-    desc: 'Ready-made ranked, leveled, and starter accounts with stock that rotates across supported titles.',
+    desc: 'Ranked, leveled, and starter account tiers with rotating stock and delivery windows described on the listing page.',
   },
   faq: {
     href: '/faq/',

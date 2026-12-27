@@ -49,8 +49,9 @@ export function cardsGridHtml(ids) {
   const spotlight = unique.length === 1;
   const compact = spotlight ? ' content-link-grid--single content-link-grid--spotlight' : '';
   const quad = unique.length === 4 ? ' content-link-grid--quad' : '';
+  const lineup = unique.length === 5 ? ' content-link-grid--lineup' : '';
   const body = unique.map((id) => cardHtml(id, { spotlight })).join('\n');
-  return `<div class="content-link-grid${compact}${quad}" role="list">${body}</div>`;
+  return `<div class="content-link-grid${compact}${quad}${lineup}" role="list">${body}</div>`;
 }
 
 function pillsHtml(groupId) {
