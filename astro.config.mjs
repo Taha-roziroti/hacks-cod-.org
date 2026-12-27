@@ -7,6 +7,7 @@ import { remarkAffiliate } from './scripts/remark-affiliate.mjs';
 import { remarkContentCards } from './scripts/remark-content-cards.mjs';
 import { remarkLinkCards } from './scripts/remark-link-cards.mjs';
 import { remarkHeadingLinkCards } from './scripts/remark-heading-link-cards.mjs';
+import { remarkListLinkCards } from './scripts/remark-list-link-cards.mjs';
 import { remarkContentPlaceholders } from './scripts/remark-content-placeholders.mjs';
 
 export default defineConfig({
@@ -54,6 +55,7 @@ export default defineConfig({
       remarkContentCards,
       remarkLinkCards,
       remarkHeadingLinkCards,
+      remarkListLinkCards,
     ],
   },
   compressHTML: true,

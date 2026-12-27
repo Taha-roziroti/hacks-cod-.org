@@ -7,7 +7,7 @@ schema: "BreadcrumbList, Product"
 
 Cod Hacks focuses on Call of Duty hacks for the PC version of Modern Warfare 4. The main MW4 product brings together aimbot, player ESP, triggerbot, radar and Hajin DMZ features. The product listing also covers the launch 6v6 playlist, Ground War, Gunfight and Hajin DMZ.
 
-The site is organized around the MW4 product and its listed features. You'll find the main product information, separate sections for additional products, and guides covering individual parts of the feature set.
+The site is organized around the MW4 product and its listed features. You'll find the main product information, separate sections for additional products, and MW4 blogs covering individual parts of the feature set.
 
 [Explore Modern Warfare 4 Hacks](AFFILIATE_LINK_PLACEHOLDER)
 
@@ -41,7 +41,9 @@ Player ESP includes box styles, skeleton display, health, armor and distance inf
 
 The 2D radar has operator markers, range and zoom settings. In Hajin DMZ, the loot options cover cash, bags, armor, ammunition, contracts, extraction points and vehicles.
 
-The [MW4 feature guides](/blog/) explain individual parts of the product in more detail.
+The MW4 feature blogs explain individual parts of the product in more detail.
+
+[[pills guide-pills]]
 
 ## Additional Products
 
@@ -77,8 +79,6 @@ The HWID Spoofer listing describes hardware identifier features, a hardware clea
 
 [[cards help-links]]
 
-The blog covers individual MW4 features, including aim options, triggerbot settings, player visuals, radar and Hajin DMZ loot. Each guide focuses on one subject rather than repeating the entire product description.
+The blog covers individual MW4 features, including aim options, triggerbot settings, player visuals, radar and Hajin DMZ loot. Each article focuses on one subject rather than repeating the entire product description.
 
-The [MW4 FAQ](/faq/) covers common questions about the product's features, supported modes and PC setup.
-
-The [MW4 forum](/forum/) contains site-authored discussion pages about individual features and their available settings.
+[[cards help-links]]

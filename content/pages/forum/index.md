@@ -45,8 +45,6 @@ The remaining discussions cover the listed Windows configuration and Cloud DMA r
 
 ## Explore the Main MW4 Product
 
-The discussions cover individual aspects of the Modern Warfare 4 product. The [main MW4 product page](/mw4-hacks/) contains its complete feature list, including aimbot, triggerbot, Player ESP, 2D radar, Hajin DMZ, Skin Changer and Cloud DMA.
-
-For common product questions, visit the [MW4 FAQ](/faq/).
+The discussions cover individual aspects of the Modern Warfare 4 product. Open the main MW4 product page for the complete feature list, including aimbot, triggerbot, Player ESP, 2D radar, Hajin DMZ, Skin Changer and Cloud DMA.
 
 [[pills mw4-forum-footer]]

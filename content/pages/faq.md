@@ -98,3 +98,9 @@ The requirements specify CPU virtualization through Intel VT-x or AMD-V, the abi
 The setup listing names GREENWARD, Static Server and AWS as separate required products. Static Server and AWS are two distinct components.
 
 [Explore the MW4 product](AFFILIATE_LINK_PLACEHOLDER)
+
+## More MW4 resources
+
+Browse feature blogs and forum threads when you need detail beyond these answers.
+
+[[cards help-links]]

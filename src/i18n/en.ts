@@ -45,14 +45,14 @@ export const en: Translations = {
     titleLine2:
       'Cod Hacks focuses on Modern Warfare 4 PC—the main MW4 product brings together aimbot, player ESP, triggerbot, radar, and Hajin DMZ loot layers.',
     subtitle:
-      'Open the product catalog for checkout, read MW4 guides for individual settings, or browse site-authored forum threads on aim, visuals, Cloud DMA, and utilities.',
+      'Open the product catalog for checkout, read MW4 blogs for individual settings, or browse site-authored forum threads on aim, visuals, Cloud DMA, and utilities.',
     ctaPrimary: 'Buy now',
     ctaDiscord: 'Browse blogs',
     modesLabel: 'Listed modes',
     modes: ['6v6 & Ground War', 'Hajin DMZ'],
     metrics: [
       { label: 'Catalog products', strong: '5' },
-      { label: 'MW4 guides', strong: '16+' },
+      { label: 'MW4 blogs', strong: '16+' },
       { label: 'Forum threads', strong: '12' },
       { label: 'Core features', strong: 'Aim & ESP' },
     ],

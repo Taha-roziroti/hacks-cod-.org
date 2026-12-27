@@ -124,18 +124,8 @@ const isFaqPage = slug === '/faq/';
         <div class="mx-auto max-w-6xl px-5">
           <Breadcrumbs items={breadcrumbs} class="mb-6 md:mb-8" />
         </div>
-        <div class="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[1fr_minmax(18rem,22rem)]">
+        <div class="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[1fr_minmax(16rem,20rem)]">
           <article class="content-markdown min-w-0 max-w-3xl" data-content-body>
-            {previewSrc ? (
-              <ContentHeroImage
-                src={previewSrc}
-                alt={previewAlt ?? previewShot?.alt ?? data.title}
-                width={previewWidth}
-                height={previewHeight}
-                priority={true}
-                class="not-prose mb-8"
-              />
-            ) : null}
             <Content />
             {showAdditionalCosts ? (
               <AdditionalCostsCallout
@@ -144,7 +134,18 @@ const isFaqPage = slug === '/faq/';
               />
             ) : null}
           </article>
-          <div class="not-prose mt-8 lg:mt-0">
+          <div class="not-prose mt-8 flex flex-col gap-5 lg:mt-0">
+            {previewSrc ? (
+              <aside class="content-page-media-aside" aria-label="Page preview">
+                <ContentHeroImage
+                  src={previewSrc}
+                  alt={previewAlt ?? previewShot?.alt ?? data.title}
+                  width={previewWidth}
+                  height={previewHeight}
+                  priority={true}
+                />
+              </aside>
+            ) : null}
             <CheckoutProductChooser
               defaultProduct={sidebarCheckoutProduct}
               intro={checkoutChooserIntro}
@@ -157,18 +158,29 @@ const isFaqPage = slug === '/faq/';
       <article class="border-b border-border bg-muted/20 py-10 md:py-14">
         <div class="mx-auto max-w-6xl px-5">
           <Breadcrumbs items={breadcrumbs} class="mb-6 md:mb-8" />
-          <div class:list={['content-markdown mt-2 max-w-3xl', isFaqPage && 'faq-page-markdown']}>
+          <div
+            class:list={[
+              previewSrc ? 'content-page-media-layout max-w-none' : 'max-w-3xl',
+              'mt-2',
+            ]}
+          >
+            <article
+              class:list={['content-markdown min-w-0', isFaqPage && 'faq-page-markdown']}
+              data-content-body
+            >
+              <Content />
+            </article>
             {previewSrc ? (
-              <ContentHeroImage
-                src={previewSrc}
-                alt={previewAlt ?? previewShot?.alt ?? data.title}
-                width={previewWidth}
-                height={previewHeight}
-                priority={true}
-                class="not-prose mb-8"
-              />
+              <aside class="content-page-media-aside" aria-label="Page preview">
+                <ContentHeroImage
+                  src={previewSrc}
+                  alt={previewAlt ?? previewShot?.alt ?? data.title}
+                  width={previewWidth}
+                  height={previewHeight}
+                  priority={true}
+                />
+              </aside>
             ) : null}
-            <Content />
           </div>
         </div>
       </article>

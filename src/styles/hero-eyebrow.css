@@ -1,3 +1,17 @@
+.hero-copy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hero-copy-stack .hero-eyebrow {
+  margin-bottom: 1.15rem;
+}
+
+.hero-copy-stack .hero-page-title {
+  margin-top: 0.15rem;
+}
+
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;

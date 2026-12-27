@@ -415,7 +415,7 @@
 
 .hub-media-frame {
   margin: 0;
-  max-width: min(100%, 38rem);
+  max-width: min(100%, 26rem);
   border-radius: 0.85rem;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -426,18 +426,54 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 10rem;
-  max-height: 14.5rem;
+  min-height: 7.5rem;
+  max-height: 11.5rem;
   padding: 0.35rem;
 }
 
-.hub-media-frame img {
+.hub-media-frame img,
+.content-hero-frame__img {
   display: block;
   width: 100%;
-  max-height: 13.5rem;
+  max-height: 10.5rem;
   height: auto;
   object-fit: contain;
   object-position: center;
+}
+
+.content-hero-frame {
+  margin: 0 0 1.5rem;
+}
+
+.content-hero-frame__caption {
+  margin: 0;
+  border-top: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+.content-page-media-layout {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .content-page-media-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+    gap: 2rem 2.25rem;
+  }
+
+  .content-page-media-layout .content-page-media-aside {
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  .content-page-media-layout .content-hero-frame {
+    margin-bottom: 0;
+  }
 }
 
 .blog-hub-layout {

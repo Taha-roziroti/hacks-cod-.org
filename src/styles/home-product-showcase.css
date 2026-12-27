@@ -47,7 +47,7 @@
 
 @media (min-width: 768px) {
   .home-product-showcase__row {
-    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
     gap: 1.75rem 2.25rem;
     max-width: none;
     margin-inline: 0;
@@ -70,7 +70,7 @@
 .home-product-showcase__img {
   display: block;
   width: 100%;
-  max-height: 11.5rem;
+  max-height: 10rem;
   aspect-ratio: 16 / 9;
   object-fit: contain;
   object-position: center;
