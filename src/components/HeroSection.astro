@@ -43,14 +43,13 @@ const heroMarqueePills = [
       {
         !visualOnly ? (
           <div class="hero-copy-stack w-full max-w-xl text-left lg:max-w-2xl">
-            <p class="hero-eyebrow m-0">
-              <span class="hero-eyebrow__dot" aria-hidden="true">
-                <Icon name="monitor" size={14} />
+            <p class="hero-kicker m-0">
+              <span class="hero-kicker__line" aria-hidden="true" />
+              <span class="hero-kicker__copy">
+                <span class="hero-kicker__main">{h.eyebrow}</span>
+                <span class="hero-kicker__sub">{h.status}</span>
               </span>
-              <span class="hero-eyebrow__text">
-                {h.eyebrow}
-                <span class="hero-eyebrow__sub">{h.status}</span>
-              </span>
+              <span class="hero-kicker__line hero-kicker__line--tail" aria-hidden="true" />
             </p>
 
             <h1 class="hero-page-title m-0 max-w-xl text-foreground">
